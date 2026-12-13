@@ -20,7 +20,7 @@ cta_note: "Live rates from the hotel's own listing. Our US$10 night came from po
 
 Five-star hotels in Macau are not supposed to cost ten dollars a night. Ours did — for one night, on a Sunday in early November, in a 37 m² Deluxe Room with the Grand Lisboa filling the window.
 
-The stay was **Nov 1–2, 2026**, one night, booked directly with Accor. The room total with taxes and service charges came to **HKD 431.25**. We paid with **2,000 ALL Accor Reward points** and were charged **HKD 81.39 — about US$10.50 — at the front desk**.
+The stay was **Nov 1–2, 2026**, one night, booked directly with Accor. The room total with taxes and service charges came to **₩72,998.37 — HKD 431.25**. We applied **2,000 ALL Accor Reward points, worth ₩59,221.36**, and were charged **₩13,777 — HKD 81.39, about US$10.50 — at the front desk**. The stay went on to earn 12 reward points, 8 of them bonus.
 
 This is the part of hotel blogging where the writer usually says "and it was magical" and moves on. Instead, here is the arithmetic, the room, the view, the walk into the old town, and the fine print that matters if you are travelling with a child.
 
@@ -30,16 +30,17 @@ This is the part of hotel blogging where the writer usually says "and it was mag
 
 | Item | Amount |
 |:--|--:|
-| Room total, taxes and service charges included | HKD 431.25 |
-| ALL Accor Reward points applied (2,000 pts) | − HKD 349.86 |
-| **Charged at check-out** | **HKD 81.39** (≈ US$10.50) |
-| Effective value of each point | ≈ HK$0.175 (≈ US¢2.25) |
+| Room total, taxes and service charges included | ₩72,998.37 (HK$431.25) |
+| ALL Accor Reward points applied (2,000 pts) | − ₩59,221.36 |
+| **Charged at check-out** | **₩13,777** (HK$81.39, ≈ US$10.50) |
+| Reward points earned on this stay | 12 (8 of them bonus) |
+| Value of each redeemed point | ≈ ₩29.6 (≈ HK$0.175 / US¢2.25) |
 
 </div>
 
 Two things are worth noticing.
 
-First, the redemption landed almost exactly on Accor's standard value: 2,000 ALL points are normally worth about €40 off a stay, and HKD 349.86 is roughly €38. So this was not a spectacular points hack — it was a *cheap room* that a small points balance could swallow almost entirely. That is a different and much more repeatable trick. You do not need a huge balance to make a night disappear; you need a night that is already cheap.
+First, the redemption landed almost exactly on Accor's standard value: 2,000 ALL points are normally worth about €40 off a stay, and these covered ₩59,221 — close enough that there was no clever trick at work. So this was not a spectacular points hack — it was a *cheap room* that a small points balance could swallow almost entirely. That is a different and much more repeatable trick. You do not need a huge balance to make a night disappear; you need a night that is already cheap.
 
 Second, the cash price is the story. A 408-room five-star on Macau's Inner Harbour, inside the UNESCO Historic Centre, for HKD 431 all-in, is a low-season Sunday rate. Trip.com's listing for the hotel showed an average nightly rate of about US$345 for mid-December dates. We booked early November, a quiet stretch between the autumn events calendar and the Christmas rush, and paid roughly a sixth of that. If you are flexible about dates, this is exactly the kind of night where a modest points balance does the most work.
 
@@ -67,12 +68,30 @@ The Grand Lisboa — the lotus-shaped tower that is Macau's most recognisable si
 
 ## The location is the real argument
 
-Ponte 16 is the only resort actually inside the Historic Centre of Macao, and that changes how you spend a day. Distances from the door, measured rather than estimated:
+Ponte 16 is the only resort actually inside the Historic Centre of Macao, and that changes how you spend a day.
+
+<figure class="portrait">
+<img src="{{ '/assets/images/ponte-16-macau-exterior.jpg' | relative_url }}" alt="The cream and red façade of the Ponte 16 resort in Macau, with the Sofitel tower, clock tower and harbour-front entrance" width="1000" height="1530" loading="lazy">
+<figcaption>The Ponte 16 building on the Inner Harbour; the hotel occupies the tower. Photo: <a href="https://commons.wikimedia.org/wiki/File:Sofitel_Macau_At_Ponte_16.jpg" rel="noopener">Doraemon.tvb</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a> (resized).</figcaption>
+</figure>
+
+Distances from the door, measured rather than estimated:
 
 - **Senado Square — 480 m**, about 7 minutes on foot
 - **Ruins of St. Paul's — about 680 m**, 10–12 minutes up the hill
 - **A-Ma Temple** — a short walk west along the Inner Harbour
 - **Zhuhai border** — a 2-minute ferry across the water; the hotel runs a free shuttle to the ferry terminals and checkpoints (typically 10:00–22:00, route-dependent)
+
+<div class="figure-pair">
+  <figure>
+    <img src="{{ '/assets/images/senado-square-night.jpg' | relative_url }}" alt="Senado Square in Macau at night, lit colonial façades around a fountain and the wave-patterned cobblestone pavement" width="1400" height="1050" loading="lazy">
+    <figcaption>Senado Square, seven minutes downhill. Photo: The Red Hat of Pat Ferrick / Wikimedia Commons, public domain (resized).</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ '/assets/images/ruins-of-st-pauls-macau.jpg' | relative_url }}" alt="The carved stone façade of the Ruins of St. Paul's in Macau, seen from the bottom of the broad steps" width="1400" height="1008" loading="lazy">
+    <figcaption>The Ruins of St. Paul's, ten to twelve minutes uphill. Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Ruins_of_St._Paul%27s_in_Macau.jpg" rel="noopener">BenjPhoto</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a> (resized).</figcaption>
+  </figure>
+</div>
 
 The best part is unplanned. The street the hotel backs onto turns into a food market at night: cobblestones, strings of flags overhead, beef offal and skewer stalls, fridges of drinks, and locals eating standing up. It is a two-minute walk from the lobby and about seven from Senado Square, and it is where we ended up instead of a restaurant.
 
@@ -119,6 +138,8 @@ Yes — two outdoor pools, plus a spa, a gym and free parking.
 **Is breakfast included?**
 Not by default. The buffet is around HK$184.80 per adult; children 4–12 about HK$101, under 3 free. One child under 12 may eat free when sharing existing bedding, depending on your rate plan — ask when booking.
 
+<p class="photo-credits">Photo credits: the food street, the view from the room and the room itself are photographs taken on this stay. The Ponte 16 exterior, Senado Square and the Ruins of St. Paul's come from Wikimedia Commons — <a href="https://commons.wikimedia.org/wiki/File:Sofitel_Macau_At_Ponte_16.jpg" rel="noopener">“Sofitel Macau At Ponte 16”</a> by Doraemon.tvb, licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Macau_Senate_Square_at_Night.jpg" rel="noopener">“Macau Senate Square at Night”</a> by The Red Hat of Pat Ferrick, public domain; and <a href="https://commons.wikimedia.org/wiki/File:The_Ruins_of_St._Paul%27s_in_Macau.jpg" rel="noopener">“The Ruins of St. Paul's in Macau”</a> by BenjPhoto, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Each was resized for this page; no other changes were made.</p>
+
 ---
 
-Our total for the night, taxes included, was HKD 431.25. After 2,000 Accor points, we handed over HKD 81.39. For a room this size, in this location, with that window, that is the best value we have had in Macau — and the reason this blog exists is to show you the numbers behind that sentence instead of just the photo.
+Our total for the night, taxes included, was ₩72,998.37 (HKD 431.25). After 2,000 Accor points, we handed over ₩13,777. For a room this size, in this location, with that window, that is the best value we have had in Macau — and the reason this blog exists is to show you the numbers behind that sentence instead of just the photo.

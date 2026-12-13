@@ -200,6 +200,15 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 .post-body figure.portrait img { max-width: 470px; margin: 0 auto; }
 .post-body figcaption { margin-top: 9px; font-size: 13px; color: var(--ink-faint); text-align: right; }
 
+/* two photos side by side */
+.figure-pair { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 30px 0 26px; }
+.figure-pair figure { margin: 0; }
+.figure-pair img { width: 100%; height: 260px; object-fit: cover; margin: 0; }
+.figure-pair figcaption { text-align: left; line-height: 1.5; }
+
+.photo-credits { font-size: 12.5px !important; line-height: 1.6; color: var(--ink-faint); border-top: 1px solid var(--line); padding-top: 16px; margin-top: 34px !important; }
+.photo-credits a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+
 .post-body blockquote {
   margin: 26px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--gold);
   font-family: var(--serif); font-size: 20px; color: var(--ink-soft); font-style: italic;
@@ -278,6 +287,7 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 @media (min-width: 680px) {
   body { font-size: 17.5px; }
   .post-grid { grid-template-columns: repeat(2, 1fr); }
+  .figure-pair { grid-template-columns: 1fr 1fr; }
   .strip-inner { grid-template-columns: repeat(3, 1fr); gap: 34px; }
   .footer-top { flex-direction: row; justify-content: space-between; align-items: flex-start; }
 }
