@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SmartStayLog">
-  <rect width="64" height="64" rx="14" fill="#131f27"/>
-  <text x="32" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" fill="#e8c98b" text-anchor="middle">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="오늘의 인사이트">
+  <rect width="64" height="64" rx="6" fill="#0F2C3F"/>
+  <rect x="14" y="17" width="17" height="4" fill="#2DD4BF"/>
+  <rect x="14" y="27" width="36" height="4" fill="#F5F9FA"/>
+  <rect x="14" y="37" width="27" height="4" fill="#F5F9FA"/>
+  <rect x="14" y="47" width="12" height="4" fill="#2DD4BF"/>
 </svg>

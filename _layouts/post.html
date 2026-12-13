@@ -2,68 +2,126 @@
 layout: default
 ---
 <article class="post">
-  <header class="post-header">
-    <div class="wrap narrow">
-      <p class="post-kicker">
-        <a href="{{ '/' | relative_url }}">Guides</a>
+  <header class="post-head">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="위치">
+        <a href="{{ '/' | relative_url }}">홈</a>
         <span aria-hidden="true">/</span>
-        {{ page.category | default: "Travel" }}{% if page.country %} · {{ page.country }}{% endif %}
-      </p>
+        {%- for cat in site.data.categories %}
+        {%- if cat.name == page.category %}
+        <a href="{{ cat.slug | prepend: '/category/' | append: '/' | relative_url }}">{{ cat.name }}</a>
+        {%- endif %}
+        {%- endfor %}
+      </nav>
+      <span class="chip">{{ page.category | default: "생활정보" }}</span>
       <h1 class="post-title">{{ page.title }}</h1>
-      <p class="post-dek">{{ page.description }}</p>
+      {%- if page.description %}<p class="post-dek">{{ page.description }}</p>{% endif %}
       <p class="post-meta">
-        <span>{{ site.author.name }}</span>
-        <span aria-hidden="true">·</span>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-        {%- if page.reading_time %}
-        <span aria-hidden="true">·</span>
-        <span>{{ page.reading_time }} min read</span>
-        {%- endif %}
-        {%- if page.stayed %}
-        <span aria-hidden="true">·</span>
-        <span>Stayed {{ page.stayed }}</span>
-        {%- endif %}
+        <strong>{{ site.author.name }}</strong>
+        <span class="dot"></span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+        {%- if page.reading_time %}<span class="dot"></span><span>{{ page.reading_time }}분 읽기</span>{% endif %}
+        {%- if page.updated %}<span class="dot"></span><span>업데이트 {{ page.updated }}</span>{% endif %}
       </p>
     </div>
+    {%- if page.image %}
+    <div class="wrap">
+      <figure class="post-cover">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1600" height="900">
+      </figure>
+    </div>
+    {%- endif %}
   </header>
 
-  {%- if page.image %}
-  <figure class="post-hero">
-    <div class="wrap">
-      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1600" height="1200">
-      {%- if page.image_caption %}
-      <figcaption>{{ page.image_caption }}</figcaption>
+  <div class="wrap post-wrap">
+    <div class="post-body">
+      {%- if page.summary %}
+      <section class="summary-box" aria-label="핵심 요약">
+        <h2>핵심 요약</h2>
+        <ul>
+          {%- for line in page.summary %}
+          <li>{{ line }}</li>
+          {%- endfor %}
+        </ul>
+      </section>
       {%- endif %}
-    </div>
-  </figure>
-  {%- endif %}
 
-  <div class="wrap narrow post-body">
-    {{ content }}
+      {{ content }}
+
+      <section class="sources">
+        <h2>확인한 자료</h2>
+        <ul>
+          {%- for s in page.sources %}
+          <li>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</li>
+          {%- endfor %}
+        </ul>
+        <p><small>기준일 {{ page.date | date: "%Y년 %-m월 %-d일" }}. 제도와 요금은 이후 바뀔 수 있으니 신청·결제 전에 원문을 다시 확인하세요.</small></p>
+      </section>
+
+      <p class="editor-note">이 글은 공개된 공고·보도자료·공식 안내를 대조해 작성했습니다. 확인되지 않은 내용은 ‘미확정’으로 표시했고, 특정 상품이나 업체를 추천하지 않습니다.</p>
+    </div>
+
+    <aside class="post-aside" aria-label="목차">
+      <div class="toc" id="toc">
+        <p>목차</p>
+        <ul></ul>
+      </div>
+    </aside>
   </div>
 
-  {%- if page.cta_url %}
-  <aside class="cta">
-    <div class="wrap narrow">
-      <p class="cta-kicker">Planning the same trip?</p>
-      <a class="cta-button" href="{{ page.cta_url }}" rel="sponsored noopener" target="_blank">
-        {{ page.cta_label | default: "Check live rates" }}
-      </a>
-      {%- if page.cta_note %}
-      <p class="cta-note">{{ page.cta_note }}</p>
-      {%- endif %}
-    </div>
-  </aside>
-  {%- endif %}
-
-  <footer class="post-footer">
-    <div class="wrap narrow">
-      <p class="post-disclosure">
-        <strong>Disclosure:</strong> Some links on this site are affiliate links, including the rate
-        link above. If you book through them we may earn a commission at no extra cost to you. Prices,
-        points and policies were correct at the time of our stay — always re-check them before booking.
+  <footer class="post-foot">
+    <div class="wrap">
+      {%- if page.tags %}
+      <p class="post-tags">
+        {%- for tag in page.tags %}<span>#{{ tag }}</span>{% endfor %}
       </p>
-      <p class="post-back"><a href="{{ '/' | relative_url }}">← All guides</a></p>
+      {%- endif %}
+
+      {%- assign related = site.categories[page.category] | where_exp: "p", "p.url != page.url" %}
+      {%- if related.size > 0 %}
+      <section class="related">
+        <h2>같은 카테고리 글</h2>
+        <div class="related-grid">
+          {%- for post in related limit: 3 %}
+          <a class="related-card" href="{{ post.url | relative_url }}">
+            <img src="{{ post.image | relative_url }}" alt="" loading="lazy" width="800" height="450">
+            <div>
+              <span class="chip chip-sm">{{ post.category }}</span>
+              <h3>{{ post.title }}</h3>
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+      </section>
+      {%- endif %}
+
+      <nav class="prevnext" aria-label="이전·다음 글">
+        {%- if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}"><span>이전 글</span><strong>{{ page.previous.title }}</strong></a>
+        {%- endif %}
+        {%- if page.next %}
+        <a href="{{ page.next.url | relative_url }}"><span>다음 글</span><strong>{{ page.next.title }}</strong></a>
+        {%- endif %}
+      </nav>
     </div>
   </footer>
 </article>
+
+<script>
+  (function () {
+    var toc = document.getElementById('toc');
+    if (!toc) return;
+    var list = toc.querySelector('ul');
+    var heads = document.querySelectorAll('.post-body > h2');
+    if (!heads.length) { toc.style.display = 'none'; return; }
+    Array.prototype.forEach.call(heads, function (h) {
+      if (!h.id) { h.id = 'sec-' + Math.random().toString(36).slice(2, 8); }
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+  })();
+</script>

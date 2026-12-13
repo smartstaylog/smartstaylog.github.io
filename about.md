@@ -1,25 +1,38 @@
 ---
 layout: page
-title: About SmartStayLog
-seo_title: "About"
-description: "What SmartStayLog is: hotel and travel guides with the real numbers — cash, points, taxes, walk times and the fine print."
+title: 소개와 편집 원칙
+seo_title: "소개"
+description: "오늘의 인사이트가 무엇을 어떻게 쓰는지, 숫자를 어디서 확인하는지, 오류를 어떻게 다루는지 안내합니다."
 permalink: /about/
+kicker: "About"
 ---
 
-SmartStayLog is a small, independent hotel and travel guide — the kind of notes you wish someone had left for you before you booked.
+**오늘의 인사이트**는 시사·경제·생활정보를 숫자와 출처로 정리하는 독립 매거진입니다. 연말정산처럼 매년 반복되는 제도부터 겨울 난방비, 해외 출국 준비까지, 생활에서 실제로 돈이 오가는 지점을 다룹니다.
 
-Every post starts from a real booking and keeps the numbers in: the room size, the rate with taxes and service charges, the loyalty points applied, the amount actually charged at the desk, how far the old town is on foot, and the policy sentence that decides whether a family stay is a bargain or a bill.
+## 무엇을 쓰나
 
-## What you'll find here
+- **시사·경제** — 세법 개정, 최저임금, 연금·보험료처럼 급여와 지출을 바꾸는 변화.
+- **생활정보** — 전기·가스 요금, 복지 할인, 신청 기한과 서류.
+- **IT·AI** — 생성형 AI 활용법과 저작권·표시 의무처럼 새로 생긴 주의점.
+- **여행·꿀팁** — 비자, 입국 신고, 관광세, 카드 결제처럼 출국 전에 확인할 절차.
 
-- **Hotel reviews with the maths left in.** Rates, points and taxes in one table, with the arithmetic shown so you can judge your own bookings.
-- **Points and loyalty, practically.** Accor, Hilton, Radisson and the rest — what a balance is really worth on a given night, and when it is better to pay cash.
-- **Family travel that works.** Bed-sharing rules, free-breakfast cut-offs, pool access, walk times and what to pack instead of what the hotel no longer provides.
+## 숫자를 확인하는 방법
 
-## How the guides are made
+1. **1차 자료를 먼저 봅니다.** 법령 원문(국가법령정보센터), 부처 보도자료·고시, 사업 운영기관(한국전력·한국가스공사·국민연금공단 등)의 공식 안내를 우선합니다.
+2. **날짜를 남깁니다.** 모든 글에는 기준일을 적고, 그 뒤에 바뀔 수 있는 요금·제도는 ‘미확정’이라고 표시합니다.
+3. **계산은 직접 합니다.** 월 환산액, 고지서 예상액처럼 숫자를 조합하는 부분은 계산식을 함께 적어 독자가 자기 상황에 대입할 수 있게 합니다.
+4. **확인되지 않은 것은 쓰지 않습니다.** 보도만 있고 시행일이 확인되지 않은 제도, 예상치를 확정값처럼 쓰지 않습니다. 필요한 경우 “확인 시점 기준”이라고 밝힙니다.
 
-Each review comes from a stay that was booked and paid for by the site. If a hotel or booking platform ever provides a free stay or a discount in exchange for coverage, the post will say so in its first paragraph, in ordinary body text. No post on this site is based on a sponsored stay.
+## 하지 않는 것
 
-Some links are affiliate links. If you book through one, the site may earn a small commission at no extra cost to you — it does not change the price you pay and it does not change what gets published. The full wording is on the [disclosure page](/disclosure/).
+- 특정 상품·업체를 추천하거나 순위를 매기지 않습니다.
+- 제휴 링크나 유료 광고를 싣지 않습니다. 이후 도입하면 해당 글 첫 부분에 명시합니다.
+- 개인정보(실명, 연락처, 이메일)를 사이트에 공개하지 않습니다. 운영자는 익명으로 활동합니다.
 
-Prices, points and policies are correct at the time of the stay they describe. Hotels change rates and rules constantly, so re-check before you book.
+## 오류 제보
+
+숫자나 제도 설명이 원문과 다르면 알려 주세요. 사이트 운영 채널로 제보를 받고, 확인되면 해당 글에 수정일과 함께 반영합니다. 주민등록번호·계좌번호 같은 개인정보가 담긴 제보는 받지 않습니다.
+
+## 면책
+
+이 사이트의 글은 공개된 자료를 정리한 정보이며, 세무·법률·금융 자문이 아닙니다. 신청·결제·신고 전에는 반드시 해당 기관의 원문과 본인의 실제 조건을 확인하세요.

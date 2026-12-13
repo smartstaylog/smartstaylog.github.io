@@ -1,0 +1,12 @@
+- name: 시사·경제
+  slug: economy
+  desc: 세금·제도·돈이 되는 변화
+- name: 생활정보
+  slug: life
+  desc: 요금·복지·일상에 바로 쓰는 정보
+- name: IT·AI
+  slug: it-ai
+  desc: 도구를 안전하게 쓰는 방법
+- name: 여행·꿀팁
+  slug: travel
+  desc: 출국 전에 챙길 실전 체크리스트

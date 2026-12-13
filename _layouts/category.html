@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- assign posts = site.categories[page.category] %}
+<header class="page-head">
+  <div class="wrap">
+    <span class="chip">카테고리</span>
+    <h1>{{ page.category }}</h1>
+    {%- if page.description %}<p>{{ page.description }}</p>{% endif %}
+    <p class="meta-line" style="margin-top:10px">{{ posts | size }}편의 글</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="cat-grid">
+    {%- for post in posts %}
+    <a class="cat-card" href="{{ post.url | relative_url }}">
+      <img src="{{ post.image | relative_url }}" alt="" loading="lazy" width="800" height="450">
+      <div>
+        <span class="chip chip-sm">{{ post.category }}</span>
+        <h2>{{ post.title }}</h2>
+        <p>{{ post.description }}</p>
+        <p class="meta-line"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y년 %-m월 %-d일" }}</time>{% if post.reading_time %}<span class="dot"></span>{{ post.reading_time }}분 읽기{% endif %}</p>
+      </div>
+    </a>
+    {%- endfor %}
+  </div>
+
+  <nav class="cat-links" aria-label="다른 카테고리">
+    <a href="{{ '/' | relative_url }}">전체 글</a>
+    {%- for cat in site.data.categories %}
+    {%- unless cat.name == page.category %}
+    <a href="{{ cat.slug | prepend: '/category/' | append: '/' | relative_url }}">{{ cat.name }}</a>
+    {%- endunless %}
+    {%- endfor %}
+  </nav>
+</div>

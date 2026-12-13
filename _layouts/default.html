@@ -1,27 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- assign seo_title = page.seo_title | default: page.title %}
-  {%- if seo_title and seo_title != site.title %}
-  <title>{{ seo_title }} · {{ site.title }}</title>
-  {%- elsif seo_title %}
-  <title>{{ seo_title }} · {{ site.tagline }}</title>
+  {%- if seo_title %}
+  <title>{{ seo_title }} · {{ site.title }} | {{ site.brand }}</title>
   {%- else %}
-  <title>{{ site.title }} · {{ site.tagline }}</title>
+  <title>{{ site.title }} | {{ site.brand }} — {{ site.tagline }}</title>
   {%- endif %}
-  {%- assign meta_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 158 %}
+  {%- assign meta_description = page.description | default: site.description | strip_html | normalize_whitespace | truncate: 158 %}
   <meta name="description" content="{{ meta_description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:site_name" content="{{ site.title }} | {{ site.brand }}">
   <meta property="og:title" content="{{ seo_title | default: site.title | escape }}">
   <meta property="og:description" content="{{ meta_description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  <meta property="og:locale" content="en_US">
-  {%- assign og_image = page.og_image | default: page.image | default: "/assets/images/smartstaylog-og.jpg" %}
+  <meta property="og:locale" content="ko_KR">
+  {%- assign og_image = page.image | default: "/assets/images/og-default.png" %}
   <meta property="og:image" content="{{ og_image | absolute_url }}">
   <meta property="og:image:alt" content="{{ page.image_alt | default: site.title | escape }}">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,9 +27,10 @@
   <meta name="twitter:description" content="{{ meta_description | escape }}">
   <meta name="twitter:image" content="{{ og_image | absolute_url }}">
 
-  <meta name="theme-color" content="#12212b">
+  <meta name="theme-color" content="#0F2C3F">
+  <meta name="search-url" content="{{ '/search.json' | relative_url }}">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
-  <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="ko" href="{{ page.url | absolute_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 
   {%- if page.layout == 'post' %}
@@ -44,10 +43,11 @@
     "datePublished": "{{ page.date | date_to_xmlschema }}",
     "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
     "image": [{{ og_image | absolute_url | jsonify }}],
-    "author": { "@type": "Person", "name": {{ site.author.name | jsonify }} },
+    "inLanguage": "ko-KR",
+    "author": { "@type": "Organization", "name": {{ site.author.name | jsonify }} },
     "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }}, "logo": { "@type": "ImageObject", "url": "{{ '/assets/favicon.svg' | absolute_url }}" } },
     "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} },
-    "articleSection": {{ page.category | default: "Travel" | jsonify }}
+    "articleSection": {{ page.category | default: "생활정보" | jsonify }}
   }
   </script>
   {%- endif %}
@@ -58,24 +58,52 @@
     "@type": "WebSite",
     "name": {{ site.title | jsonify }},
     "url": {{ '/' | absolute_url | jsonify }},
-    "description": {{ site.description | jsonify }}
+    "description": {{ site.description | jsonify }},
+    "inLanguage": "ko-KR"
   }
   </script>
   {%- endif %}
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
+<body class="{{ page.body_class | default: page.layout }}">
+  <a class="skip" href="#main">본문 바로가기</a>
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="topbar-label">LIFE &amp; MONEY INFORMATION</span>
+      <span class="topbar-note">{{ site.time | date: "%Y년 %-m월 %-d일" }} · 공식 자료로 확인한 생활 정보</span>
+    </div>
+  </div>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
-        <span class="brand-mark" aria-hidden="true">S</span>
-        <span class="brand-text">SmartStayLog</span>
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 홈">
+        <span class="brand-mark" aria-hidden="true">SS</span>
+        <span class="brand-text">
+          <span class="brand-en">{{ site.brand }}</span>
+          <span class="brand-ko">{{ site.title }}</span>
+        </span>
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="{{ '/' | relative_url }}">Guides</a>
-      </nav>
+
+      <form class="search" role="search" action="{{ '/' | relative_url }}" method="get" autocomplete="off">
+        <label class="visually-hidden" for="site-search">사이트 검색</label>
+        <input id="site-search" type="search" name="q" placeholder="궁금한 내용을 검색하세요" aria-describedby="search-hint">
+        <span id="search-hint" class="visually-hidden">제목, 본문, 카테고리에서 찾습니다.</span>
+        <button type="submit" aria-label="검색">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button>
+        <div class="search-results" id="search-results" hidden></div>
+      </form>
     </div>
+
+    <nav class="cat-nav" aria-label="카테고리">
+      <div class="wrap cat-nav-inner">
+        <a href="{{ '/' | relative_url }}" class="cat-link{% if page.url == '/' %} is-active{% endif %}">전체</a>
+        {%- for cat in site.data.categories %}
+        <a href="{{ cat.slug | prepend: '/category/' | append: '/' | relative_url }}" class="cat-link{% if page.category == cat.name %} is-active{% endif %}">{{ cat.name }}</a>
+        {%- endfor %}
+        <a class="cat-nav-extra" href="{{ '/about/' | relative_url }}">편집 원칙 ↗</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -83,27 +111,43 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <div class="footer-top">
-        <div>
-          <p class="footer-brand">{{ site.title }}</p>
-          <p class="footer-note">{{ site.tagline }}.</p>
-        </div>
-        <nav class="footer-nav" aria-label="Footer">
-          <a href="{{ '/' | relative_url }}">Guides</a>
-          <a href="{{ '/about/' | relative_url }}">About</a>
-          <a href="{{ '/disclosure/' | relative_url }}">Affiliate disclosure</a>
-          <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap</a>
-        </nav>
+    <div class="wrap footer-top">
+      <div class="footer-brand-col">
+        <p class="footer-brand">{{ site.title }} <span>{{ site.brand }}</span></p>
+        <p class="footer-note">시사 · 경제 · 생활정보 · 실전 꿀팁.<br>숫자와 출처를 함께 남기는 생활 정보 매거진입니다.</p>
       </div>
-      <p class="disclosure">
-        <strong>Disclosure:</strong> Some links on this site are affiliate links. If you book or buy
-        through them, we may earn a small commission at no extra cost to you. We only link to stays,
-        tools and trips we would use ourselves, and every price and points figure we publish comes
-        from a stay we actually paid for.
-      </p>
-      <p class="copyright">© {{ 'now' | date: '%Y' }} {{ site.title }}. All rights reserved.</p>
+      <nav class="footer-nav" aria-label="푸터">
+        <a href="{{ '/' | relative_url }}">전체 글</a>
+        {%- for cat in site.data.categories %}
+        <a href="{{ cat.slug | prepend: '/category/' | append: '/' | relative_url }}">{{ cat.name }}</a>
+        {%- endfor %}
+        <a href="{{ '/about/' | relative_url }}">소개·편집 원칙</a>
+        <a href="{{ '/privacy/' | relative_url }}">개인정보·쿠키</a>
+        <a href="{{ '/sitemap.xml' | relative_url }}">사이트맵</a>
+      </nav>
+    </div>
+
+    <div class="wrap footer-mid">
+      <div>
+        <h2>편집 원칙</h2>
+        <p>정부 부처·공공기관의 공고와 보도자료, 사업 운영기관의 공식 안내를 우선 확인하고, 확인되지 않은 내용은 ‘미확정’으로 적습니다. 제도는 바뀔 수 있으니 실제 신청·결제 전에 원문을 다시 확인하세요.</p>
+      </div>
+      <div>
+        <h2>오류 제보</h2>
+        <p>숫자나 제도 설명이 원문과 다르면 알려 주세요. 이 사이트는 운영자 개인의 연락처·이메일을 공개하지 않으며, 제보는 사이트 운영 채널을 통해서만 받습니다. 개인정보가 담긴 제보는 받지 않습니다.</p>
+      </div>
+      <div>
+        <h2>광고·제휴</h2>
+        <p>현재 이 사이트에는 제휴 링크나 유료 광고를 싣지 않습니다. 이후 도입할 경우 해당 글 첫 부분에 명시합니다.</p>
+      </div>
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>© {{ 'now' | date: '%Y' }} {{ site.brand }}. 모든 글은 직접 취재·정리한 원고입니다. 무단 전재·재배포 금지.</p>
+      <p class="footer-legal"><a href="{{ '/privacy/' | relative_url }}">개인정보 처리·쿠키 안내</a></p>
     </div>
   </footer>
+
+  <script src="{{ '/assets/js/search.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}" defer></script>
 </body>
 </html>

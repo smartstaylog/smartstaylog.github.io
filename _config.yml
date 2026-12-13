@@ -1,34 +1,35 @@
 # ---------------------------------------------------------------------------
-# SmartStayLog — site settings
-# Live site: https://smartstaylog.github.io
+# 오늘의 인사이트 | SmartStayLog — site settings
+# Live: https://smartstaylog.github.io
 # GitHub Pages builds this automatically (branch: main, folder: /) with Jekyll.
-# To publish a new post, add a Markdown file to _posts/ — nothing else needed.
+# 새 글은 _posts/ 에 마크다운 파일 하나만 추가하면 됩니다.
 # ---------------------------------------------------------------------------
 
-title: SmartStayLog
-tagline: Budget luxury, points stays & real travel numbers
+title: 오늘의 인사이트
+brand: SmartStayLog
+tagline: 시사 · 경제 · 생활정보 · 실전 꿀팁
 description: >-
-  Honest, numbers-first hotel reviews and travel guides: points redemptions,
-  budget-luxury stays, and practical tips for travelling with kids.
+  숫자와 근거로 확인한 시사·경제·생활정보 매거진. 연말정산, 최저임금, 난방비,
+  AI 활용, 여행 준비처럼 생활에 바로 닿는 주제를 공식 자료와 함께 정리합니다.
 
 url: "https://smartstaylog.github.io"
 baseurl: ""
 
-lang: en
+lang: ko
 timezone: Asia/Seoul
 
 author:
-  name: SmartStayLog
-  bio: Hotel and travel guides with the real numbers — rates, points, taxes and the fine print.
+  name: SmartStayLog 편집팀
+  bio: 공식 자료와 보도자료를 확인해 생활에 필요한 숫자만 골라 정리합니다.
 
-# Permalinks: _posts/2026-12-13-sofitel-macau-ponte-16-review.md
-#   -> https://smartstaylog.github.io/sofitel-macau-ponte-16-review/
+# Permalinks: _posts/2026-12-13-yearend-tax-2026.md -> /yearend-tax-2026/
 permalink: /:title/
 
 markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
+  auto_ids: true
 
 defaults:
   - scope:

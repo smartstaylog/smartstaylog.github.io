@@ -1,61 +1,97 @@
 ---
 layout: default
+description: "오늘의 인사이트 — 연말정산·최저임금·난방비·AI·여행까지, 공식 자료로 확인한 생활 정보 매거진."
+body_class: home
 ---
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">Budget luxury · points stays · real numbers</p>
-    <h1 class="hero-title">Five-star stays,<br>everyday budgets.</h1>
-    <p class="hero-lede">
-      Real hotel reviews with the numbers left in: what the room cost, what the points
-      were worth, how far the walk to the old town really is, and whether it works with a kid in tow.
-    </p>
-  </div>
-</section>
+{%- assign posts = site.posts -%}
+{%- assign lead = posts.first -%}
 
-<section class="wrap section">
-  <div class="section-head">
-    <h2>Latest guides</h2>
-    <p class="section-note">{{ site.posts | size }} published</p>
-  </div>
+<section class="hero-grid wrap" aria-label="주요 기사">
+  <a class="hero-lead" href="{{ lead.url | relative_url }}">
+    <div class="hero-lead-media">
+      <img src="{{ lead.image | relative_url }}" alt="{{ lead.image_alt | default: lead.title | escape }}" width="1600" height="900" fetchpriority="high">
+    </div>
+    <div class="hero-lead-body">
+      <span class="chip">{{ lead.category }}</span>
+      <h2 class="hero-lead-title">{{ lead.title }}</h2>
+      <p class="hero-lead-desc">{{ lead.description }}</p>
+      <p class="meta-line"><time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: "%Y년 %-m월 %-d일" }}</time>{% if lead.reading_time %}<span class="dot"></span>{{ lead.reading_time }}분 읽기{% endif %}</p>
+    </div>
+  </a>
 
-  <div class="post-grid">
-    {%- for post in site.posts %}
-    <article class="card">
-      <a class="card-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
-        {%- if post.image %}
-        <img src="{{ post.image | relative_url }}" alt="" loading="lazy" width="640" height="430">
-        {%- endif %}
-      </a>
-      <div class="card-body">
-        <p class="card-kicker">{{ post.category | default: "Travel" }}{% if post.country %} · {{ post.country }}{% endif %}</p>
-        <h3 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        <p class="card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 148 }}</p>
-        <p class="card-meta">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
-          {%- if post.reading_time %} · {{ post.reading_time }} min read{% endif %}
-        </p>
+  <div class="hero-side">
+    {%- for post in posts offset: 1 limit: 4 %}
+    <a class="hero-mini" href="{{ post.url | relative_url }}">
+      <div class="hero-mini-media">
+        <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}" width="1600" height="900" loading="lazy">
       </div>
-    </article>
+      <div class="hero-mini-body">
+        <span class="chip chip-sm">{{ post.category }}</span>
+        <h3>{{ post.title }}</h3>
+      </div>
+    </a>
     {%- endfor %}
   </div>
 </section>
 
-<section class="strip">
-  <div class="wrap strip-inner">
-    <div class="strip-item">
-      <span class="strip-num">01</span>
-      <h3>The real price</h3>
-      <p>Cash, points, taxes and the amount actually charged at the desk — in one table.</p>
+<div class="wrap layout-2col">
+  <section class="latest" aria-labelledby="latest-title">
+    <div class="section-head">
+      <h2 id="latest-title">최신 글</h2>
+      <p class="section-note"><span id="post-count">{{ posts | size }}</span>편 · {{ site.time | date: "%Y.%m.%d" }} 업데이트</p>
     </div>
-    <div class="strip-item">
-      <span class="strip-num">02</span>
-      <h3>Points maths</h3>
-      <p>What each reward point was worth on the night, so you can judge your own redemptions.</p>
+
+    <p class="search-status" id="search-status" hidden></p>
+
+    <div class="post-list" id="post-list">
+      {%- for post in posts %}
+      <article class="post-row" data-category="{{ post.category | escape }}" data-title="{{ post.title | escape }}" data-desc="{{ post.description | escape }}">
+        <a class="post-row-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ post.image | relative_url }}" alt="" width="800" height="450" loading="lazy">
+        </a>
+        <div class="post-row-body">
+          <span class="chip chip-sm">{{ post.category }}</span>
+          <h3 class="post-row-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p class="post-row-desc">{{ post.description }}</p>
+          <p class="meta-line"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y년 %-m월 %-d일" }}</time>{% if post.reading_time %}<span class="dot"></span>{{ post.reading_time }}분 읽기{% endif %}</p>
+        </div>
+      </article>
+      {%- endfor %}
+      <p class="empty-state" id="empty-state" hidden>검색 결과가 없습니다. 다른 키워드로 찾아보세요.</p>
     </div>
-    <div class="strip-item">
-      <span class="strip-num">03</span>
-      <h3>With kids</h3>
-      <p>Bed-sharing rules, free breakfast cut-offs, walk times and what to pack instead.</p>
-    </div>
-  </div>
-</section>
+  </section>
+
+  <aside class="sidebar" aria-label="사이드바">
+    <section class="side-box">
+      <h2 class="side-title">지금 읽을 글</h2>
+      <ol class="side-rank">
+        {%- for post in posts limit: 4 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">
+            <span class="rank-num">{{ forloop.index }}</span>
+            <span>
+              <strong>{{ post.title }}</strong>
+              <em>{{ post.category }}{% if post.reading_time %} · {{ post.reading_time }}분{% endif %}</em>
+            </span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    <section class="side-box">
+      <h2 class="side-title">카테고리</h2>
+      <ul class="side-cats">
+        {%- for cat in site.data.categories %}
+        <li><a href="{{ cat.slug | prepend: '/category/' | append: '/' | relative_url }}">{{ cat.name }}<span>{{ site.posts | where: "category", cat.name | size }}편</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section class="side-box side-about">
+      <h2 class="side-title">편집 원칙</h2>
+      <p>모든 숫자는 정부·공공기관 공고와 보도자료, 공식 서비스 안내에서 확인한 값만 씁니다. 확인되지 않은 내용은 ‘미확정’으로 표시합니다.</p>
+      <p class="side-about-link"><a href="{{ '/about/' | relative_url }}">자세히 보기 →</a></p>
+    </section>
+  </aside>
+</div>

@@ -1,73 +1,42 @@
-# SmartStayLog
+# 오늘의 인사이트 | SmartStayLog
 
-Numbers-first hotel reviews and budget-luxury travel guides.
-Live at **https://smartstaylog.github.io** — hosted free on GitHub Pages, built by Jekyll on every push to `main`.
+시사·경제·생활정보 매거진. Live: https://smartstaylog.github.io
 
-## Publishing a new post (the whole process)
+## 구조
 
-1. Add a Markdown file to `_posts/` named `YYYY-MM-DD-some-english-slug.md`.
-   The slug becomes the URL: `_posts/2027-01-10-mercure-bali-legian-review.md`
-   → `https://smartstaylog.github.io/mercure-bali-legian-review/`
-2. Start the file with this front matter and write the body below it:
+- `_data/categories.yml` — 카테고리 4종(이름·slug·설명). 네비게이션과 카테고리 페이지가 이 파일을 읽습니다.
+- `_layouts/home.html` — 1+4 히어로, 최신 글, 사이드바
+- `_layouts/post.html` — 글 상세(핵심 요약, 목차, 출처, 관련 글)
+- `_layouts/category.html` — 카테고리 목록
+- `assets/css/style.css` — 전체 스타일(딥 네이비 #0F2C3F + 민트 #2DD4BF)
+- `assets/js/search.js` + `search.json` — 제목·본문·카테고리 클라이언트 검색
+- `assets/images/thumbs/*.png` — 글 썸네일(1600×900, 생성 스크립트는 `work/make_thumbs.py`)
+
+## 새 글 쓰기
+
+`_posts/YYYY-MM-DD-slug.md` 파일을 추가하고 아래 front matter를 채웁니다.
 
 ```yaml
 ---
-layout: post
-title: "Mercure Bali Legian Review: 5 Nights for ..."
-description: "One or two sentences, 150 characters or fewer. This is the Google snippet."
-date: 2027-01-10 09:00:00 +0900
-category: Hotel Reviews      # Hotel Reviews | City Guides | Points & Loyalty | Family Travel
-country: Indonesia
-stayed: "Jan 17–22, 2027"
-reading_time: 7
-image: /assets/images/mercure-legian-room.jpg      # card + hero image (landscape, 1600px wide)
-image_alt: "Description of the photo for screen readers and Google Images"
-image_caption: "Optional caption under the hero image."
-cta_label: "Check Live Rates on Trip.com"
-cta_url: "https://www.trip.com/..."               # ← affiliate link goes here
-cta_note: "Optional small line under the button."
+title: "글 제목"
+description: "한두 문장 요약 (목록·메타에 사용)"
+category: "생활정보"        # _data/categories.yml 의 name 과 같아야 함
+date: 2026-12-13 09:00:00 +0900
+image: /assets/images/thumbs/파일명.png
+image_alt: "썸네일 설명"
+reading_time: 8
+summary:                     # 핵심 요약 박스
+  - "요약 1"
+  - "요약 2"
+sources:                     # 확인한 자료
+  - name: "보도자료 제목"
+    url: "https://..."
+tags: [연말정산, 공제]
 ---
 ```
 
-3. Put photos in `assets/images/`, resized to about 1600 px on the long edge and saved as JPEG
-   (quality ~84) under lower-case English file names with hyphens. Always write `alt` text.
-4. Commit and push to `main`. GitHub Pages rebuilds in about 30–60 seconds and the post appears
-   on the home page, in the sitemap and at its own URL automatically. Nothing else to edit.
+본문 마크다운에서 `.table-wrap` 표, `.callout`, `.checklist`, `.steps`, `.key-facts` 클래스를 쓰면 매거진 스타일에 맞게 표시됩니다.
 
-## Writing rules that keep the site credible
+## 배포
 
-- Every number comes from a real booking: rate with taxes, points applied, amount charged at the desk.
-- Prices in the local currency of the stay, with a USD conversion in brackets.
-- No invented facilities, ratings or quotes. If something was not checked, say it was not checked.
-- Affiliate links carry `rel="sponsored"` (the post template adds it) and the page keeps its disclosure.
-
-## Structure
-
-```
-_config.yml            site title, URL, permalink scheme, defaults
-index.html             home page (layout: home)
-about.md               /about/
-disclosure.md          /disclosure/  (affiliate disclosure)
-404.html               custom not-found page
-robots.txt             crawler rules + sitemap reference
-sitemap.xml            generated from pages and posts (Liquid, no plugin)
-_posts/                one Markdown file per post — this is the publishing surface
-_layouts/
-  default.html         <head>, header, footer, SEO + Open Graph + JSON-LD
-  home.html            hero + post grid
-  post.html            article template, hero image, CTA button, disclosure
-  page.html            static pages
-assets/
-  css/style.css        the whole design, one file
-  images/              photos (JPEG, ~1600 px)
-  favicon.svg
-```
-
-## Local preview (optional)
-
-```bash
-gem install jekyll   # once
-jekyll serve         # http://127.0.0.1:4000
-```
-
-GitHub Pages builds with its own Jekyll, so no Gemfile or workflow file is required or wanted.
+main 브랜치에 push하면 GitHub Pages가 Jekyll로 빌드합니다.
