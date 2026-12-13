@@ -237,7 +237,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .post-meta strong { color: var(--ink); font-weight: 600; }
 
 .post-cover { margin: 26px 0 0; }
-.post-cover img { width: 100%; aspect-ratio: 16 / 9; max-height: 460px; object-fit: cover; border-radius: 2px; }
+.post-cover img { width: 100%; max-width: 880px; height: auto; border-radius: 2px; }
 
 .post-wrap { display: grid; grid-template-columns: 1fr; gap: 40px; padding: 34px 0 10px; }
 .post-body { min-width: 0; }
@@ -416,7 +416,10 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   body { font-size: 17.5px; }
   .hero-grid { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr); gap: 22px; padding-top: 36px; }
   .hero-lead-media img { aspect-ratio: 16 / 10; }
-  .hero-side { gap: 18px; }
+  .hero-side { gap: 18px; grid-template-rows: 1fr 1fr; }
+  .hero-mini { height: 100%; }
+  .hero-mini-media { flex: 1 1 auto; min-height: 120px; }
+  .hero-mini-media img { height: 100%; aspect-ratio: auto; object-fit: cover; }
   .layout-2col { grid-template-columns: minmax(0, 1fr) 300px; gap: 46px; }
   .post-wrap { grid-template-columns: minmax(0, 1fr) 200px; gap: 44px; }
   .post-aside { display: block; }
