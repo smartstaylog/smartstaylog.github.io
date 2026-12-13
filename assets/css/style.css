@@ -432,6 +432,11 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   .cat-nav-extra { display: none; }
   .hero-lead-body { padding: 16px 16px 18px; }
   .side-rank strong { font-size: 13.5px; }
+  .post-body table { display: block; overflow-x: auto; font-size: 13.5px; }
+  .post-body th, .post-body td { white-space: normal; min-width: 84px; }
+  .post-body th:first-child, .post-body td:first-child { position: sticky; left: 0; background: #fff; }
+  .post-body th:first-child { background: var(--paper-2); }
+  .post-wrap { gap: 26px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
