@@ -1,0 +1,125 @@
+# -*- coding: utf-8 -*-
+"""SmartStayLog magazine thumbnails — deep navy + mint, Korean system font."""
+from PIL import Image, ImageDraw, ImageFont
+import os
+
+FONT = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
+FONT_SERIF = "/usr/share/fonts/pickle-hwp/NotoSerifCJKkr-Regular.ttf"
+OUT = "assets/images/thumbs"
+os.makedirs(OUT, exist_ok=True)
+
+NAVY = (15, 44, 63)        # #0F2C3F
+NAVY_DEEP = (10, 32, 46)
+MINT = (45, 212, 191)      # #2DD4BF
+WHITE = (245, 249, 250)
+MUTED = (120, 158, 172)
+
+W, H = 1600, 900
+
+
+def band(img):
+    """Very soft vertical wash so the card does not look flat (one blended layer)."""
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    grad = Image.new("RGBA", (1, img.size[1]))
+    px = grad.load()
+    for y in range(img.size[1]):
+        t = y / (img.size[1] - 1)
+        px[0, y] = (255, 255, 255, int(20 * (1 - t) ** 1.4))
+    overlay = grad.resize(img.size)
+    return Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+
+
+def spaced(draw, xy, text, font, fill, tracking=0):
+    x, y = xy
+    for ch in text:
+        draw.text((x, y), ch, font=font, fill=fill)
+        x += draw.textlength(ch, font=font) + tracking
+    return x
+
+
+def bold_text(draw, xy, text, font, fill, weight=2):
+    """Fake a semibold weight with a same-colour stroke (only Regular is installed)."""
+    draw.text(xy, text, font=font, fill=fill, stroke_width=weight, stroke_fill=fill)
+
+
+def make(filename, category, lines, kicker=None):
+    img = Image.new("RGB", (W, H), NAVY)
+    img = band(img)
+    d = ImageDraw.Draw(img)
+
+    # faint oversized ring, bottom-right
+    ring = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(ring)
+    rd.ellipse([W - 520, H - 470, W + 180, H + 230], outline=(45, 212, 191, 26), width=3)
+    rd.ellipse([W - 380, H - 330, W + 40, H + 90], outline=(45, 212, 191, 16), width=2)
+    img = Image.alpha_composite(img.convert("RGBA"), ring)
+
+    # thin mint frame
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W - 1, H - 1], outline=(45, 212, 191, 40), width=2)
+
+    # mint accent rule
+    d.rectangle([96, 118, 216, 124], fill=MINT)
+
+    f_cat = ImageFont.truetype(FONT, 30)
+    f_kick = ImageFont.truetype(FONT, 30)
+    f_mark = ImageFont.truetype(FONT, 26)
+
+    spaced(d, (96, 158), category, f_cat, MINT, tracking=6)
+    if kicker:
+        spaced(d, (96, 210), kicker, f_kick, MUTED, tracking=2)
+
+    # title: auto-fit so every card reads at the same weight
+    body = 104 if len(lines) == 2 else 92
+    while body > 54:
+        f_title = ImageFont.truetype(FONT, body)
+        widest = max(d.textlength(t, font=f_title) for t in lines)
+        if widest <= W - 200:
+            break
+        body -= 2
+    f_title = ImageFont.truetype(FONT, body)
+    line_h = int(body * 1.34)
+    block_h = line_h * len(lines)
+    top = 330 if len(lines) == 2 else 300
+    top = min(top, H - 190 - block_h)
+    y = top
+    for line in lines:
+        bold_text(d, (96, y), line, f_title, WHITE, weight=2)
+        y += line_h
+
+    # bottom rule + watermark
+    d.rectangle([96, H - 128, W - 96, H - 126], fill=(255, 255, 255, 26))
+    spaced(d, (96, H - 104), "SMARTSTAYLOG", f_mark, (150, 186, 198), tracking=5)
+    d.text((W - 96 - d.textlength("인사이트 매거진", font=ImageFont.truetype(FONT, 24)), H - 100),
+           "인사이트 매거진", font=ImageFont.truetype(FONT, 24), fill=MUTED)
+
+    img.convert("RGB").save(os.path.join(OUT, filename), "PNG", optimize=True)
+    print("saved", filename, img.size)
+
+
+CARDS = [
+    ("yearend-tax-2026.png", "시사·경제", ["2026년 귀속 연말정산", "달라진 공제 4가지"], "2027년 2월 정산 대비"),
+    ("minimum-wage-2027.png", "생활정보", ["2027년 최저임금", "월 2,236,300원"], "달라지는 복지 제도까지"),
+    ("winter-energy.png", "생활정보", ["12월 난방비", "고지서 줄이는 순서"], "에너지캐시백·복지할인"),
+    ("generative-ai-2027.png", "IT·AI", ["생성형 AI 활용법", "저작권·표시 의무"], "실수 줄이는 5가지"),
+    ("bali-entry-2027.png", "여행·꿀팁", ["발리 출국 준비", "e-VOA·관광세"], "통합신고 3단계"),
+]
+
+for name, cat, lines, kicker in CARDS:
+    make(name, cat, lines, kicker)
+
+# --- OG image (1200x630) ---
+og = Image.new("RGB", (1200, 630), NAVY)
+d = ImageDraw.Draw(og)
+d.rectangle([0, 0, 1199, 629], outline=(45, 212, 191, 60), width=2)
+d.rectangle([80, 96, 170, 101], fill=MINT)
+f1 = ImageFont.truetype(FONT, 40)
+f2 = ImageFont.truetype(FONT, 74)
+f3 = ImageFont.truetype(FONT, 28)
+spaced(d, (80, 126), "SMARTSTAYLOG", f1, MINT, tracking=4)
+bold_text(d, (78, 226), "오늘의 인사이트", f2, WHITE, weight=3)
+d.text((80, 320), "시사 · 경제 · 생활정보 · 실전 꿀팁", font=ImageFont.truetype(FONT, 36), fill=(212, 228, 234))
+d.rectangle([80, 520, 1120, 522], fill=(255, 255, 255, 30))
+spaced(d, (80, 542), "숫자와 근거로 확인한 생활 정보 매거진", f3, MUTED, tracking=1)
+og.save("assets/images/og-default.png", "PNG", optimize=True)
+print("saved og-default.png", og.size)

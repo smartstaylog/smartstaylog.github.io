@@ -10,7 +10,7 @@
 - `_layouts/category.html` — 카테고리 목록
 - `assets/css/style.css` — 전체 스타일(딥 네이비 #0F2C3F + 민트 #2DD4BF)
 - `assets/js/search.js` + `search.json` — 제목·본문·카테고리 클라이언트 검색
-- `assets/images/thumbs/*.png` — 글 썸네일(1600×900, 생성 스크립트는 `work/make_thumbs.py`)
+- `assets/images/thumbs/*.png` — 글 썸네일(1600×900). 생성 스크립트는 `_tools/make_thumbs.py`(Pillow + Noto Sans CJK KR)
 
 ## 새 글 쓰기
 
