@@ -7,7 +7,7 @@ category: Hotel Reviews
 country: Macau
 stayed: "Nov 1–2, 2026"
 reading_time: 8
-image: /assets/images/macau-night-market.jpg
+image: /assets/images/macau-night-market-street.jpg
 image_alt: "A lantern-lit night market street in Macau's old town, with food stalls and cobblestones, a few minutes' walk from Sofitel Macau at Ponte 16"
 image_caption: "The food street below the hotel, 10 pm on a Sunday."
 og_image: /assets/images/smartstaylog-og.jpg
@@ -77,7 +77,7 @@ Ponte 16 is the only resort actually inside the Historic Centre of Macao, and th
 The best part is unplanned. The street the hotel backs onto turns into a food market at night: cobblestones, strings of flags overhead, beef offal and skewer stalls, fridges of drinks, and locals eating standing up. It is a two-minute walk from the lobby and about seven from Senado Square, and it is where we ended up instead of a restaurant.
 
 <figure class="portrait" markdown="1">
-<img src="{{ '/assets/images/macau-night-market-portrait.jpg' | relative_url }}" alt="Cobblestone night market street in Macau with street-food stalls, overhead bunting and signs pointing to Largo do Senado and the Ruins of St. Paul's" width="1200" height="1600" loading="lazy">
+<img src="{{ '/assets/images/macau-night-market-street-portrait.jpg' | relative_url }}" alt="Cobblestone night market street in Macau with street-food stalls, overhead bunting and signs pointing to Largo do Senado and the Ruins of St. Paul's" width="1200" height="1600" loading="lazy">
 <figcaption markdown="0">The old-town food street on a Sunday night — no reservation required.</figcaption>
 </figure>
 
