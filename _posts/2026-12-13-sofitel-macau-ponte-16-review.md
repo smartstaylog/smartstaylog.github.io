@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Sofitel Macau at Ponte 16 Review: 5-Star Grand Lisboa View for ~$10 with Accor Points"
-description: "One night in a 37 m² Deluxe Room at Sofitel Macau at Ponte 16 for HKD 81.39 — the points maths, the Grand Lisboa view, walk times and the family fine print."
+description: "A 37 m² Deluxe Room at Sofitel Macau at Ponte 16 for ₩13,777 — the points maths, the Grand Lisboa view, walk times and the family fine print."
 date: 2026-12-13 09:00:00 +0900
 category: Hotel Reviews
 country: Macau
