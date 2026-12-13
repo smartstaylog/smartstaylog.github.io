@@ -197,6 +197,7 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 .post-body img { border-radius: 10px; border: 1px solid var(--line); margin: 26px 0 10px; }
 .post-body figure { margin: 26px 0 22px; }
 .post-body figure img { margin: 0; }
+.post-body figure.portrait img { max-width: 470px; margin: 0 auto; }
 .post-body figcaption { margin-top: 9px; font-size: 13px; color: var(--ink-faint); text-align: right; }
 
 .post-body blockquote {

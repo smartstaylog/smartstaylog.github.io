@@ -58,7 +58,7 @@ The building opened in 2008, and the room reads that way in both directions. In 
 
 Our room sat high enough that the window turned out to be the reason to book this hotel rather than a cheaper one two streets back.
 
-<figure markdown="1">
+<figure class="portrait" markdown="1">
 <img src="{{ '/assets/images/sofitel-grand-lisboa-view.jpg' | relative_url }}" alt="Night view from a Sofitel Macau at Ponte 16 room window: the lotus-shaped Grand Lisboa tower lit in blue and purple, surrounded by lit office towers, with traffic on the avenue below" width="720" height="1280" loading="lazy">
 <figcaption markdown="0">10 pm from the room window: the Grand Lisboa's lotus tower, lit.</figcaption>
 </figure>
@@ -76,8 +76,8 @@ Ponte 16 is the only resort actually inside the Historic Centre of Macao, and th
 
 The best part is unplanned. The street the hotel backs onto turns into a food market at night: cobblestones, strings of flags overhead, beef offal and skewer stalls, fridges of drinks, and locals eating standing up. It is a two-minute walk from the lobby and about seven from Senado Square, and it is where we ended up instead of a restaurant.
 
-<figure markdown="1">
-<img src="{{ '/assets/images/macau-night-market.jpg' | relative_url }}" alt="Cobblestone night market street in Macau with street-food stalls, overhead bunting and signs pointing to Largo do Senado and the Ruins of St. Paul's" width="1600" height="1200" loading="lazy">
+<figure class="portrait" markdown="1">
+<img src="{{ '/assets/images/macau-night-market-portrait.jpg' | relative_url }}" alt="Cobblestone night market street in Macau with street-food stalls, overhead bunting and signs pointing to Largo do Senado and the Ruins of St. Paul's" width="1200" height="1600" loading="lazy">
 <figcaption markdown="0">The old-town food street on a Sunday night — no reservation required.</figcaption>
 </figure>
 
