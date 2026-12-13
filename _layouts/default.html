@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- if page.title %}
-  <title>{{ page.title }} · {{ site.title }}</title>
+  {%- assign seo_title = page.seo_title | default: page.title %}
+  {%- if seo_title and seo_title != site.title %}
+  <title>{{ seo_title }} · {{ site.title }}</title>
+  {%- elsif seo_title %}
+  <title>{{ seo_title }} · {{ site.tagline }}</title>
   {%- else %}
   <title>{{ site.title }} · {{ site.tagline }}</title>
   {%- endif %}
@@ -14,7 +17,7 @@
 
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
   <meta property="og:site_name" content="{{ site.title }}">
-  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:title" content="{{ seo_title | default: site.title | escape }}">
   <meta property="og:description" content="{{ meta_description | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:locale" content="en_US">
@@ -22,7 +25,7 @@
   <meta property="og:image" content="{{ og_image | absolute_url }}">
   <meta property="og:image:alt" content="{{ page.image_alt | default: site.title | escape }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+  <meta name="twitter:title" content="{{ seo_title | default: site.title | escape }}">
   <meta name="twitter:description" content="{{ meta_description | escape }}">
   <meta name="twitter:image" content="{{ og_image | absolute_url }}">
 

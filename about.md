@@ -1,6 +1,7 @@
 ---
 layout: page
 title: About SmartStayLog
+seo_title: "About"
 description: "What SmartStayLog is: hotel and travel guides with the real numbers — cash, points, taxes, walk times and the fine print."
 permalink: /about/
 ---
