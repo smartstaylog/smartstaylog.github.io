@@ -1,0 +1,61 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Asia · budget luxury · family travel</p>
+    <h1 class="hero-title">Five-star stays,<br>everyday budgets.</h1>
+    <p class="hero-lede">
+      Real hotel reviews from Asia with the numbers left in: what the room cost, what the points
+      were worth, how far the walk to the old town really is, and whether it works with a kid in tow.
+    </p>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="section-head">
+    <h2>Latest guides</h2>
+    <p class="section-note">{{ site.posts | size }} published</p>
+  </div>
+
+  <div class="post-grid">
+    {%- for post in site.posts %}
+    <article class="card">
+      <a class="card-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        {%- if post.image %}
+        <img src="{{ post.image | relative_url }}" alt="" loading="lazy" width="640" height="430">
+        {%- endif %}
+      </a>
+      <div class="card-body">
+        <p class="card-kicker">{{ post.category | default: "Travel" }}{% if post.country %} · {{ post.country }}{% endif %}</p>
+        <h3 class="card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="card-desc">{{ post.description | default: post.excerpt | strip_html | truncate: 148 }}</p>
+        <p class="card-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+          {%- if post.reading_time %} · {{ post.reading_time }} min read{% endif %}
+        </p>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap strip-inner">
+    <div class="strip-item">
+      <span class="strip-num">01</span>
+      <h3>The real price</h3>
+      <p>Cash, points, taxes and the amount actually charged at the desk — in one table.</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-num">02</span>
+      <h3>Points maths</h3>
+      <p>What each reward point was worth on the night, so you can judge your own redemptions.</p>
+    </div>
+    <div class="strip-item">
+      <span class="strip-num">03</span>
+      <h3>With kids</h3>
+      <p>Bed-sharing rules, free breakfast cut-offs, walk times and what to pack instead.</p>
+    </div>
+  </div>
+</section>

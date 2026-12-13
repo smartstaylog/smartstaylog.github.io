@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- if page.title %}
+  <title>{{ page.title }} · {{ site.title }}</title>
+  {%- else %}
+  <title>{{ site.title }} · {{ site.tagline }}</title>
+  {%- endif %}
+  {%- assign meta_description = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 158 %}
+  <meta name="description" content="{{ meta_description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+
+  <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ meta_description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:locale" content="en_US">
+  {%- assign og_image = page.og_image | default: page.image | default: "/assets/images/smartstaylog-og.jpg" %}
+  <meta property="og:image" content="{{ og_image | absolute_url }}">
+  <meta property="og:image:alt" content="{{ page.image_alt | default: site.title | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+  <meta name="twitter:description" content="{{ meta_description | escape }}">
+  <meta name="twitter:image" content="{{ og_image | absolute_url }}">
+
+  <meta name="theme-color" content="#12212b">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+
+  {%- if page.layout == 'post' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ page.title | jsonify }},
+    "description": {{ page.description | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+    "image": [{{ og_image | absolute_url | jsonify }}],
+    "author": { "@type": "Person", "name": {{ site.author.name | jsonify }} },
+    "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }}, "logo": { "@type": "ImageObject", "url": "{{ '/assets/favicon.svg' | absolute_url }}" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": {{ page.url | absolute_url | jsonify }} },
+    "articleSection": {{ page.category | default: "Travel" | jsonify }}
+  }
+  </script>
+  {%- endif %}
+  {%- if page.layout == 'home' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": {{ site.title | jsonify }},
+    "url": {{ '/' | absolute_url | jsonify }},
+    "description": {{ site.description | jsonify }}
+  }
+  </script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-text">SmartStayLog</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="{{ '/' | relative_url }}">Guides</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/disclosure/' | relative_url }}">Disclosure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand">{{ site.title }}</p>
+          <p class="footer-note">{{ site.tagline }}.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="{{ '/' | relative_url }}">Guides</a>
+          <a href="{{ '/about/' | relative_url }}">About</a>
+          <a href="{{ '/disclosure/' | relative_url }}">Affiliate disclosure</a>
+          <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap</a>
+        </nav>
+      </div>
+      <p class="disclosure">
+        <strong>Disclosure:</strong> Some links on this site are affiliate links. If you book or buy
+        through them, we may earn a small commission at no extra cost to you. We only link to stays,
+        tools and trips we would use ourselves, and every price and points figure we publish comes
+        from a stay we actually paid for.
+      </p>
+      <p class="copyright">© {{ 'now' | date: '%Y' }} {{ site.title }}. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

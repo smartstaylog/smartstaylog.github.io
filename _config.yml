@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------------------
+# SmartStayLog — site settings
+# Live site: https://smartstaylog.github.io
+# GitHub Pages builds this automatically (branch: main, folder: /) with Jekyll.
+# To publish a new post, add a Markdown file to _posts/ — nothing else needed.
+# ---------------------------------------------------------------------------
+
+title: SmartStayLog
+tagline: Asia budget luxury, points stays & family travel — with the real numbers
+description: >-
+  Honest, numbers-first hotel reviews and travel guides across Asia: points
+  redemptions, budget-luxury stays, and practical tips for travelling with kids.
+
+url: "https://smartstaylog.github.io"
+baseurl: ""
+
+lang: en
+timezone: Asia/Seoul
+
+author:
+  name: Sangjun
+  bio: Travels Asia with a points balance and a carry-on. Writes down what every stay actually cost.
+
+# Permalinks: _posts/2026-12-13-sofitel-macau-ponte-16-review.md
+#   -> https://smartstaylog.github.io/sofitel-macau-ponte-16-review/
+permalink: /:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

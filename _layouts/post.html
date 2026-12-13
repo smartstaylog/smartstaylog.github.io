@@ -1,0 +1,69 @@
+---
+layout: default
+---
+<article class="post">
+  <header class="post-header">
+    <div class="wrap narrow">
+      <p class="post-kicker">
+        <a href="{{ '/' | relative_url }}">Guides</a>
+        <span aria-hidden="true">/</span>
+        {{ page.category | default: "Travel" }}{% if page.country %} · {{ page.country }}{% endif %}
+      </p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      <p class="post-dek">{{ page.description }}</p>
+      <p class="post-meta">
+        <span>{{ site.author.name }}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        {%- if page.reading_time %}
+        <span aria-hidden="true">·</span>
+        <span>{{ page.reading_time }} min read</span>
+        {%- endif %}
+        {%- if page.stayed %}
+        <span aria-hidden="true">·</span>
+        <span>Stayed {{ page.stayed }}</span>
+        {%- endif %}
+      </p>
+    </div>
+  </header>
+
+  {%- if page.image %}
+  <figure class="post-hero">
+    <div class="wrap">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}" width="1600" height="1200">
+      {%- if page.image_caption %}
+      <figcaption>{{ page.image_caption }}</figcaption>
+      {%- endif %}
+    </div>
+  </figure>
+  {%- endif %}
+
+  <div class="wrap narrow post-body">
+    {{ content }}
+  </div>
+
+  {%- if page.cta_url %}
+  <aside class="cta">
+    <div class="wrap narrow">
+      <p class="cta-kicker">Planning the same trip?</p>
+      <a class="cta-button" href="{{ page.cta_url }}" rel="sponsored noopener" target="_blank">
+        {{ page.cta_label | default: "Check live rates" }}
+      </a>
+      {%- if page.cta_note %}
+      <p class="cta-note">{{ page.cta_note }}</p>
+      {%- endif %}
+    </div>
+  </aside>
+  {%- endif %}
+
+  <footer class="post-footer">
+    <div class="wrap narrow">
+      <p class="post-disclosure">
+        <strong>Disclosure:</strong> Some links on this site are affiliate links, including the rate
+        link above. If you book through them we may earn a commission at no extra cost to you. Prices,
+        points and policies were correct at the time of our stay — always re-check them before booking.
+      </p>
+      <p class="post-back"><a href="{{ '/' | relative_url }}">← All guides</a></p>
+    </div>
+  </footer>
+</article>
