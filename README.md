@@ -1,6 +1,6 @@
 # SmartStayLog
 
-Numbers-first hotel reviews and budget-luxury travel guides across Asia.
+Numbers-first hotel reviews and budget-luxury travel guides.
 Live at **https://smartstaylog.github.io** — hosted free on GitHub Pages, built by Jekyll on every push to `main`.
 
 ## Publishing a new post (the whole process)

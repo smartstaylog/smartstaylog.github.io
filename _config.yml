@@ -6,10 +6,10 @@
 # ---------------------------------------------------------------------------
 
 title: SmartStayLog
-tagline: Asia budget luxury, points stays & family travel — with the real numbers
+tagline: Budget luxury, points stays & real travel numbers
 description: >-
-  Honest, numbers-first hotel reviews and travel guides across Asia: points
-  redemptions, budget-luxury stays, and practical tips for travelling with kids.
+  Honest, numbers-first hotel reviews and travel guides: points redemptions,
+  budget-luxury stays, and practical tips for travelling with kids.
 
 url: "https://smartstaylog.github.io"
 baseurl: ""
@@ -18,8 +18,8 @@ lang: en
 timezone: Asia/Seoul
 
 author:
-  name: Sangjun
-  bio: Travels Asia with a points balance and a carry-on. Writes down what every stay actually cost.
+  name: SmartStayLog
+  bio: Hotel and travel guides with the real numbers — rates, points, taxes and the fine print.
 
 # Permalinks: _posts/2026-12-13-sofitel-macau-ponte-16-review.md
 #   -> https://smartstaylog.github.io/sofitel-macau-ponte-16-review/

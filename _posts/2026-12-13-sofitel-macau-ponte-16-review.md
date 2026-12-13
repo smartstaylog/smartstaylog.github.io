@@ -94,13 +94,13 @@ For a city where the typical plan is "take a taxi from a casino to another casin
 
 If you are travelling with a child, the details that actually decide the budget are these:
 
-- **One child under 12 stays free** when sharing existing bedding with parents. Our booking terms also stated that one child under 12 eats breakfast free under the same conditions. Note that the hotel's published buffet prices list children 4–12 at around HK$101, so **confirm the free child breakfast with the hotel when you book** — it usually depends on the rate plan or loyalty programme, not just the room.
+- **One child under 12 stays free** when sharing existing bedding with parents. The booking terms for the room also stated that one child under 12 eats breakfast free under the same conditions. Note that the hotel's published buffet prices list children 4–12 at around HK$101, so **confirm the free child breakfast with the hotel when you book** — it usually depends on the rate plan or loyalty programme, not just the room.
 - **22 connecting rooms and 10 family suites** exist if you need a second room or a door between you and a sleeping child.
 - The pool terrace is a genuinely good afternoon for a kid after a morning of walking the old town, and it is free.
 
 ## The eco-friendly detail nobody tells you
 
-The hotel runs a no-single-use-plastic policy in the rooms: there are no disposable toothbrushes, razors or other single-use plastic amenities waiting for you. **Bring your own toothbrush and toothpaste, or ask the front desk** — they will supply what you need. It is a small thing that catches people out at 11 pm after a flight, and it is the direction most five-stars in Asia are moving.
+The hotel runs a no-single-use-plastic policy in the rooms: there are no disposable toothbrushes, razors or other single-use plastic amenities waiting for you. **Bring your own toothbrush and toothpaste, or ask the front desk** — they will supply what you need. It is a small thing that catches people out at 11 pm after a flight, and it is the direction most five-stars are moving.
 
 ## Who should book this hotel
 
