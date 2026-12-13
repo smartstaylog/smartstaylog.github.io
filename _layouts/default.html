@@ -29,7 +29,7 @@
   <meta name="theme-color" content="#12212b">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
 
   {%- if page.layout == 'post' %}
   <script type="application/ld+json">
