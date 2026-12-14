@@ -18,6 +18,10 @@ baseurl: ""
 lang: ko
 timezone: Asia/Seoul
 
+# Google Analytics 4 — 속성 "오늘의 인사이트 (smartstaylog.github.io)"
+# 계정 SmartStayLog / 웹 스트림 "SmartStayLog Web" (2026-12-14 개설)
+google_analytics: G-Q83T2GGRPD
+
 author:
   name: SmartStayLog 편집팀
   bio: 공식 자료와 보도자료를 확인해 생활에 필요한 숫자만 골라 정리합니다.
