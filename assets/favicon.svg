@@ -1,7 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="오늘의 인사이트">
-  <rect width="64" height="64" rx="6" fill="#0F2C3F"/>
-  <rect x="14" y="17" width="17" height="4" fill="#2DD4BF"/>
-  <rect x="14" y="27" width="36" height="4" fill="#F5F9FA"/>
-  <rect x="14" y="37" width="27" height="4" fill="#F5F9FA"/>
-  <rect x="14" y="47" width="12" height="4" fill="#2DD4BF"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2232"/>
+      <stop offset="100%" stop-color="#163F59"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2DD4BF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Editorial S / folded pages mark -->
+  <path d="M18 22.5C18 18.9 20.9 16 24.5 16H38.5C39.9 16 41 17.1 41 18.5C41 19.9 39.9 21 38.5 21H25.5C24.1 21 23 22.1 23 23.5C23 24.9 24.1 26 25.5 26H36.5C41.2 26 45 29.8 45 34.5V39.5C45 44.2 41.2 48 36.5 48H21.5C20.1 48 19 46.9 19 45.5C19 44.1 20.1 43 21.5 43H36.5C38.4 43 40 41.4 40 39.5V35.5C40 33.6 38.4 32 36.5 32H25.5C21.4 32 18 28.6 18 24.5V22.5Z" fill="#F8FAFC"/>
+  <!-- Insight 4-point spark -->
+  <path d="M47.5 11L49.2 15.8L54 17.5L49.2 19.2L47.5 24L45.8 19.2L41 17.5L45.8 15.8L47.5 11Z" fill="url(#mint)"/>
+  <!-- Subtle editorial accent bar -->
+  <rect x="18" y="37" width="11" height="3.5" rx="1.75" fill="url(#mint)"/>
 </svg>

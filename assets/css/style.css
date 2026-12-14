@@ -83,9 +83,10 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .brand-mark {
   width: 52px; height: 52px; flex: none;
   display: grid; place-items: center;
-  background: var(--navy); color: var(--mint);
-  font-size: 15px; font-weight: 700; letter-spacing: 0.08em;
-  border-radius: 2px;
+  background: transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(15, 44, 63, 0.14);
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.12; }
 .brand-en { font-size: 10.5px; letter-spacing: 0.22em; color: var(--ink-faint); text-transform: uppercase; }
