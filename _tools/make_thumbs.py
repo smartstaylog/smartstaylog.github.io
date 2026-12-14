@@ -112,6 +112,7 @@ CARDS = [
     ("monthly-rent-tax-credit-2026.png", "생활정보", ["월세 세액공제", "서류 3장이면 끝"], "집주인 동의서는 없습니다"),
     ("dependent-deduction-guide-2026.png", "생활정보", ["부양가족 공제", "탈락은 소득에서 갈린다"], "100만 원 → 2027년 300만 원"),
     ("card-deduction-strategy-2026.png", "시사·경제", ["카드 소득공제", "25% 넘긴 뒤의 순서"], "2026 한도 확대 · 2027 개편"),
+    ("pension-account-structure-2026.png", "시사·경제", ["연금계좌 세 층", "잠기는 조건"], "148만 5천 원 환급 · 12월 31일 마감"),
 ]
 
 for name, cat, lines, kicker in CARDS:
