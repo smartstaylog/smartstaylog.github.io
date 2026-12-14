@@ -16,6 +16,8 @@ sources:
     url: "https://kemenimipas.go.id/berita-utama/mulai-1-oktober-deklarasi-kedatangan-penumpang-wajib-dilakukan-di-aplikasi-all-indonesia"
   - name: "All Indonesia 공식 포털(인도네시아 이민총국)"
     url: "https://allindonesia.imigrasi.go.id/"
+  - name: "인도네시아 관세청 — All Indonesia 자주 묻는 질문(가족·단체 제출, 도착일까지 작성)"
+    url: "https://old.beacukai.go.id/websitenewV2/faq/frequently-asked-questions-terkait-all-indonesia.html"
   - name: "주인도네시아 대한민국 대사관 — 발리 관광세 시행 안내"
     url: "https://overseas.mofa.go.kr/id-ko/brd/m_2864/view.do?seq=1345256"
   - name: "러브발리 — 발리 관광세 공식 납부(발리주정부)"
@@ -54,9 +56,9 @@ tags: [전자신고서, AllIndonesia, TDAC, SGAC, MDAC, 해외여행]
 
 ## 1. 인도네시아(발리) — All Indonesia 하나로 합쳐졌습니다
 
-인도네시아는 2025년 10월 1일부터 모든 국제공항과 항구에서 **All Indonesia** 작성을 의무화했습니다. 기존에 따로 내던 입국신고, 세관신고(e-CD), 건강신고(SATUSEHAT Health Pass), 검역신고가 하나로 합쳐졌습니다. 도착 3일 전부터 웹사이트나 앱에서 작성하고, 제출 뒤 나오는 QR코드를 입국심사와 세관에서 보여 주면 됩니다. 수수료는 없고 카드 정보를 입력하는 단계도 없습니다.
+인도네시아는 2025년 10월 1일부터 모든 국제공항과 항구에서 **All Indonesia** 작성을 의무화했습니다. 기존에 따로 내던 입국신고, 세관신고(e-CD), 건강신고(SATUSEHAT Health Pass), 검역신고가 하나로 합쳐졌습니다. 도착 3일 전부터 도착일까지 웹사이트나 앱에서 작성하고, 제출 뒤 나오는 QR코드를 입국심사와 세관에서 보여 주면 됩니다. 수수료는 없고 카드 정보를 입력하는 단계도 없습니다.
 
-미리 내지 않으면 공항에서 수동 심사로 넘어가 줄이 길어질 수 있다고 인도네시아 이민부는 안내합니다. 가족은 대표 1명이 함께 작성할 수 있습니다.
+미리 내지 않으면 공항에서 수동 심사로 넘어가 줄이 길어질 수 있다고 인도네시아 이민부는 안내합니다. 가족·일행은 대표 1명이 최대 10명까지 한 번에 신고하고, 심사에서는 대표의 QR코드 하나를 보여 주면 됩니다. 다만 각자 여권 정보를 따로 넣어야 하고, 인도네시아 국민과 외국인이 섞인 일행은 따로 내야 합니다.
 
 비자와 관광세는 별개입니다. 발리에서 도착비자(VOA)를 받으면 50만 루피아를 따로 내고, 발리 관광세 1인 15만 루피아도 러브발리(lovebali.baliprov.go.id)에서 결제합니다. 관광세는 입국할 때마다 대상이 됩니다. 발리 입국 절차를 비자·통합신고·관광세 순서로 정리한 글은 [2027년 발리 출국 전 필수 체크리스트](/bali-entry-2027/)에 있습니다.
 
