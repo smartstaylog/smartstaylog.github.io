@@ -117,6 +117,7 @@ CARDS = [
     ("pipe-freeze-repair-2026.png", "생활정보", ["수도계량기 동파", "채우고 틀고 녹이기"], "수리비는 누구 몫일까"),
     ("travel-card-fx-2026.png", "여행·꿀팁", ["환전 수수료 0원", "세 카드의 다른 조건"], "58종 · 46종 · 17종"),
     ("ai-voice-phishing-2026.png", "IT·AI", ["AI 보이스피싱", "끊고 직접 확인"], "안심차단 3종 · 신고 번호"),
+    ("dual-income-deduction-owner-2026.png", "시사·경제", ["맞벌이 공제", "가져올 것과 못 가져올 것"], "배우자 소득 100만 원이 갈림길"),
 ]
 
 for name, cat, lines, kicker in CARDS:
