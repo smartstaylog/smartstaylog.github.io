@@ -119,6 +119,9 @@ CARDS = [
     ("travel-esim-roaming-2026.png", "여행·꿀팁", ["해외여행 데이터", "로밍·eSIM·유심"], "하루 11,000원, 300MB vs 1GB"),
     ("ai-voice-phishing-2026.png", "IT·AI", ["AI 보이스피싱", "끊고 직접 확인"], "안심차단 3종 · 신고 번호"),
     ("dual-income-deduction-owner-2026.png", "시사·경제", ["맞벌이 공제", "가져올 것과 못 가져올 것"], "배우자 소득 100만 원이 갈림길"),
+    ("arrival-cards-4-countries-2027.png", "여행·꿀팁", ["입국 전 전자신고서", "네 나라, 모두 무료"], "발리·태국·싱가포르·말레이시아"),
+    ("youth-future-savings-2027.png", "시사·경제", ["청년미래적금", "우대형 15%·지방 25%"], "2027년 3차 모집 1분기"),
+    ("minimum-wage-net-pay-2027.png", "생활정보", ["2027년 최저임금", "실수령액 201만 원대"], "4대보험 22만 원 공제"),
 ]
 
 for name, cat, lines, kicker in CARDS:
