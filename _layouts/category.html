@@ -27,9 +27,7 @@ layout: default
   </div>
 
   {%- if page.category == "여행·꿀팁" %}
-  <div class="cat-affiliate">
-    {% include trip-affiliate-links.html context="category" %}
-  </div>
+  {% include trip-dynamic-banner.html %}
   {%- endif %}
 
   <nav class="cat-links" aria-label="다른 카테고리">

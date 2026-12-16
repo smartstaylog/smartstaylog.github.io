@@ -424,9 +424,20 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 }
 .affiliate-box p.affiliate-box-note { margin: 0; font-size: 12px; line-height: 1.65; color: var(--ink-faint); }
 
-/* 카테고리 페이지 하단 — 글 하단과 같은 작은 제휴 박스 */
-.cat-affiliate { max-width: 660px; }
-.cat-affiliate .affiliate-box { margin-top: 40px; }
+/* 여행·꿀팁 카테고리 하단 — 트립닷컴 동적 배너 (728x90) */
+.trip-dynamic { margin: 40px 0 0; }
+.trip-dynamic-title {
+  max-width: 728px; margin: 0 auto 10px;
+  font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.trip-dynamic-frame { width: 100%; max-width: 728px; margin: 0 auto; overflow: hidden; }
+.trip-dynamic-inner { width: 728px; height: 90px; transform-origin: top left; }
+.trip-dynamic-inner iframe { display: block; width: 728px; height: 90px; border: 0; }
+.trip-dynamic-note {
+  max-width: 728px; margin: 10px auto 0;
+  font-size: 12px; line-height: 1.65; color: var(--ink-faint);
+}
 
 /* ---------- Responsive ---------- */
 
@@ -468,7 +479,6 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   .post-body th:first-child { background: var(--paper-2); }
   .post-wrap { gap: 26px; }
   .affiliate-box { padding: 16px 16px 17px; }
-  .cat-affiliate { max-width: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
