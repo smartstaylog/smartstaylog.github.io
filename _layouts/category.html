@@ -26,6 +26,10 @@ layout: default
     {%- endfor %}
   </div>
 
+  {%- if page.category == "여행·꿀팁" %}
+  {% include trip-searchbox.html %}
+  {%- endif %}
+
   <nav class="cat-links" aria-label="다른 카테고리">
     <a href="{{ '/' | relative_url }}">전체 글</a>
     {%- for cat in site.data.categories %}

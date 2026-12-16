@@ -399,6 +399,41 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .lost h1 { font-size: 36px; margin: 0 0 12px; }
 .lost p { color: var(--ink-soft); }
 
+/* ---------- Trip.com affiliate (제휴 위젯·링크) ---------- */
+
+.affiliate-widget {
+  margin: 6px 0 34px; padding: 24px 22px 26px;
+  background: var(--mint-wash); border: 1px solid #d5eeea; border-top: 3px solid var(--mint);
+}
+.affiliate-widget-head h2 { margin: 0 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+.affiliate-widget-head p { margin: 0 0 18px; font-size: 13.5px; line-height: 1.68; color: var(--ink-soft); }
+.trip-widget { width: 100%; max-width: 900px; margin: 0 auto; overflow: hidden; }
+.trip-widget-frame { width: 900px; height: 200px; transform-origin: top left; }
+.trip-widget-frame iframe { display: block; width: 900px; height: 200px; border: 0; }
+
+.affiliate-box {
+  margin: 34px 0 0; padding: 18px 20px 19px;
+  border: 1px solid var(--line); border-left: 3px solid var(--mint); background: #fff;
+}
+.post-body .affiliate-box p { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-soft); }
+.post-body .affiliate-box p.affiliate-box-title {
+  margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink-faint);
+}
+.post-body .affiliate-box p.affiliate-box-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
+.post-body .affiliate-box p.affiliate-box-links a {
+  display: inline-block; padding: 10px 16px; background: var(--navy); color: #fff;
+  font-size: 13.5px; font-weight: 700; text-decoration: none;
+}
+.post-body .affiliate-box p.affiliate-box-links a:hover { background: var(--mint-deep); color: #fff; }
+.post-body .affiliate-box p.affiliate-box-links a.is-secondary {
+  background: #fff; color: var(--navy); border: 1px solid var(--line-strong);
+}
+.post-body .affiliate-box p.affiliate-box-links a.is-secondary:hover {
+  background: var(--mint-wash); border-color: var(--mint); color: var(--navy);
+}
+.post-body .affiliate-box p.affiliate-box-note { margin: 0; font-size: 12px; line-height: 1.65; color: var(--ink-faint); }
+
 /* ---------- Responsive ---------- */
 
 @media (min-width: 620px) {
@@ -438,6 +473,9 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   .post-body th:first-child, .post-body td:first-child { position: sticky; left: 0; background: #fff; }
   .post-body th:first-child { background: var(--paper-2); }
   .post-wrap { gap: 26px; }
+  .affiliate-widget { padding: 20px 16px 22px; }
+  .affiliate-widget-head h2 { font-size: 17px; }
+  .affiliate-box { padding: 16px 16px 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

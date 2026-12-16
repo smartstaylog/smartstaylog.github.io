@@ -48,6 +48,10 @@ layout: default
 
       {{ content }}
 
+      {%- if page.category == "여행·꿀팁" %}
+      {% include trip-affiliate-links.html %}
+      {%- endif %}
+
       <section class="sources">
         <h2>확인한 자료</h2>
         <ul>
@@ -58,7 +62,11 @@ layout: default
         <p><small>기준일 {{ page.date | date: "%Y년 %-m월 %-d일" }}. 제도와 요금은 이후 바뀔 수 있으니 신청·결제 전에 원문을 다시 확인하세요.</small></p>
       </section>
 
+      {%- if page.category == "여행·꿀팁" %}
+      <p class="editor-note">이 글은 공개된 공고·보도자료·공식 안내를 대조해 작성했습니다. 확인되지 않은 내용은 ‘미확정’으로 표시했고, 본문 아래 제휴 링크는 예약 편의를 위해 제공하는 것으로 글의 내용이나 숫자를 대가로 받은 것이 아닙니다.</p>
+      {%- else %}
       <p class="editor-note">이 글은 공개된 공고·보도자료·공식 안내를 대조해 작성했습니다. 확인되지 않은 내용은 ‘미확정’으로 표시했고, 특정 상품이나 업체를 추천하지 않습니다.</p>
+      {%- endif %}
     </div>
 
     <aside class="post-aside" aria-label="목차">
