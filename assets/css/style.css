@@ -411,6 +411,15 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .trip-widget-frame { width: 900px; height: 200px; transform-origin: top left; }
 .trip-widget-frame iframe { display: block; width: 900px; height: 200px; border: 0; }
 
+.affiliate-widget-links { display: none; flex-wrap: wrap; gap: 8px; margin: 0; }
+.affiliate-widget-links a {
+  display: inline-block; padding: 12px 18px; background: var(--navy); color: #fff;
+  font-size: 14px; font-weight: 700;
+}
+.affiliate-widget-links a:hover { background: var(--mint-deep); color: #fff; }
+.affiliate-widget-links a.is-secondary { background: #fff; color: var(--navy); border: 1px solid var(--line-strong); }
+.affiliate-widget-links a.is-secondary:hover { background: #fff; border-color: var(--mint); color: var(--navy); }
+
 .affiliate-box {
   margin: 34px 0 0; padding: 18px 20px 19px;
   border: 1px solid var(--line); border-left: 3px solid var(--mint); background: #fff;
@@ -476,6 +485,12 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   .affiliate-widget { padding: 20px 16px 22px; }
   .affiliate-widget-head h2 { font-size: 17px; }
   .affiliate-box { padding: 16px 16px 17px; }
+}
+
+@media (max-width: 619px) {
+  /* 모바일에서는 900px 위젯을 축소하는 대신 링크 버튼으로 대신합니다. */
+  .trip-widget { display: none; }
+  .affiliate-widget-links { display: flex; }
 }
 
 @media (prefers-reduced-motion: reduce) {

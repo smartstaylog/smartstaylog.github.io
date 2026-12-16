@@ -12,6 +12,10 @@
       <iframe border="0" src="https://kr.trip.com/partners/widgets/S22264342?Allianceid=11714396&SID=338332849&trip_sub1=sslg-searchbox" style="width:900px;height:200px" frameborder="0" scrolling="no" style="border:none" id="S22264342"></iframe>
     </div>
   </div>
+  <p class="affiliate-widget-links">
+    <a href="https://kr.trip.com/hotels/?Allianceid=11714396&amp;SID=338332849&amp;trip_sub1=sslg-travel-hotel&amp;trip_sub3=D22264258" target="_blank" rel="sponsored nofollow noopener">숙소 검색 →</a>
+    <a class="is-secondary" href="https://kr.trip.com/flights/?Allianceid=11714396&amp;SID=338332849&amp;trip_sub1=sslg-travel-flight&amp;trip_sub3=D22264258" target="_blank" rel="sponsored nofollow noopener">항공권 검색 →</a>
+  </p>
 </section>
 <script>
   (function () {
@@ -20,6 +24,7 @@
     var inner = box.querySelector('.trip-widget-frame');
     if (!inner) return;
     function fit() {
+      if (!box.clientWidth) return;
       var scale = Math.min(1, box.clientWidth / 900);
       inner.style.transform = 'scale(' + scale + ')';
       box.style.height = Math.round(200 * scale) + 'px';
