@@ -2,14 +2,16 @@
   Trip.com Partners 동적 배너 (Ad ID DB22264671 / Site ID 338332849)
   파트너스 대시보드 > Affiliate Tools > Dynamic Banner 에서 생성한 728x90 배너입니다.
   설정: 한국어 · 호텔 · 발리(Bali) · Auto Scroll · trip_sub1=sslg-travel-category
-  여행·꿀팁 카테고리 페이지 하단 한 곳에만 넣습니다.
+  여행·꿀팁 카테고리 페이지와 모든 글 하단에 넣습니다.
+  게시 위치 구분용 trip_sub1 은 include sub1 인자로 바꿀 수 있습니다 (기본값 sslg-travel-category).
   좁은 화면에서는 728px 고정 폭을 줄여 그리지 않고 배율만 낮춰 잘리지 않게 맞춥니다.
 {%- endcomment -%}
+{%- assign dynamic_banner_sub1 = include.sub1 | default: "sslg-travel-category" -%}
 <section class="trip-dynamic" aria-label="트립닷컴 발리 숙소 추천">
   <p class="trip-dynamic-title">발리 숙소 최저가 · 트립닷컴 제휴</p>
   <div class="trip-dynamic-frame" data-trip-dynamic>
     <div class="trip-dynamic-inner">
-      <iframe border="0" src="https://kr.trip.com/partners/widgets/DB22264671?Allianceid=11714396&amp;SID=338332849&amp;trip_sub1=sslg-travel-category" style="width:728px;height:90px;border:0" frameborder="0" scrolling="no" id="DB22264671" title="트립닷컴 발리 숙소 최저가 배너"></iframe>
+      <iframe border="0" src="https://kr.trip.com/partners/widgets/DB22264671?Allianceid=11714396&amp;SID=338332849&amp;trip_sub1={{ dynamic_banner_sub1 }}" style="width:728px;height:90px;border:0" frameborder="0" scrolling="no" id="DB22264671" title="트립닷컴 발리 숙소 최저가 배너"></iframe>
     </div>
   </div>
   <p class="trip-dynamic-note">이 페이지에는 트립닷컴 파트너스 제휴 링크가 포함되어 있습니다. 링크를 거쳐 예약이 이뤄지면 이 사이트가 트립닷컴으로부터 소개 수수료를 받을 수 있으며, 예약금액은 트립닷컴에서 결제하는 금액 그대로입니다.</p>

@@ -424,7 +424,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 }
 .affiliate-box p.affiliate-box-note { margin: 0; font-size: 12px; line-height: 1.65; color: var(--ink-faint); }
 
-/* 여행·꿀팁 카테고리 하단 — 트립닷컴 동적 배너 (728x90) */
+/* 여행·꿀팁 카테고리·모든 글 하단 — 트립닷컴 동적 배너 (728x90) */
 .trip-dynamic { margin: 40px 0 0; }
 .trip-dynamic-title {
   max-width: 728px; margin: 0 auto 10px;
@@ -435,8 +435,9 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
 .trip-dynamic-inner { width: 728px; height: 90px; transform-origin: top left; }
 .trip-dynamic-inner iframe { display: block; width: 728px; height: 90px; border: 0; }
 .trip-dynamic-note {
-  max-width: 728px; margin: 10px auto 0;
-  font-size: 12px; line-height: 1.65; color: var(--ink-faint);
+  max-width: 728px; margin: 6px auto 0;
+  font-size: 10px; line-height: 1.45; letter-spacing: -0.01em;
+  color: #9ca3af; opacity: 0.75;
 }
 
 /* ---------- Responsive ---------- */
