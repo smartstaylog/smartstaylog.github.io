@@ -1,0 +1,1277 @@
+# -*- coding: utf-8 -*-
+"""트래블코드 데이터셋 — 2026-12-18 공식 페이지 조사 결과 기반.
+   모든 항목은 조사 원문(트립닷컴 / 클룩·KKday·아고다·부킹닷컴)에 기록된 값만 사용합니다.
+"""
+
+UPDATED = "2026-12-18"
+VERIFIED = "2026-12-18"
+TRIP_VERIFIED_DT = "2026-12-18T20:05:00+09:00"
+OTHER_VERIFIED_DT = "2026-12-18T23:45:00+09:00"
+RATE_KRW_PER_USD = 1346  # 조사 원문에 표시된 원화 환산액 기준(USD 10 ≈ 13,459원)
+
+TRIP_ALLIANCE_ID = "11714396"
+TRIP_SID = "338332849"
+TRIP_SUB1_PREFIX = "travelcode-"
+
+CAT_LABELS = {
+    "hotel": "호텔·숙소", "flight": "항공권", "activity": "투어·액티비티",
+    "transport": "교통·패스", "car": "렌터카", "airport": "공항픽업·샌딩",
+    "insurance": "여행자보험", "package": "항공+호텔", "all": "전 상품",
+}
+
+REGION_LABELS = {
+    "japan": "일본", "thailand": "태국", "vietnam": "베트남", "indonesia": "인도네시아(발리)",
+    "china": "중국", "taiwan": "대만", "singapore": "싱가포르", "malaysia": "말레이시아",
+    "hongkong": "홍콩", "macau": "마카오", "philippines": "필리핀", "australia": "호주",
+    "usa": "미국", "switzerland": "스위스", "europe": "유럽", "korea": "국내(한국)",
+}
+
+DESTS = [
+    ("", "선택 안 함 — 전 지역 공통 코드만"),
+    ("japan", "일본"), ("thailand", "태국"), ("vietnam", "베트남"), ("indonesia", "인도네시아(발리)"),
+    ("china", "중국"), ("taiwan", "대만"), ("singapore", "싱가포르"), ("malaysia", "말레이시아"),
+    ("hongkong", "홍콩"), ("macau", "마카오"), ("philippines", "필리핀"), ("australia", "호주"),
+    ("usa", "미국"), ("switzerland", "스위스"), ("europe", "유럽(프랑스·독일 등)"), ("korea", "국내(한국)"),
+]
+
+CARDS = ["신한카드", "KB국민카드", "삼성카드", "현대카드", "우리카드", "하나카드", "롯데카드", "NH농협카드", "BC카드", "마스터카드", "Visa", "유니온페이"]
+
+OTAS = {
+    "trip": {
+        "key": "trip", "name": "트립닷컴", "en": "Trip.com", "path": "trip/",
+        "brand_color": "#2f6fed", "initial": "T",
+        "tagline": "반값 캠페인 · 카드사 코드 · 지역 한정 쿠폰",
+        "home": "https://kr.trip.com/",
+        "max_discount": "50%", "max_discount_note": "항공·호텔 최대 50%",
+        "verified_dt": TRIP_VERIFIED_DT,
+        "cta_hotel": ("트립닷컴 호텔 검색 →", "https://kr.trip.com/hotels/?sub=trip-home-hotel"),
+        "cta_flight": ("항공권 검색 →", "https://kr.trip.com/flights/?sub=trip-home-flight"),
+        "cta_deals": ("전체 프로모션 보기 →", "https://kr.trip.com/sale/deals/?locale=ko-KR&sub=trip-home-deals"),
+        "h1": "트립닷컴 할인코드·프로모션 총정리",
+        "h1_date": "12월",
+        "seo_title": "12월 트립닷컴 할인코드·프로모션 총정리 | 트래블코드",
+        "description": "2026년 12월 18일 kr.trip.com 공식 페이지에서 직접 확인한 트립닷컴 할인코드와 프로모션. 반값 캠페인·트립타임·신한·KB·삼성·BC·마스터·Visa 카드사 코드를 복사 한 번으로, 통화·최소 결제·한도까지 전부 공개합니다.",
+        "currency_callout": "카드사 할인코드 가운데 <strong>신한카드·KB국민카드·마스터카드·Visa는 USD 결제 조건</strong>이고, <strong>삼성카드·BC카드는 KRW 결제 조건</strong>입니다. 우리카드는 호텔은 모든 통화, 항공·액티비티는 USD 결제 조건입니다. 반값 캠페인·트립타임·지역 쿠폰은 <strong>KRW 결제 조건</strong>입니다. 결제 화면에서 통화를 맞추지 않으면 코드가 적용되지 않습니다.",
+        "calc_note": "항공 코드는 세금·유류할증료를 제외한 순수 운임 기준으로 할인이 계산됩니다. 쿠폰 받기형(반값·트립타임·지역)은 앱에서 선착순으로 쿠폰을 받아야 적용됩니다.",
+    },
+    "klook": {
+        "key": "klook", "name": "클룩", "en": "Klook", "path": "klook/",
+        "brand_color": "#ff5a1f", "initial": "K",
+        "tagline": "투어·입장권·호텔 쿠폰센터 · 카드사 쿠폰코드",
+        "home": "https://www.klook.com/ko/",
+        "max_discount": "50%", "max_discount_note": "여행자보험 50% · 투어 15%",
+        "verified_dt": OTHER_VERIFIED_DT,
+        "cta_hotel": ("클룩 호텔 검색 →", "https://www.klook.com/ko/hotels/"),
+        "cta_flight": ("클룩 투어·액티비티 →", "https://www.klook.com/ko/"),
+        "cta_deals": ("쿠폰센터 전체 보기 →", "https://www.klook.com/ko/deals/"),
+        "h1": "클룩 할인코드·쿠폰코드 총정리",
+        "h1_date": "12월",
+        "seo_title": "12월 클룩 할인코드·쿠폰코드 총정리 | 트래블코드",
+        "description": "2026년 12월 18일 클룩 쿠폰센터 공식 페이지에서 확인한 클룩 할인코드와 결제수단(카드사) 쿠폰코드. 여행자보험 50%, 투어 15%, 신한 SOL트립앤샵 30%, 삼성 Visa·우리 Mastercard·KB 트래블러스 코드를 한눈에.",
+        "currency_callout": "클룩 결제수단(카드사) 쿠폰코드는 대부분 <strong>USD(미화) 결제 시에만</strong> 적용되고 <strong>'나중에 결제' 예약 불가</strong>입니다. 일반 쿠폰코드는 다른 쿠폰코드와 함께 쓸 수 있지만 <strong>타 결제 쿠폰과는 중복 불가</strong>이며, 취득한 쿠폰은 계정당 1회 사용이 일반적입니다. 쿠폰 만료 시각은 홍콩시간(HKT) 23:59 기준이라 한국 시간(KST)으로 다음 날 00:59로 표시될 수 있습니다.",
+        "calc_note": "상품별 한정 코드(특정 입장권·호텔 등)는 계산기에서 제외됩니다. USD 결제 조건 카드 쿠폰은 통화를 USD로 선택했을 때만 계산됩니다.",
+    },
+    "kkday": {
+        "key": "kkday", "name": "KKday", "en": "KKday", "path": "kkday/",
+        "brand_color": "#00a3a3", "initial": "K",
+        "tagline": "신규회원 앱 쿠폰 · 연말선물 코드 · 카드 캐시백",
+        "home": "https://www.kkday.com/ko/",
+        "max_discount": "50%", "max_discount_note": "신규 한정 50% · 어트랙션 50%",
+        "verified_dt": OTHER_VERIFIED_DT,
+        "cta_hotel": ("KKday 체험·투어 보기 →", "https://www.kkday.com/ko/"),
+        "cta_flight": ("이 달의 쿠폰팩 →", "https://www.kkday.com/ko/promo/couponpack"),
+        "cta_deals": ("12월 할인코드 공식 블로그 →", "https://www.kkday.com/ko/blog/39054/world-kkdaycode"),
+        "h1": "KKday 할인코드·쿠폰팩 총정리",
+        "h1_date": "12월",
+        "seo_title": "12월 KKday 할인코드·쿠폰팩 총정리 | 트래블코드",
+        "description": "2026년 12월 18일 KKday 공식 쿠폰팩과 공식 블로그에서 확인한 KKday 할인코드. 신규회원 앱 5%, 연말선물 5~8%, 마카오·태국·홍콩·싱가포르 어트랙션 50%, 현대카드 M포인트 10%까지 정리했습니다.",
+        "currency_callout": "KKday 쿠폰팩 페이지에는 개별 쿠폰의 정확한 만료일이 표기돼 있지 않고 <strong>'이 달의 쿠폰팩'·'12월 내내'</strong>로만 안내됩니다. 대부분 <strong>2026-12-31</strong> 기준의 12월 캠페인이며, 정확한 만료는 앱 &gt; 마이페이지 &gt; 쿠폰에서 확인하세요. 카드 혜택은 코드 입력이 아닌 <strong>결제수단 선택·사전 등록</strong> 방식입니다.",
+        "calc_note": "한도·최소 결제 금액이 공개되지 않은 쿠폰은 과장된 계산을 막기 위해 계산기에서 제외했습니다. 카드사 캐시백·M포인트는 결제 전 사전 조건(앱 담기·쿠폰 등록)이 필요합니다.",
+    },
+    "agoda": {
+        "key": "agoda", "name": "아고다", "en": "Agoda", "path": "agoda/",
+        "brand_color": "#e0398a", "initial": "A",
+        "tagline": "카드사 제휴 자동 할인 · 태국·미국·말레이시아 10%",
+        "home": "https://www.agoda.com/ko-kr/",
+        "max_discount": "10%", "max_discount_note": "태국·미국·말레이시아 숙소 10%",
+        "verified_dt": OTHER_VERIFIED_DT,
+        "cta_hotel": ("아고다 호텔 검색 →", "https://www.agoda.com/ko-kr/"),
+        "cta_flight": (""),
+        "cta_deals": (""),
+        "h1": "아고다 카드사 제휴 할인 총정리",
+        "h1_date": "12월",
+        "seo_title": "12월 아고다 카드사 제휴 할인 총정리 | 트래블코드",
+        "description": "2026년 12월 18일 기준 아고다 카드사 제휴 할인. 신한·KB국민·NH농협·현대·하나·우리·롯데·BC카드로 태국·미국·말레이시아 숙소 10%, 그 외 지역 7% 즉시 할인. 전용 페이지 경유·USD 결제·선결제 조건까지 정리했습니다.",
+        "currency_callout": "아고다는 코드 입력 방식이 아닙니다. <strong>카드사 전용 아고다 페이지</strong>로 접속 → <strong>결제 통화 USD</strong> 선택 → '프로모션 상품' 배지가 있는 숙소의 <strong>선결제(지금 결제)</strong> 객실 선택 → 카드 번호 입력 시 자동 할인됩니다. '숙소에서 요금 결제' 객실은 제외이고, 할인은 세금·봉사료를 뺀 객실 요금에만 적용됩니다. 다른 할인·간편결제와 중복 불가이며 예산 소진 시 조기 종료됩니다.",
+        "calc_note": "아고다 할인은 지역에 따라 10%(태국·미국·말레이시아) 또는 7%(그 외)가 적용됩니다. 여행지를 선택하면 해당 지역 요율로 계산합니다.",
+    },
+    "booking": {
+        "key": "booking", "name": "부킹닷컴", "en": "Booking.com", "path": "booking/",
+        "brand_color": "#003580", "initial": "B",
+        "tagline": "KB국민 Visa 개인 신용카드 월렛포인트 10% 페이백",
+        "home": "https://www.booking.com/",
+        "max_discount": "10%", "max_discount_note": "KB국민 Visa 월렛포인트 10% 페이백",
+        "verified_dt": OTHER_VERIFIED_DT,
+        "cta_hotel": ("KB국민카드 공식 이벤트 보기 →", "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1000060&mainCC=a"),
+        "cta_flight": (""),
+        "cta_deals": ("부킹닷컴 열기 →", "https://www.booking.com/"),
+        "h1": "부킹닷컴 카드 제휴 혜택 총정리",
+        "h1_date": "12월",
+        "seo_title": "12월 부킹닷컴 KB국민 Visa 월렛포인트 10% 총정리 | 트래블코드",
+        "description": "2026년 12월 18일 기준 부킹닷컴에서 공식 확인된 카드 제휴는 KB국민 Visa 개인 신용카드 월렛포인트 10% 페이백(최대 €200 상당) 1건. 전용 페이지 경유·앱 예약 제외·캐시백 배지 숙소 조건까지 정리했습니다.",
+        "currency_callout": "부킹닷컴은 할인코드 방식이 아니라 <strong>KB국민카드 공식 이벤트 페이지의 전용 바로가기</strong>를 거쳐 예약해야 월렛포인트로 돌려받는 <strong>페이백</strong> 방식입니다. 부킹닷컴 앱 예약은 제외이고, '캐시백 배지' 숙소만 대상이며 취소·노쇼는 제외됩니다. 포인트는 체크아웃 후 64일 이후에 지급됩니다.",
+        "calc_note": "부킹닷컴 혜택은 즉시 할인이 아닌 월렛포인트 페이백(최대 €200 상당, 약 31만 원 상당으로 환산)입니다. 실제 지급액은 환율과 카드 결제 금액에 따라 달라질 수 있습니다.",
+    },
+}
+
+OTA_ORDER = ["trip", "klook", "kkday", "agoda", "booking"]
+
+
+def e(**kw):
+    d = dict(
+        id="", ota="", group="", title="", kind="code", code=None, company=None, cat="all",
+        benefit="", pct=None, cap_krw=None, cap_usd=None, cap_eur=None,
+        fixed_krw=None, fixed_usd=None, min_krw=None, min_usd=None,
+        currency="ANY", regions=None, region_rates=None, tiers=None,
+        expiry=None, expiry_text=None, conditions=[], note=None,
+        url="", source_url=None, verify="official",
+        calc=False, featured=False, featured_rank=50, badge=None,
+    )
+    d.update(kw)
+    return d
+
+
+ENTRIES = []
+EXPIRED = []
+
+
+def add(*items):
+    for it in items:
+        ENTRIES.append(it)
+
+
+def add_expired(*items):
+    for it in items:
+        EXPIRED.append(it)
+
+
+# =====================================================================
+# 1) TRIP.COM  (조사 시각 2026-12-18 19:55~20:05 KST, kr.trip.com 공식 페이지)
+# =====================================================================
+T_WINTER = "https://kr.trip.com/sale/w/thatmjkjur01u3bj/2026-winterbranding.html"
+T_WINTER_HOTEL = "https://kr.trip.com/sale/w/d92k51fffvgmyi1u/2026-winterbranding-hotel.html"
+T_DOMESTIC = "https://kr.trip.com/sale/w/grwbcyrpmykknqy3/26winterbrandingkr.html"
+T_TRIPTIME = "https://kr.trip.com/sale/w/35086/kr-triptime.html"
+T_GOJAPAN = "https://kr.trip.com/sale/w/37676/gojapan.html"
+T_GOTHAI = "https://kr.trip.com/sale/w/ved0mtcubgifoxpx/go-thailand-r8.html"
+T_VN = "https://kr.trip.com/sale/w/8ob6e2sz7q9je8ry/hello-vn-kr.html"
+T_ID = "https://kr.trip.com/sale/w/bf4fts3tnmx2a3xy/dec-super-destination-exploreindonesia.html"
+T_CN = "https://kr.trip.com/sale/w/min2ostcf7emnqum/gochina.html"
+T_SYD = "https://kr.trip.com/sale/w/3eu2ezrc2pfahott/tourism-australia-37be14.html"
+T_MACAU = "https://kr.trip.com/sale/w/ys1qve8u7elmtqlg/macau-tourism-promotion-8ff343.html"
+T_PROMO = "https://kr.trip.com/hot/promotions/Trip.com+%ED%95%A0%EC%9D%B8.html"
+T_DEALS = "https://kr.trip.com/sale/deals/?locale=ko-KR"
+T_HOTEL_GUIDE = "https://kr.trip.com/guide/stay/hotel-deals.html"
+T_SALE_CODE = "https://kr.trip.com/sale/w/11363/tripsalecode.html"
+T_AIRPORT = "https://kr.trip.com/airport-transfers/"
+T_CAR = "https://kr.trip.com/carhire/"
+
+# --- 카드사별 코드 입력형 ---
+SHINHAN_CONDS = ["신한카드 전용 페이지 경유", "신한카드 회원 · 트립닷컴 회원", "USD 결제 한정", "다른 할인·트립코인 중복 불가", "예산 소진 시 조기 종료"]
+add(
+    e(id="trip-shinhan7", ota="trip", group="bank", title="신한카드 국내외 호텔 7% 할인", code="SHINHAN7",
+      company="신한카드", cat="hotel", benefit="7% 할인", pct=7, currency="USD", expiry="2027-03-31",
+      url="https://kr.trip.com/sale/w/4231/shinhancard.html", calc=True, featured=True, featured_rank=4,
+      conditions=SHINHAN_CONDS + ["일부 객실 제외"]),
+    e(id="trip-shflt10", ota="trip", group="bank", title="신한카드 국내외 항공 10% 할인", code="SHFLT10",
+      company="신한카드", cat="flight", benefit="10% 할인 · 최대 USD 100", pct=10, cap_usd=100, currency="USD",
+      expiry="2027-03-31", url="https://kr.trip.com/sale/w/4231/shinhancard.html", calc=True, featured=True, featured_rank=3,
+      conditions=SHINHAN_CONDS + ["세금·유류세 제외 순수 운임 기준", "중국 내 이동 노선 제외", "항공 출발 ~2027-12-31"]),
+    e(id="trip-shinhan4", ota="trip", group="bank", title="신한카드 국내외 항공 4% 할인", code="SHINHAN4",
+      company="신한카드", cat="flight", benefit="4% 할인", pct=4, currency="USD", expiry="2027-03-31",
+      url="https://kr.trip.com/sale/w/4231/shinhancard.html", calc=False,
+      conditions=SHINHAN_CONDS + ["세금·유류세 제외 순수 운임 기준"]),
+    e(id="trip-shinhan3", ota="trip", group="bank", title="신한카드 국내외 액티비티 3% 할인", code="SHINHAN3",
+      company="신한카드", cat="activity", benefit="3% 할인", pct=3, currency="USD", expiry="2027-03-31",
+      url="https://kr.trip.com/sale/w/4231/shinhancard.html", calc=True,
+      conditions=SHINHAN_CONDS + ["일부 액티비티 제외"]),
+)
+SAMSUNG_CONDS = ["삼성카드 여행 내 트립닷컴 경유", "삼성 개인 신용카드만(가족카드 포함)", "법인·체크·선불·충전·기프트카드 제외", "선착순 소진 · 다른 할인코드 중복 불가"]
+add(
+    e(id="trip-samh3", ota="trip", group="bank", title="삼성카드 전 세계 호텔 3% 할인", code="SAMH3",
+      company="삼성카드", cat="hotel", benefit="3% 할인 · 최대 10,000원", pct=3, cap_krw=10000, currency="KRW",
+      expiry="2026-12-31", url="https://kr.trip.com/sale/w/2433/samsungcard.html", calc=True,
+      conditions=SAMSUNG_CONDS + ["호텔 출발 기간 제한 없음", "일부 객실 제외"]),
+    e(id="trip-samf3", ota="trip", group="bank", title="삼성카드 전 세계 항공권 3% 할인", code="SAMF3",
+      company="삼성카드", cat="flight", benefit="3% 할인 · 최대 12,000원", pct=3, cap_krw=12000, currency="KRW",
+      expiry="2026-12-31", url="https://kr.trip.com/sale/w/2433/samsungcard.html", calc=True,
+      conditions=SAMSUNG_CONDS + ["항공 출발 ~2027-12-31", "유류할증료·세금 제외 순수 운임 기준", "일부 노선 제외"]),
+)
+KB_CONDS = ["KB국민카드 전용 링크 경유", "KB국민카드 회원 · 트립닷컴 회원", "USD 결제 한정", "ID당 최대 10회", "다른 할인·트립코인 중복 불가", "예산 소진 시 조기 종료"]
+add(
+    e(id="trip-kbtph6", ota="trip", group="bank", title="KB국민카드 국내외 호텔 6% 할인", code="KBTPH6",
+      company="KB국민카드", cat="hotel", benefit="6% 할인", pct=6, currency="USD", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/5921/kbkookmincard.html", calc=True,
+      conditions=KB_CONDS + ["온라인 결제 가능 호텔만", "일부 객실 제외", "호텔 체크인 제한 없음"]),
+    e(id="trip-kbtp3", ota="trip", group="bank", title="KB국민카드 국내외 항공 3% 할인", code="KBTP3",
+      company="KB국민카드", cat="flight", benefit="3% 할인", pct=3, currency="USD", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/5921/kbkookmincard.html", calc=True,
+      conditions=KB_CONDS + ["항공 출발 ~2028-12-31", "세금·유류세 제외 순수 운임 기준"]),
+    e(id="trip-kbtp4", ota="trip", group="bank", title="KB국민카드 국내외 액티비티 4% 할인", code="KBTP4",
+      company="KB국민카드", cat="activity", benefit="4% 할인", pct=4, currency="USD", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/5921/kbkookmincard.html", calc=True,
+      conditions=KB_CONDS + ["액티비티 USD 결제 전용", "일부 액티비티 제외"]),
+)
+MC_CONDS = ["마스터카드 전용 페이지 경유", "한국 발급 Mastercard World·World Elite 개인 회원(법인 제외)", "USD 결제 한정", "온라인 사전결제(지금결제) 호텔만", "트립코인 사용 불가 · 일부 객실 제외"]
+add(
+    e(id="trip-maph15", ota="trip", group="bank", title="마스터카드 World·World Elite 호텔 15% 할인", code="MAPH15",
+      company="마스터카드", cat="hotel", benefit="15% 할인 · 최대 USD 100", pct=15, cap_usd=100, currency="USD",
+      expiry="2026-12-31", url="https://kr.trip.com/sale/w/6167/mastercardworld-worldelite.html", calc=True,
+      featured=True, featured_rank=2,
+      conditions=MC_CONDS + ["World·World Elite 고객 전용", "ID당 최대 3회", "호텔 체크인 ~2027-02-28"]),
+    e(id="trip-map6", ota="trip", group="bank", title="마스터카드 호텔 6% 할인", code="MAP6",
+      company="마스터카드", cat="hotel", benefit="6% 할인 · 최대 USD 100", pct=6, cap_usd=100, currency="USD",
+      expiry="2026-12-31", url="https://kr.trip.com/sale/w/6167/mastercardworld-worldelite.html", calc=True,
+      conditions=MC_CONDS + ["호텔 체크인 ~2027-02-28"]),
+    e(id="trip-map3", ota="trip", group="bank", title="마스터카드 항공권 3% 할인", code="MAP3",
+      company="마스터카드", cat="flight", benefit="3% 할인", pct=3, currency="USD", expiry="2026-12-31",
+      url="https://kr.trip.com/sale/w/6167/mastercardworld-worldelite.html", calc=True,
+      conditions=MC_CONDS + ["세금 제외 순수 요금 기준", "호텔 체크인 ~2027-02-28"]),
+    e(id="trip-matrip5", ota="trip", group="bank", title="마스터카드 액티비티 5% 할인", code="MATRIP5",
+      company="마스터카드", cat="activity", benefit="5% 할인", pct=5, currency="USD", expiry="2026-12-31",
+      url="https://kr.trip.com/sale/w/6167/mastercardworld-worldelite.html", calc=True,
+      conditions=MC_CONDS),
+)
+VISA_CONDS = ["비자 전용 페이지 경유 · USD 결제 기준", "Visa 카드 회원 · 트립닷컴 회원", "온라인 사전결제 가능 상품만", "트립코인·다른 할인 중복 불가", "예산 소진 시 조기 종료"]
+add(
+    e(id="trip-visahotel06", ota="trip", group="bank", title="Visa 국내외 호텔 6% 할인", code="VISAHOTEL06",
+      company="Visa", cat="hotel", benefit="6% 할인", pct=6, currency="USD", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/3226/visa.html", calc=True,
+      conditions=VISA_CONDS + ["호텔 숙박 제한 없음", "일부 상품 제외"]),
+    e(id="trip-visaf3", ota="trip", group="bank", title="Visa 국내외 항공 3% 할인", code="VISAF3",
+      company="Visa", cat="flight", benefit="3% 할인", pct=3, currency="USD", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/3226/visa.html", calc=True,
+      conditions=VISA_CONDS + ["항공 출발 ~2028-12-31", "세금·유류세 제외 운임 기준"]),
+    e(id="trip-visatour4", ota="trip", group="bank", title="Visa 국내외 액티비티 4% 할인", code="VISATOUR4",
+      company="Visa", cat="activity", benefit="4% 할인", pct=4, currency="USD", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/3226/visa.html", calc=True,
+      conditions=VISA_CONDS + ["액티비티 USD 결제 전용"]),
+)
+WOORI_CONDS = ["우리카드 전용 페이지 경유", "트립닷컴 및 우리카드 회원", "온라인 사전결제 호텔만", "다른 할인·트립코인 중복 불가", "일부 객실·상품 제외"]
+add(
+    e(id="trip-wooricard06", ota="trip", group="bank", title="우리카드 호텔 6% 할인", code="WOORICARD06",
+      company="우리카드", cat="hotel", benefit="6% 할인", pct=6, currency="ANY", expiry="2027-06-30",
+      url="https://kr.trip.com/sale/w/3553/krwoori.html", calc=True,
+      conditions=WOORI_CONDS + ["모든 통화 결제 가능", "호텔 체크인 제한 없음"]),
+    e(id="trip-wooricard03", ota="trip", group="bank", title="우리카드 항공권 3% 할인", code="WOORICARD03",
+      company="우리카드", cat="flight", benefit="3% 할인", pct=3, currency="USD", expiry="2027-06-30",
+      url="https://kr.trip.com/sale/w/3553/krwoori.html", calc=True,
+      conditions=WOORI_CONDS + ["USD 결제 한정", "항공 출발 ~2028-06-30", "세금 등 제외 순수 운임 기준"]),
+    e(id="trip-wooricardnt4", ota="trip", group="bank", title="우리카드 액티비티(입장권) 4% 할인", code="WOORICARDTNT4",
+      company="우리카드", cat="activity", benefit="4% 할인 · 최대 USD 25", pct=4, cap_usd=25, currency="USD",
+      expiry="2027-06-30", url="https://kr.trip.com/sale/w/3553/krwoori.html", calc=True,
+      conditions=WOORI_CONDS + ["입장권 및 USD 결제 한정"]),
+)
+BC_CONDS = ["BC카드 전용 페이지 경유", "BC카드 및 트립닷컴 회원", "KRW 결제 한정", "온라인 사전결제(지금결제) 호텔만", "트립코인 등 기타 결제와 함께 사용 불가"]
+add(
+    e(id="trip-bctrip7", ota="trip", group="bank", title="BC카드 호텔 7% 할인", code="BCTRIP7",
+      company="BC카드", cat="hotel", benefit="7% 할인", pct=7, currency="KRW", expiry="2026-12-31",
+      url="https://kr.trip.com/sale/w/1148/bcpaybooc.html", calc=True, featured=True, featured_rank=6,
+      conditions=BC_CONDS + ["예약 기준 12/31까지 (카드 표기)", "일부 객실 제외"]),
+    e(id="trip-bctrip6", ota="trip", group="bank", title="BC카드 호텔 6% 할인", code="BCTRIP6",
+      company="BC카드", cat="hotel", benefit="6% 할인", pct=6, currency="KRW", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/1148/bcpaybooc.html", calc=True,
+      conditions=BC_CONDS + ["호텔 체크인 ~2027-12-31"]),
+    e(id="trip-bctrip3", ota="trip", group="bank", title="BC카드 항공권 3% 할인", code="BCTRIP3",
+      company="BC카드", cat="flight", benefit="3% 할인", pct=3, currency="KRW", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/1148/bcpaybooc.html", calc=True,
+      conditions=BC_CONDS + ["항공 출발 ~2027-12-31", "세금 등 제외 순수 운임 기준"]),
+    e(id="trip-bcactivity3", ota="trip", group="bank", title="BC카드 액티비티 3% 할인", code="BCACTIVITY3",
+      company="BC카드", cat="activity", benefit="3% 할인", pct=3, currency="KRW", expiry="2027-12-31",
+      url="https://kr.trip.com/sale/w/1148/bcpaybooc.html", calc=True,
+      conditions=BC_CONDS + ["일부 액티비티 제외"]),
+)
+
+# --- 공통·신규회원·공항픽업·렌터카 코드 ---
+add(
+    e(id="trip-flight26kr", ota="trip", group="general", title="항공권 첫 예약 할인 (22만 원↑ 5,000원 / 55만 원↑ 22,000원)", code="TRIPFLIGHT26KR",
+      cat="flight", benefit="22만 원↑ 5,000원 · 55만 원↑ 22,000원", currency="KRW", expiry="2026-12-31",
+      tiers=[dict(min_krw=220000, fixed_krw=5000), dict(min_krw=550000, fixed_krw=22000)], calc=True,
+      url=T_PROMO, conditions=["항공권 첫 예약(신규 고객)", "코드 입력형 · 최소 22만 원", "다른 할인 중복 불가"]),
+    e(id="trip-naver", ota="trip", group="general", title="투어&티켓 6% 할인 (네이버 블로그 채널 전용)", code="TRIPNAVER",
+      cat="activity", benefit="6% 할인 · 최대 10,000원", pct=6, cap_krw=10000, currency="KRW", expiry="2026-12-31",
+      url=T_PROMO, calc=False,
+      conditions=["네이버 블로그 채널(SEO Naver blog) 경유 전용", "트립닷컴 투어·티켓 상품"]),
+    e(id="trip-airport", ota="trip", group="general", title="공항픽업·샌딩 10% 할인코드", code="TRIPAIRPORT",
+      cat="airport", benefit="10% 할인 · 최대 13,000원", pct=10, cap_krw=13000, currency="KRW", expiry="2027-03-31",
+      url=T_SALE_CODE, calc=True,
+      conditions=["파트너 전용 페이지(KR-11363) 경유", "KRW 결제 · 즉시 결제 건만", "일부 상품 제외", "쿠폰별 예약기간 상이 — 결제 화면 확인"]),
+    e(id="trip-car8", ota="trip", group="general", title="렌터카 신규 고객 최대 8% 할인코드", code="TRIPCAR8",
+      cat="car", benefit="최대 8% 할인", pct=8, currency="ANY", expiry="2026-12-31",
+      url=T_PROMO, calc=True,
+      conditions=["트립닷컴 첫 렌터카 예약 고객", "코드 유효기간 발급 후 90일", "차량·지역·공급업체별 적용 상이", "다른 할인 중복 불가"]),
+    e(id="trip-car12", ota="trip", group="general", title="렌터카 12% 할인코드 (파트너 페이지)", code="TRIPCAR12",
+      cat="car", benefit="12% 할인", pct=12, currency="KRW", expiry="2027-03-31",
+      url=T_SALE_CODE, calc=True,
+      conditions=["파트너 전용 페이지(KR-11363) 경유", "KRW 결제 · 즉시 결제 건만", "쿠폰별 예약기간 상이"]),
+    e(id="trip-bmf3", ota="trip", group="general", title="항공권 3% 할인코드 (파트너 페이지)", code="BMF3",
+      cat="flight", benefit="3% 할인", pct=3, currency="KRW", expiry="2027-03-31",
+      url=T_SALE_CODE, calc=True,
+      conditions=["파트너 전용 페이지(KR-11363) 경유", "KRW 결제 · 즉시 결제 건만", "쿠폰별 예약기간 상이"]),
+    e(id="trip-bmh3", ota="trip", group="general", title="숙소 3% 할인코드 (파트너 페이지)", code="BMH3",
+      cat="hotel", benefit="3% 할인", pct=3, currency="KRW", expiry="2027-03-31",
+      url=T_SALE_CODE, calc=True,
+      conditions=["파트너 전용 페이지(KR-11363) 경유", "KRW 결제 · 즉시 결제 건만", "쿠폰별 예약기간 상이"]),
+)
+
+# --- 쿠폰 받기형: 반값·트립타임·신규회원 ---
+HALF_CONDS = ["매일 오전 11시(KST) 선착순", "트립닷컴 앱 전용 · 쿠폰 받기형", "한국 출발 국제선 · 전 세계 호텔", "KRW 결제 · 1개 주문당 1개 · 다른 할인 중복 불가", "수량 소진 시 조기 종료"]
+add(
+    e(id="trip-half-flight", ota="trip", group="coupon", kind="coupon", title="요즘은 다 트립이야 — 항공권 반값 쿠폰", badge="반값",
+      cat="flight", benefit="항공권 최대 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry="2027-01-24", expiry_text="2027-01-24 (캠페인 종료)", url=T_WINTER, calc=True, featured=True, featured_rank=8,
+      conditions=HALF_CONDS + ["항공 탑승 ~2027-08-31 (노선별 상이)", "개별 쿠폰 만료는 쿠폰 약관 확인"]),
+    e(id="trip-half-hotel", ota="trip", group="coupon", kind="coupon", title="요즘은 다 트립이야 — 호텔 반값 쿠폰", badge="반값",
+      cat="hotel", benefit="호텔 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry="2027-01-24", expiry_text="2027-01-24 (캠페인 종료)", url=T_WINTER, calc=True, featured=True, featured_rank=1,
+      conditions=HALF_CONDS + ["호텔 숙박 ~2027-08-31 (호텔별 상이)", "개별 쿠폰 만료는 쿠폰 약관 확인"]),
+    e(id="trip-half-pkg", ota="trip", group="coupon", kind="coupon", title="요즘은 다 트립이야 — 항공+호텔 반값 쿠폰", badge="반값",
+      cat="package", benefit="항공+호텔 최대 50%", pct=50, currency="KRW",
+      expiry="2027-01-24", expiry_text="2027-01-24 (캠페인 종료)", url=T_WINTER, calc=False,
+      note="한도는 쿠폰 약관에서 확인하세요.",
+      conditions=HALF_CONDS + ["국내 출발 항공+호텔 상품", "선착순 수량 소진 시 조기 종료"]),
+    e(id="trip-half-hotel-page", ota="trip", group="coupon", kind="coupon", title="호텔도 다 반값이야 (호텔 특화 페이지)", badge="반값",
+      cat="hotel", benefit="호텔 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry="2027-01-24", expiry_text="2027-01-24 (캠페인 종료)", url=T_WINTER_HOTEL, calc=False,
+      note="「요즘은 다 트립이야」 호텔 반값 쿠폰과 같은 혜택의 호텔 특화 페이지입니다.",
+      conditions=HALF_CONDS + ["전 세계 호텔", "주차별 글로벌 호텔 특가전 병행"]),
+    e(id="trip-secret", ota="trip", group="coupon", kind="coupon", title="시크릿 쿠폰 — 호텔 20%", badge="조건부",
+      cat="hotel", benefit="호텔 20% · 최대 5만 원", pct=20, cap_krw=50000, currency="KRW",
+      expiry="2026-12-31", url=T_WINTER, calc=False,
+      conditions=["최근 15일 이내 항공 예약 고객 한정", "매일 오전 11시 선착순", "ID당 최대 1회", "KRW 결제 · 수량 소진 시 사용 불가"]),
+    e(id="trip-triptime-10", ota="trip", group="coupon", kind="coupon", title="트립타임 — 호텔 10% 쿠폰", badge="매일",
+      cat="hotel", benefit="호텔 10% · 최대 3만 원", pct=10, cap_krw=30000, currency="KRW",
+      expiry="2026-12-31", url=T_TRIPTIME, calc=True,
+      conditions=["매일 오전 10시 선착순", "트립닷컴 앱 전용 쿠폰 받기형", "KRW 결제", "수량 소진 시 조기 마감"]),
+    e(id="trip-triptime-first", ota="trip", group="coupon", kind="coupon", title="트립타임 — 호텔 첫 예약 10% 쿠폰", badge="첫 예약",
+      cat="hotel", benefit="호텔 첫 예약 10% · 최대 4만 원", pct=10, cap_krw=40000, currency="KRW",
+      expiry="2026-12-31", url=T_TRIPTIME, calc=True,
+      conditions=["매일 오후 6시 (신규 고객)", "호텔 첫 예약 고객 전용", "트립닷컴 앱 전용", "공식 안내 글에는 카카오페이 전용으로 소개 — 프로모션 페이지 약관엔 결제수단 제한 문구 없음"]),
+    e(id="trip-new-hotel-first", ota="trip", group="coupon", kind="coupon", title="호텔 신규회원 첫 예약 쿠폰", badge="신규",
+      cat="hotel", benefit="첫 호텔 예약 최대 10% · 최대 13,000원", pct=10, cap_krw=13000, currency="KRW",
+      expiry="2026-12-31", url=T_HOTEL_GUIDE, calc=True,
+      conditions=["신규회원 · 첫 호텔 예약", "트립닷컴 앱 쿠폰 받기형"]),
+    e(id="trip-new-hotel-second", ota="trip", group="coupon", kind="coupon", title="호텔 신규회원 두 번째 예약 쿠폰", badge="신규",
+      cat="hotel", benefit="최대 5% 할인", pct=5, currency="KRW", expiry=None, expiry_text="페이지 표기 없음",
+      url=T_HOTEL_GUIDE, calc=False, conditions=["신규회원 두 번째 예약", "쿠폰 받기형"]),
+    e(id="trip-hotel-3night", ota="trip", group="coupon", kind="coupon", title="호텔 3연박 쿠폰", badge="3연박",
+      cat="hotel", benefit="5% 할인 · 최대 18,500원", pct=5, cap_krw=18500, currency="KRW", expiry=None, expiry_text="페이지 표기 없음",
+      url=T_HOTEL_GUIDE, calc=False, conditions=["3연박 이상", "쿠폰 받기형"]),
+    e(id="trip-hotel-high", ota="trip", group="coupon", kind="coupon", title="호텔 고액 결제 쿠폰", badge="고액",
+      cat="hotel", benefit="최대 30,000원 할인 · 45만 원 이상", min_krw=450000, currency="KRW", expiry=None, expiry_text="페이지 표기 없음",
+      url=T_HOTEL_GUIDE, calc=False, note="할인율·한도 세부 조건은 쿠폰 약관에서 확인하세요.", conditions=["450,000원 이상 결제", "쿠폰 받기형"]),
+    e(id="trip-tour-new", ota="trip", group="coupon", kind="coupon", title="투어&티켓 신규 고객 쿠폰", badge="신규",
+      cat="activity", benefit="최대 5% 할인", pct=5, currency="KRW", expiry="2026-12-31", url=T_PROMO, calc=False,
+      conditions=["투어·티켓 첫 예약", "쿠폰 받기형"]),
+    e(id="trip-airport-new", ota="trip", group="coupon", kind="coupon", title="공항픽업·샌딩 신규 고객 쿠폰", badge="신규",
+      cat="airport", benefit="첫 이용 최대 10% · 항공권 예약 고객 12%", pct=12, currency="KRW", expiry=None, expiry_text="페이지에 별도 기한 미표기",
+      url=T_AIRPORT, calc=False,
+      conditions=["앱 쿠폰 받기형(앱 홈 '공항픽업'에서 받기)", "픽업 24시간 전 무료 취소", "공식 페이지에 최소 결제·한도 표기 없음"]),
+    e(id="trip-car-new10", ota="trip", group="coupon", kind="coupon", title="렌터카 신규 회원 10% 쿠폰", badge="신규",
+      cat="car", benefit="10% 할인 · 발급 후 15일 유효", pct=10, currency="KRW", expiry=None, expiry_text="발급 후 15일",
+      url=T_CAR, calc=False, conditions=["렌터카 신규 회원", "렌터카 페이지 상단에서 받기"]),
+)
+
+# --- 지역별 프로모션 ---
+add(
+    e(id="trip-gojapan-flight", ota="trip", group="region", kind="coupon", title="Go 재팬 — 한국 출발 일본 항공권 50%", badge="일본",
+      cat="flight", benefit="일본 항공권 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry=None, expiry_text="소진 시까지 (매주 수요일 11:00 오픈)", regions=["japan"], url=T_GOJAPAN, calc=True,
+      conditions=["매주 수요일 오전 11시 선착순", "트립닷컴 앱 전용", "한국 출발 일본행 항공권", "사용 횟수 한정"]),
+    e(id="trip-gojapan-hotel", ota="trip", group="region", kind="coupon", title="Go 재팬 — 일본 호텔 50%", badge="일본",
+      cat="hotel", benefit="일본 호텔 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry=None, expiry_text="소진 시까지 (매주 수요일 11:00 오픈)", regions=["japan"], url=T_GOJAPAN, calc=True,
+      conditions=["매주 수요일 오전 11시 선착순", "트립닷컴 앱 전용", "사용 횟수 한정"]),
+    e(id="trip-gojapan-hotel10", ota="trip", group="region", kind="coupon", title="Go 재팬 — 일본 호텔 10%", badge="일본",
+      cat="hotel", benefit="일본 호텔 10% · 최대 1.5만 원", pct=10, cap_krw=15000, currency="KRW",
+      expiry=None, expiry_text="소진 시까지 (매주 수요일 11:00 오픈)", regions=["japan"], url=T_GOJAPAN, calc=True,
+      conditions=["매주 수요일 오전 11시 선착순", "트립닷컴 앱 전용"]),
+    e(id="trip-gojapan-pack-hotel", ota="trip", group="region", kind="coupon", title="Go 재팬 쿠폰팩 — 일본 숙소 5% (3박)", badge="일본",
+      cat="hotel", benefit="숙소 5% 할인 (3박)", pct=5, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["japan"], url=T_GOJAPAN, calc=False,
+      conditions=["3박 예약", "일본 여행 쿠폰팩"]),
+    e(id="trip-gojapan-airport10", ota="trip", group="region", kind="coupon", title="Go 재팬 쿠폰팩 — 공항픽업 10%", badge="일본",
+      cat="airport", benefit="공항픽업 10% 할인", pct=10, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["japan"], url=T_GOJAPAN, calc=True,
+      conditions=["일본에만 적용", "일본 여행 쿠폰팩"]),
+    e(id="trip-gojapan-airport5", ota="trip", group="region", kind="coupon", title="Go 재팬 쿠폰팩 — 공항픽업 5%", badge="일본",
+      cat="airport", benefit="공항픽업 5% 할인 (한도 없음)", pct=5, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["japan"], url=T_GOJAPAN, calc=False,
+      conditions=["한도 없음", "일본 여행 쿠폰팩"]),
+    e(id="trip-gojapan-car", ota="trip", group="region", kind="coupon", title="Go 재팬 쿠폰팩 — 렌터카 8%", badge="일본",
+      cat="car", benefit="렌터카 8% 할인 (한도 없음)", pct=8, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["japan"], url=T_GOJAPAN, calc=True,
+      conditions=["한도 없음", "일본 여행 쿠폰팩"]),
+
+    e(id="trip-gothai-flight", ota="trip", group="region", kind="coupon", title="GO 태국 — 항공권 30%", badge="태국",
+      cat="flight", benefit="항공권 30% · 최대 80,000원", pct=30, cap_krw=80000, currency="KRW",
+      expiry=None, expiry_text="소진 시까지 (매주 수요일 12:00 오픈)", regions=["thailand"], url=T_GOTHAI, calc=True,
+      conditions=["매주 수요일 낮 12시 선착순", "쿠폰 추가하기형(계정 저장)", "사용 횟수 한정"]),
+    e(id="trip-gothai-hotel", ota="trip", group="region", kind="coupon", title="GO 태국 — 호텔 20%", badge="태국",
+      cat="hotel", benefit="호텔 20% · 최대 30,000원", pct=20, cap_krw=30000, currency="KRW",
+      expiry=None, expiry_text="소진 시까지 (매주 수요일 12:00 오픈)", regions=["thailand"], url=T_GOTHAI, calc=True,
+      conditions=["매주 수요일 낮 12시 선착순", "쿠폰 추가하기형", "사용 횟수 한정"]),
+    e(id="trip-gothai-airport10", ota="trip", group="region", kind="coupon", title="GO 태국 쿠폰팩 — 공항픽업 10%", badge="태국",
+      cat="airport", benefit="공항픽업 10% 할인", pct=10, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["thailand"], url=T_GOTHAI, calc=True,
+      conditions=["태국에만 적용", "태국 여행 쿠폰팩"]),
+    e(id="trip-gothai-airport5", ota="trip", group="region", kind="coupon", title="GO 태국 쿠폰팩 — 공항픽업 5%", badge="태국",
+      cat="airport", benefit="공항픽업 5% 할인 (한도 없음)", pct=5, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["thailand"], url=T_GOTHAI, calc=False,
+      conditions=["한도 없음", "태국 여행 쿠폰팩"]),
+    e(id="trip-gothai-car", ota="trip", group="region", kind="coupon", title="GO 태국 쿠폰팩 — 렌터카 8%", badge="태국",
+      cat="car", benefit="렌터카 8% 할인 (한도 없음)", pct=8, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["thailand"], url=T_GOTHAI, calc=True,
+      conditions=["한도 없음", "태국 여행 쿠폰팩"]),
+
+    e(id="trip-vn-airport8", ota="trip", group="region", kind="coupon", title="Hello 베트남 — 공항픽업 8%", badge="베트남",
+      cat="airport", benefit="공항픽업 8% 할인", pct=8, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["vietnam"], url=T_VN, calc=True,
+      conditions=["베트남에만 적용", "쿠폰 발급받기형"]),
+    e(id="trip-vn-airport5", ota="trip", group="region", kind="coupon", title="Hello 베트남 — 공항픽업 5%", badge="베트남",
+      cat="airport", benefit="공항픽업 5% 할인 (한도 없음)", pct=5, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["vietnam"], url=T_VN, calc=False,
+      conditions=["한도 없음", "쿠폰 발급받기형", "호텔 핫딜 최대 50%·투어 최대 30% 특가 병행"]),
+
+    e(id="trip-id-airport10", ota="trip", group="region", kind="coupon", title="발리 그 이상, 인도네시아 — 공항픽업 10%", badge="인도네시아",
+      cat="airport", benefit="공항픽업 10% 할인", pct=10, currency="KRW",
+      expiry="2026-12-31", regions=["indonesia"], url=T_ID, calc=True,
+      conditions=["인도네시아에만 적용", "쿠폰 발급받기형", "재고 소진 시 조기 종료"]),
+    e(id="trip-id-airport5", ota="trip", group="region", kind="coupon", title="발리 그 이상, 인도네시아 — 공항픽업 5%", badge="인도네시아",
+      cat="airport", benefit="공항픽업 5% 할인 (한도 없음)", pct=5, currency="KRW",
+      expiry="2026-12-31", regions=["indonesia"], url=T_ID, calc=False,
+      conditions=["한도 없음", "호텔 최대 50% 할인 특가 병행"]),
+    e(id="trip-id-car", ota="trip", group="region", kind="coupon", title="발리 그 이상, 인도네시아 — 렌터카 8%", badge="인도네시아",
+      cat="car", benefit="렌터카 8% 할인 (한도 없음)", pct=8, currency="KRW",
+      expiry="2026-12-31", regions=["indonesia"], url=T_ID, calc=True,
+      conditions=["한도 없음", "쿠폰 발급받기형", "앱 버전 7.5 이상"]),
+
+    e(id="trip-cn-flight50", ota="trip", group="region", kind="coupon", title="GO 차이나 — 항공권 50% (화요일)", badge="중국",
+      cat="flight", benefit="중국 본토 도착 항공권 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry=None, expiry_text="소진 시까지 (매주 화요일 11:00 오픈)", regions=["china"], url=T_CN, calc=True,
+      conditions=["매주 화요일 오전 11시 선착순", "트립닷컴 앱 전용", "중국 본토 도착 항공권"]),
+    e(id="trip-cn-flight10", ota="trip", group="region", kind="coupon", title="GO 차이나 — 항공권 10% (화요일)", badge="중국",
+      cat="flight", benefit="항공권 10% · 최대 2만 원", pct=10, cap_krw=20000, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["china"], url=T_CN, calc=False,
+      conditions=["트립닷컴 앱 전용", "중국 본토 도착 항공권"]),
+    e(id="trip-cn-hotel5", ota="trip", group="region", kind="coupon", title="GO 차이나 쿠폰팩 — 호텔 5% (3박)", badge="중국",
+      cat="hotel", benefit="호텔 5% 할인 (3박)", pct=5, currency="KRW",
+      expiry=None, expiry_text="소진 시까지 (매주 목요일 11:00)", regions=["china"], url=T_CN, calc=False,
+      conditions=["3박 예약", "목요일 쿠폰팩"]),
+    e(id="trip-cn-airport10", ota="trip", group="region", kind="coupon", title="GO 차이나 쿠폰팩 — 공항픽업 10%", badge="중국",
+      cat="airport", benefit="공항픽업 10% 할인", pct=10, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["china"], url=T_CN, calc=True,
+      conditions=["중국에만 적용", "목요일 쿠폰팩"]),
+    e(id="trip-cn-airport5", ota="trip", group="region", kind="coupon", title="GO 차이나 쿠폰팩 — 공항픽업 5%", badge="중국",
+      cat="airport", benefit="공항픽업 5% 할인 (한도 없음)", pct=5, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["china"], url=T_CN, calc=False,
+      conditions=["한도 없음"]),
+    e(id="trip-cn-car", ota="trip", group="region", kind="coupon", title="GO 차이나 쿠폰팩 — 렌터카 8%", badge="중국",
+      cat="car", benefit="렌터카 8% 할인 (한도 없음)", pct=8, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["china"], url=T_CN, calc=True,
+      conditions=["한도 없음", "목요일 쿠폰팩"]),
+    e(id="trip-cn-activity6", ota="trip", group="region", kind="coupon", title="GO 차이나 쿠폰팩 — 액티비티 6%", badge="중국",
+      cat="activity", benefit="액티비티 6% · 최대 5,955원", pct=6, cap_krw=5955, currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["china"], url=T_CN, calc=True,
+      conditions=["목요일 쿠폰팩"]),
+    e(id="trip-cn-train", ota="trip", group="region", kind="coupon", title="GO 차이나 쿠폰팩 — 중국 기차표 신규 회원", badge="중국",
+      cat="transport", benefit="최대 5,629원 할인", currency="KRW",
+      expiry=None, expiry_text="소진 시까지", regions=["china"], url=T_CN, calc=False,
+      conditions=["중국 기차표 신규 회원", "트립닷컴 앱 전용"]),
+
+    e(id="trip-syd-flight50", ota="trip", group="region", kind="coupon", title="꿈꾸던 여행 시드니 — 항공권 50%", badge="호주",
+      cat="flight", benefit="항공권 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry="2027-02-14", regions=["australia"], url=T_SYD, calc=True,
+      conditions=["매일 오전 11시 선착순 (앱 전용)", "한국 출발 호주 뉴사우스웨일스주행", "회원 ID당 1회 · KRW 결제", "탑승 2027-08-31 출발까지"]),
+    e(id="trip-syd-hotel50", ota="trip", group="region", kind="coupon", title="꿈꾸던 여행 시드니 — 호텔 50%", badge="호주",
+      cat="hotel", benefit="호텔 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry="2027-02-14", regions=["australia"], url=T_SYD, calc=True,
+      conditions=["매일 오전 11시 선착순 (앱 전용)", "호주 NSW 지역 호텔", "회원 ID당 1회 · KRW 결제", "뉴캐슬 지역 일부 숙소 제외"]),
+    e(id="trip-syd-flight10", ota="trip", group="region", kind="coupon", title="꿈꾸던 여행 시드니 — 항공권 10%", badge="호주",
+      cat="flight", benefit="항공권 10% · 최대 5만 원", pct=10, cap_krw=50000, currency="KRW",
+      expiry="2027-02-14", regions=["australia"], url=T_SYD, calc=False,
+      conditions=["매일 오전 11시 선착순", "한국 출발 호주 NSW행"]),
+    e(id="trip-syd-hotel10", ota="trip", group="region", kind="coupon", title="꿈꾸던 여행 시드니 — 호텔 10%", badge="호주",
+      cat="hotel", benefit="호텔 10% · 최대 5만 원", pct=10, cap_krw=50000, currency="KRW",
+      expiry="2027-02-14", regions=["australia"], url=T_SYD, calc=False,
+      conditions=["매일 오전 11시 선착순", "호주 NSW 지역 호텔"]),
+
+    e(id="trip-macau-flight", ota="trip", group="region", kind="coupon", title="화려함 가득한 마카오 — 항공 5만 원 할인", badge="마카오",
+      cat="flight", benefit="30만 원 이상 예약 시 5만 원 즉시 할인", fixed_krw=50000, min_krw=300000, currency="KRW",
+      expiry="2026-12-26", expiry_text="2026-12-26 23:59", regions=["macau"], url=T_MACAU, calc=True,
+      conditions=["한국 출발 마카오 도착 항공권", "30만 원 이상 (세금·유류할증료 포함 기준)", "트립닷컴 앱 전용 · 회원 ID당 1회", "탑승 2027-03-31 출발까지"]),
+    e(id="trip-macau-hotel", ota="trip", group="region", kind="coupon", title="화려함 가득한 마카오 — 호텔 4만 원 할인", badge="마카오",
+      cat="hotel", benefit="20만 원 이상 예약 시 4만 원 즉시 할인", fixed_krw=40000, min_krw=200000, currency="KRW",
+      expiry="2026-12-26", expiry_text="2026-12-26 23:59", regions=["macau"], url=T_MACAU, calc=True,
+      conditions=["마카오 호텔 · 선결제 호텔만", "20만 원 이상 (일부 객실 제외)", "트립닷컴 앱 전용 · 회원 ID당 1회", "체크인 2027-05-31까지"]),
+)
+
+add_expired(
+    dict(code="KBVISAH20", title="KB국민 Visa 해외 호텔 20% 할인", benefit="20% 할인 · 최대 USD 100", status="발급 소진 (2026-12-18 20:00 확인)", url="https://kr.trip.com/sale/w/5921/visakb.html", note="예약 2026-11-10~12-31 예정이었으나 페이지에 '발급 소진' 표시"),
+    dict(code=None, title="KB국민 Visa 해외 항공 15% 할인", benefit="15% 할인 · 최대 USD 100", status="발급 소진 (2026-12-18 20:00 확인)", url="https://kr.trip.com/sale/w/5921/visakb.html", note="코드 문자열 미노출 · 페이지에 '발급 소진' 표시"),
+    dict(code="SMVISA15", title="Visa 삼성카드 호텔 15% 할인", benefit="15% 할인 · 최대 USD 80", status="프로모션 종료 (2026-12-18 확인)", url="https://kr.trip.com/sale/w/2433/visasamsung.html", note="규정상 기간 2026-10-01~2027-02-28이나 종료 표시"),
+    dict(code="SMVISA10", title="Visa 삼성카드 항공 10% 할인", benefit="10% 할인 · 최대 USD 80", status="프로모션 종료 (2026-12-18 확인)", url="https://kr.trip.com/sale/w/2433/visasamsung.html", note="규정상 기간 2026-10-01~2027-02-28이나 종료 표시"),
+    dict(code="TRIPH5", title="호텔 5% 할인 (외부 안내에만 노출)", benefit="5% 할인 · 최대 15,000원", status="공식 페이지에서 확인 불가", url=T_PROMO, note="외부 블로그·커뮤니티에만 '2026-12-31까지'로 소개 — 공식 페이지에서 코드 원문·약관 미확인"),
+    dict(code="LPF3", title="항공 3% 할인 (외부 안내에만 노출)", benefit="3% 할인 · 최대 12,000원", status="공식 페이지에서 확인 불가", url=T_PROMO, note="외부 블로그·커뮤니티에만 '2026-12-31까지'로 소개 — 공식 페이지에서 코드 원문·약관 미확인"),
+)
+
+# =====================================================================
+# 2) KLOOK  (조사 시각 2026-12-18, klook.com/ko/deals/ 공식 쿠폰센터)
+# =====================================================================
+K_DEALS = "https://www.klook.com/ko/deals/"
+K_FAQ = "https://www.klook.com/ko/faq/category-63-question-955/"
+K_CARDS = "https://www.klook.com/ko/deals/"
+
+add(
+    e(id="klook-kyearend50", ota="klook", group="common", title="클룩 여행자 보험 50% 할인", code="KRYEAREND50",
+      cat="insurance", benefit="50% 할인 · 최대 KRW 6,300", pct=50, cap_krw=6300, min_krw=10500, currency="ANY",
+      expiry="2026-12-31", url=K_DEALS, calc=True, featured=True, featured_rank=11,
+      conditions=["여행자 보험 상품 한정", "KRW 10,500 이상 결제", "선착순 · 다른 쿠폰과 중복 불가", "취소·환불 시 쿠폰 반환 없음"]),
+    e(id="klook-protect2026", ota="klook", group="common", title="클룩 여행 보험 35% 할인", code="PROTECT2026",
+      cat="insurance", benefit="35% 할인 · 최대 USD 5", pct=35, cap_usd=5, currency="ANY",
+      expiry="2026-12-31", url=K_DEALS, calc=True,
+      conditions=["'나중에 결제'(Pay later) 예약 불가", "선착순 · 1회용"]),
+    e(id="klook-protectkr26", ota="klook", group="common", title="클룩 여행 보험 30% 할인", code="PROTECTKR26",
+      cat="insurance", benefit="30% 할인 · 최대 KRW 2,200", pct=30, cap_krw=2200, currency="ANY",
+      expiry="2026-12-31", url=K_DEALS, calc=True,
+      conditions=["선착순 · 다른 쿠폰 중복 불가"]),
+    e(id="klook-newaid15", ota="klook", group="common", title="엄선된 투어 및 활동 15% 할인", code="NEWAID15OFFTNA",
+      cat="activity", benefit="15% 할인 · 최대 USD 10", pct=15, cap_usd=10, currency="ANY",
+      expiry="2027-03-19", expiry_text="2027-03-19 00:59 (KST)", url=K_DEALS, calc=True, featured=True, featured_rank=12,
+      conditions=["대상 상품 수시 변경", "1인 1회 · 선착순"]),
+    e(id="klook-tna10", ota="klook", group="common", title="엄선된 투어 및 활동 10% 할인", code="TNA10OFF2026AID",
+      cat="activity", benefit="10% 할인 · 최대 USD 30", pct=10, cap_usd=30, currency="ANY",
+      expiry="2026-12-31", url=K_DEALS, calc=True,
+      conditions=["1인 1회 · 선착순"]),
+)
+
+add(
+    e(id="klook-getfreeshinkansen", ota="klook", group="japan", title="가고시마 호텔 예약 시 신칸센 티켓 무료", code="GETFREESHINKANSENTICKET",
+      cat="transport", benefit="신칸센 티켓 1장 무료 (화면 표기 USD 0.05 할인)", currency="ANY",
+      expiry="2027-02-28", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["후쿠오카 공항 도착 여행객", "후쿠오카–가고시마 신칸센", "선착순 · 호텔 예약 취소 시 무효"]),
+    e(id="klook-jrwdelivery", ota="klook", group="japan", title="신칸센 당일 수하물 배송 JPY 6,000 할인", code="JRWDELIVERY",
+      cat="transport", benefit="JPY 6,000 할인", currency="JPY",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["「신칸센 당일 배송(JR 서일본)」 한정", "1인 1회 · 선착순", "나중에 결제 불가"]),
+    e(id="klook-takayama2800", ota="klook", group="japan", title="JR 다카야마-호쿠리쿠 패스 + 후쿠이 패스 JPY 2,800 할인", code="TAKAYAMA2800",
+      cat="transport", benefit="JPY 2,800 할인", currency="JPY",
+      expiry="2027-03-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["지정 패키지 한정", "1인 1회 · 나중에 결제 불가"]),
+    e(id="klook-jpatt20", ota="klook", group="japan", title="산리오 퓨로랜드 도쿄 입장권 20% 할인", code="JPATT20",
+      cat="activity", benefit="20% 할인 · 최대 KRW 4,038", pct=20, cap_krw=4038, currency="ANY",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["산리오 퓨로랜드 도쿄 티켓 한정", "1인 1회 · 선착순"]),
+    e(id="klook-20yomiuri5", ota="klook", group="japan", title="도쿄 요미우리랜드 1일권 20% 할인", code="20YOMIURI5",
+      cat="activity", benefit="20% 할인 · 최대 KRW 9,504", pct=20, cap_krw=9504, currency="ANY",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["1일권 한정", "다른 프로모션 중복 불가 · 선착순"]),
+    e(id="klook-europcar20", ota="klook", group="japan", title="유로카(Europcar) 렌터카 20% 할인", code="KR20OFFEUROPCAR",
+      cat="car", benefit="20% 할인 · 최대 KRW 60,000", pct=20, cap_krw=60000, min_krw=250000, currency="KRW",
+      expiry="2026-12-31", regions=["japan", "australia", "switzerland", "europe", "malaysia"], url=K_DEALS + "?coureg=1012", calc=True,
+      conditions=["한국 거주 회원", "KRW 250,000 이상", "픽업·반납 2026-12-04~2027-02-28", "대상 지역: 일본·호주·뉴질랜드·이탈리아·영국·프랑스·독일·스페인·스위스·노르웨이·오스트리아·아이슬란드·핀란드·포르투갈·튀르키예·말레이시아", "유로카 '지금 결제' 상품 · 계정당 1회"]),
+    e(id="klook-yokohama", ota="klook", group="japan", title="요코하마 활동·호텔·교통 KRW 10,270 할인", code="YOKOHAMA2026KR",
+      cat="all", benefit="KRW 10,270 할인 · KRW 102,700 이상", fixed_krw=10270, min_krw=102700, currency="KRW",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["요코하마 활동·호텔·교통 상품", "1회 · 선착순"]),
+    e(id="klook-tnaspotlight10", ota="klook", group="japan", title="선택된 투어·활동 10% 할인 (일본)", code="TNASPOTLIGHT10OFF",
+      cat="activity", benefit="10% 할인 · 최대 KRW 20,189", pct=10, cap_krw=20189, currency="ANY",
+      expiry="2027-02-16", expiry_text="2027-02-16 01:00 (KST)", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=True,
+      conditions=["1인 1회 · 선착순"]),
+    e(id="klook-ye5planet", ota="klook", group="japan", title="팀랩 플래닛 도쿄 입장권 5% 할인", code="YE5PLANET",
+      cat="activity", benefit="5% 할인 · 최대 USD 3", pct=5, cap_usd=3, currency="ANY",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["입장권·패스트트랙 프리미엄 패스 한정", "선착순"]),
+    e(id="klook-hfik5", ota="klook", group="japan", title="간사이 즐거움 프리미엄 패스(USJ 포함) 5% 할인", code="HFIKSPP5OFF",
+      cat="activity", benefit="5% 할인 · 최대 USD 3", pct=5, cap_usd=3, currency="ANY",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["해당 패스 한정 · 선착순"]),
+    e(id="klook-buslaunch5", ota="klook", group="japan", title="일본 버스 티켓 5% 할인", code="BUSLAUNCH5",
+      cat="transport", benefit="5% 할인 · 최대 USD 7", pct=5, cap_usd=7, currency="ANY",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=False,
+      conditions=["일본 버스 티켓 한정", "1인 5회 · 선착순"]),
+    e(id="klook-jprailyesale", ota="klook", group="japan", title="일본 신칸센·철도 티켓 3% 할인", code="JPRAILYESALE",
+      cat="transport", benefit="3% 할인", pct=3, currency="ANY",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS + "?coureg=1012", calc=True,
+      conditions=["일본 신칸센·철도 티켓 대상"]),
+)
+
+add(
+    e(id="klook-snowmiracle", ota="klook", group="china", title="광저우 스노우 미라클 최대 CNY 110 할인", code="SNOWMIRACLE",
+      cat="activity", benefit="최대 CNY 110 (약 KRW 22,081)", currency="CNY",
+      expiry="2026-12-31", regions=["china"], url=K_DEALS + "?coureg=1020", calc=False,
+      conditions=["상품 한정"]),
+    e(id="klook-hqatt24", ota="klook", group="china", title="헝친 선별 명소 최대 USD 24 할인", code="HQATT24",
+      cat="activity", benefit="최대 USD 24 (약 KRW 32,302)", currency="ANY",
+      expiry="2027-02-15", expiry_text="2027-02-15 00:59 (KST)", regions=["china"], url=K_DEALS + "?coureg=1020", calc=False,
+      conditions=["상품 한정"]),
+    e(id="klook-hqhotel24", ota="klook", group="china", title="헝친 선택 호텔 최대 USD 24 할인", code="HQHOTEL24",
+      cat="hotel", benefit="최대 USD 24 (약 KRW 32,302)", currency="ANY",
+      expiry="2027-02-15", expiry_text="2027-02-15 00:59 (KST)", regions=["china"], url=K_DEALS + "?coureg=1020", calc=False,
+      conditions=["헝친 지역 호텔"]),
+    e(id="klook-cn-hotel8", ota="klook", group="china", title="[888 특가] 중국 호텔 8% 할인", code="12월중국호텔할인",
+      cat="hotel", benefit="8% 할인 · 최대 KRW 35,000", pct=8, cap_krw=35000, currency="ANY",
+      expiry="2026-12-31", regions=["china"], url=K_DEALS + "?coureg=1020", calc=True,
+      conditions=["중국 내 호텔 상품 대상"]),
+    e(id="klook-yecsh5", ota="klook", group="china", title="창롱 스페이스십 호텔 5% 할인", code="YECSH5OFF",
+      cat="hotel", benefit="5% 할인 · 최대 KRW 26,918", pct=5, cap_krw=26918, currency="ANY",
+      expiry="2026-12-31", regions=["china"], url=K_DEALS + "?coureg=1020", calc=False,
+      conditions=["창롱 스페이스십 호텔 한정"]),
+    e(id="klook-yechit5", ota="klook", group="china", title="창롱 헝친 아일랜드 서커스장 5% 할인", code="YECHIT5OFF",
+      cat="activity", benefit="5% 할인 · 최대 KRW 4,038", pct=5, cap_krw=4038, currency="ANY",
+      expiry="2026-12-31", regions=["china"], url=K_DEALS + "?coureg=1020", calc=False,
+      conditions=["창롱 헝친 아일랜드 서커스장 한정"]),
+    e(id="klook-yechbhz5", ota="klook", group="china", title="주하이 Chimelong Hengqin Bay 호텔 5% 할인", code="YECHBHZ5OFF",
+      cat="hotel", benefit="5% 할인 · 최대 KRW 4,038", pct=5, cap_krw=4038, currency="ANY",
+      expiry="2026-12-31", regions=["china"], url=K_DEALS + "?coureg=1020", calc=False,
+      conditions=["해당 호텔 한정"]),
+    e(id="klook-yechg5", ota="klook", group="china", title="창롱 호텔 광저우 5% 할인", code="YECHG5OFF",
+      cat="hotel", benefit="5% 할인 · 최대 KRW 4,038", pct=5, cap_krw=4038, currency="ANY",
+      expiry="2026-12-31", regions=["china"], url=K_DEALS + "?coureg=1020", calc=False,
+      conditions=["창롱 호텔 광저우 한정"]),
+    e(id="klook-yearendubr5", ota="klook", group="china", title="베이징 유니버설 스튜디오 5% 할인", code="YEARENDUBR5",
+      cat="activity", benefit="5% 할인 · 최대 KRW 4,038", pct=5, cap_krw=4038, currency="ANY",
+      expiry="2026-12-31", regions=["china"], url=K_DEALS + "?coureg=1020", calc=False,
+      conditions=["베이징 유니버설 스튜디오 한정"]),
+    e(id="klook-yearendcnatt5", ota="klook", group="china", title="중국 본토 엄선 관광지 5% 할인", code="YEARENDCNATT5",
+      cat="activity", benefit="5% 할인 · 최대 KRW 4,038", pct=5, cap_krw=4038, currency="ANY",
+      expiry="2026-12-31", regions=["china"], url=K_DEALS + "?coureg=1020", calc=True,
+      conditions=["나중에 결제 불가"]),
+    e(id="klook-deckorail10", ota="klook", group="korea", title="한국 열차 10% 할인", code="DECKORAIL10",
+      cat="transport", benefit="10% 할인 · 최대 KRW 6,730", pct=10, cap_krw=6730, currency="ANY",
+      expiry="2026-12-31", regions=["korea"], url=K_DEALS + "?coureg=1010", calc=True,
+      conditions=["한국 열차 상품 대상"]),
+    e(id="klook-xiaolongbao10", ota="klook", group="taiwan", title="京鼎樓(징딩러우) 샤오룽바오 맛집 10% 할인", code="XIAOLONGBAO10",
+      cat="activity", benefit="10% 할인", pct=10, currency="ANY",
+      expiry="2026-12-31", regions=["taiwan"], url=K_DEALS + "?coureg=1014", calc=False,
+      conditions=["京鼎樓 상품 한정"]),
+)
+
+add(
+    e(id="klook-ussbtsb1g1", ota="klook", group="singapore", title="유니버설 스튜디오 싱가포르 1+1 (1개 구매 시 1개 무료)", code="USSBTSB1G1",
+      cat="activity", benefit="1+1 (1개 구매 시 1개 무료)", currency="ANY",
+      expiry="2026-12-21", expiry_text="2026-12-21 23:59", regions=["singapore"], url=K_DEALS + "?coureg=1015", calc=False,
+      conditions=["2026-12-17 시작 · 선착순", "USS 입장권 한정"]),
+    e(id="klook-ussbts30", ota="klook", group="singapore", title="유니버설 스튜디오 싱가포르 30% 할인", code="USSBTS30",
+      cat="activity", benefit="30% 할인", pct=30, currency="ANY",
+      expiry="2026-12-21", expiry_text="2026-12-21 23:59", regions=["singapore"], url=K_DEALS + "?coureg=1015", calc=False,
+      conditions=["2026-12-17 시작", "USS 입장권 한정"]),
+    e(id="klook-yearendsgatt5", ota="klook", group="singapore", title="싱가포르 엄선 어트랙션 5% 할인", code="YEARENDSGATT5",
+      cat="activity", benefit="5% 할인 · 최대 KRW 4,038", pct=5, cap_krw=4038, currency="ANY",
+      expiry="2026-12-31", regions=["singapore"], url=K_DEALS + "?coureg=1015", calc=True,
+      conditions=["싱가포르 엄선 어트랙션 대상"]),
+    e(id="klook-klia5yearend", ota="klook", group="malaysia", title="KLIA 익스프레스 쿠알라룸푸르 공항철도 5% 할인", code="KLIA5YEAREND",
+      cat="transport", benefit="5% 할인", pct=5, currency="ANY",
+      expiry="2026-12-31", regions=["malaysia"], url=K_DEALS + "?coureg=1019", calc=False,
+      conditions=["KLIA 익스프레스 항공철도 한정"]),
+    e(id="klook-yearendmyatt5", ota="klook", group="malaysia", title="선웨이 라군 티켓 5% 할인", code="YEARENDMYATT5",
+      cat="activity", benefit="5% 할인 · 최대 KRW 4,038", pct=5, cap_krw=4038, currency="ANY",
+      expiry="2026-12-31", regions=["malaysia"], url=K_DEALS + "?coureg=1019", calc=False,
+      conditions=["선웨이 라군 티켓 한정"]),
+)
+
+# --- Klook 결제수단(카드사) 쿠폰코드 ---
+K_SHINHAN_CONDS = ["신한카드 SOL트립앤샵 체크(Visa) 전용", "법인·BC·선불·기프트 제외", "USD 결제 전용", "계정당 1회", "예산 소진 시 조기 종료", "취소·환불 시 쿠폰 반환 없음"]
+add(
+    e(id="klook-visashinhanall30", ota="klook", group="card", title="신한카드 SOL트립앤샵 체크(Visa) 전상품 30% 할인", code="VISASHINHANALL30",
+      company="신한카드", cat="all", benefit="30% 할인 · 최대 USD 50", pct=30, cap_usd=50, currency="USD",
+      expiry="2027-02-28", url=K_DEALS, calc=True, featured=True, featured_rank=13,
+      conditions=K_SHINHAN_CONDS + ["일본·중국·베트남 호텔 제외", "호텔은 2027-02-28까지 체크인·체크아웃"]),
+    e(id="klook-visashinhanht50", ota="klook", group="card", title="신한 SOL트립앤샵 체크 — 일본·중국·베트남 호텔 USD 50 할인", code="VISASHINHANHT50",
+      company="신한카드", cat="hotel", benefit="USD 50 할인 · USD 250 이상", fixed_usd=50, min_usd=250, currency="USD",
+      expiry="2027-02-28", regions=["japan", "china", "vietnam"], url=K_DEALS, calc=True,
+      conditions=K_SHINHAN_CONDS),
+    e(id="klook-visashinhanht100", ota="klook", group="card", title="신한 SOL트립앤샵 체크 — 일본·중국·베트남 호텔 USD 100 할인", code="VISASHINHANHT100",
+      company="신한카드", cat="hotel", benefit="USD 100 할인 · USD 500 이상", fixed_usd=100, min_usd=500, currency="USD",
+      expiry="2027-02-28", regions=["japan", "china", "vietnam"], url=K_DEALS, calc=True,
+      conditions=K_SHINHAN_CONDS),
+)
+K_SAMSUNG_CONDS = ["삼성카드 Visa 신용카드 고객 대상", "체크·법인·BC·선불·기프트 제외", "USD 결제 전용", "계정당 1회", "예산 소진 시 조기 종료"]
+add(
+    e(id="klook-ssvisaacttr20", ota="klook", group="card", title="삼성카드 Visa — 일본·중국 액티비티·투어 USD 20 할인", code="SSVISAACTTR20",
+      company="삼성카드", cat="activity", benefit="USD 20 할인 · USD 100 이상", fixed_usd=20, min_usd=100, currency="USD",
+      expiry="2027-01-31", regions=["japan", "china"], url=K_DEALS, calc=True,
+      conditions=K_SAMSUNG_CONDS),
+    e(id="klook-ssvisaatt10", ota="klook", group="card", title="삼성카드 Visa — 일본·중국 어트랙션 USD 10 할인", code="SSVISAATT10",
+      company="삼성카드", cat="activity", benefit="USD 10 할인 · USD 100 이상", fixed_usd=10, min_usd=100, currency="USD",
+      expiry="2027-01-31", regions=["japan", "china"], url=K_DEALS, calc=True,
+      conditions=K_SAMSUNG_CONDS),
+    e(id="klook-ssvisahot20", ota="klook", group="card", title="삼성카드 Visa — 일본·중국 호텔 USD 40 할인", code="SSVISAHOT20",
+      company="삼성카드", cat="hotel", benefit="USD 40 할인 · USD 350 이상", fixed_usd=40, min_usd=350, currency="USD",
+      expiry="2027-01-31", regions=["japan", "china"], url=K_DEALS, calc=True,
+      conditions=K_SAMSUNG_CONDS + ["2027-01-31까지 체크인·체크아웃"]),
+    e(id="klook-ssvisaall1015", ota="klook", group="card", title="삼성카드 Visa — 일본·중국 이외 전상품 10% 할인", code="SSVISAALL1015",
+      company="삼성카드", cat="all", benefit="10% 할인 · 최대 USD 15", pct=10, cap_usd=15, min_usd=100, currency="USD",
+      expiry="2027-01-31", url=K_DEALS, calc=True,
+      conditions=K_SAMSUNG_CONDS + ["일본·중국 이외 전상품", "USD 100 이상"]),
+)
+K_WOORI_CONDS = ["우리카드 Mastercard 신용카드 고객 대상", "체크·법인·BC·선불·기프트 제외", "USD 결제 전용", "계정당 1회", "2026-12-31 23:59 종료"]
+add(
+    e(id="klook-wmall10offq4", ota="klook", group="card", title="우리카드 Mastercard — 전상품 USD 10 할인", code="WMALL10OFFQ4",
+      company="우리카드", cat="all", benefit="USD 10 할인 · USD 120 이상", fixed_usd=10, min_usd=120, currency="USD",
+      expiry="2026-12-31", url=K_DEALS, calc=True,
+      conditions=K_WOORI_CONDS + ["호텔은 2027-02-28까지 체크인·체크아웃"]),
+    e(id="klook-wmtdl15q4", ota="klook", group="card", title="우리카드 Mastercard — 도쿄 테마파크 USD 15 할인", code="WMTDL15Q4",
+      company="우리카드", cat="activity", benefit="USD 15 할인 · USD 120 이상", fixed_usd=15, min_usd=120, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["도쿄 테마파크 한정"]),
+    e(id="klook-wmwbs10q4", ota="klook", group="card", title="우리카드 Mastercard — 도쿄 워너브라더스 스튜디오 투어 USD 10 할인", code="WMWBS10Q4",
+      company="우리카드", cat="activity", benefit="USD 10 할인 · USD 80 이상", fixed_usd=10, min_usd=80, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["워너브라더스 스튜디오 투어 한정"]),
+    e(id="klook-wmtko15q4", ota="klook", group="card", title="우리카드 Mastercard — 도쿄 토요스 만요클럽 온천 USD 15 할인", code="WMTKO15Q4",
+      company="우리카드", cat="activity", benefit="USD 15 할인 · USD 80 이상", fixed_usd=15, min_usd=80, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["도쿄 토요스 만요클럽 온천 한정"]),
+    e(id="klook-wmharu5q4", ota="klook", group="card", title="우리카드 Mastercard — 오사카 하루카스 300 전망대 USD 5 할인", code="WMHARU5Q4",
+      company="우리카드", cat="activity", benefit="USD 5 할인 · USD 30 이상", fixed_usd=5, min_usd=30, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["하루카스 300 전망대 한정"]),
+    e(id="klook-wmsks15q4", ota="klook", group="card", title="우리카드 Mastercard — 일본 신칸센 티켓 15% 할인", code="WMSKS15Q4",
+      company="우리카드", cat="transport", benefit="15% 할인 · 최대 USD 30", pct=15, cap_usd=30, min_usd=120, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=True, conditions=K_WOORI_CONDS + ["USD 120 이상"]),
+    e(id="klook-wmkjp20q4", ota="klook", group="card", title="우리카드 Mastercard — 간사이 프리미엄 패스 USD 20 할인", code="WMKJP20Q4",
+      company="우리카드", cat="transport", benefit="USD 20 할인 · USD 200 이상", fixed_usd=20, min_usd=200, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["간사이 프리미엄 패스 한정"]),
+    e(id="klook-wmosktr10q4", ota="klook", group="card", title="우리카드 Mastercard — 오사카 출발 교토 일일 버스투어 USD 10 할인", code="WMOSKTR10Q4",
+      company="우리카드", cat="activity", benefit="USD 10 할인 · USD 100 이상", fixed_usd=10, min_usd=100, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["오사카 출발 교토 버스투어 한정"]),
+    e(id="klook-wmat10q4", ota="klook", group="card", title="우리카드 Mastercard — 일본 어트랙션 10% 할인", code="WMAT10%Q4",
+      company="우리카드", cat="activity", benefit="10% 할인 · 최대 USD 15", pct=10, cap_usd=15, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=True, conditions=K_WOORI_CONDS + ["일본 어트랙션 대상"]),
+    e(id="klook-wmta10q4", ota="klook", group="card", title="우리카드 Mastercard — 일본 액티비티·투어 10% 할인", code="WMTA10%Q4",
+      company="우리카드", cat="activity", benefit="10% 할인 · 최대 USD 15", pct=10, cap_usd=15, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=True, conditions=K_WOORI_CONDS + ["일본 액티비티·투어 대상"]),
+    e(id="klook-wmmo10q4", ota="klook", group="card", title="우리카드 Mastercard — 일본 교통 10% 할인", code="WMMO10%Q4",
+      company="우리카드", cat="transport", benefit="10% 할인 · 최대 USD 10", pct=10, cap_usd=10, currency="USD",
+      expiry="2026-12-31", regions=["japan"], url=K_DEALS, calc=True, conditions=K_WOORI_CONDS + ["일본 교통 대상"]),
+    e(id="klook-wmvnmoq4", ota="klook", group="card", title="우리카드 Mastercard — 베트남 교통 10% 할인", code="WMVNMOBQ4",
+      company="우리카드", cat="transport", benefit="10% 할인 · 최대 KRW 13,459", pct=10, cap_krw=13459, currency="USD",
+      expiry="2026-12-31", regions=["vietnam"], url=K_DEALS, calc=True, conditions=K_WOORI_CONDS + ["베트남 교통 대상"]),
+    e(id="klook-wmvntaq4", ota="klook", group="card", title="우리카드 Mastercard — 베트남 투어·액티비티 10% 할인", code="WMVNTAQ4",
+      company="우리카드", cat="activity", benefit="10% 할인 · 최대 KRW 20,189", pct=10, cap_krw=20189, currency="USD",
+      expiry="2026-12-31", regions=["vietnam"], url=K_DEALS, calc=True, conditions=K_WOORI_CONDS + ["베트남 투어·액티비티 대상"]),
+    e(id="klook-wmvnattq4", ota="klook", group="card", title="우리카드 Mastercard — 베트남 어트랙션 5% 할인", code="WMVNATTQ4",
+      company="우리카드", cat="activity", benefit="5% 할인 · 최대 KRW 13,459", pct=5, cap_krw=13459, currency="USD",
+      expiry="2026-12-31", regions=["vietnam"], url=K_DEALS, calc=True, conditions=K_WOORI_CONDS + ["베트남 어트랙션 대상"]),
+    e(id="klook-wmvnswq4", ota="klook", group="card", title="우리카드 Mastercard — 다낭 썬월드 바나힐 USD 10 할인", code="WMVNSWQ4",
+      company="우리카드", cat="activity", benefit="USD 10 할인 · USD 120 이상", fixed_usd=10, min_usd=120, currency="USD",
+      expiry="2026-12-31", regions=["vietnam"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["다낭 썬월드 바나힐 한정"]),
+    e(id="klook-wmvnbpsq4", ota="klook", group="card", title="우리카드 Mastercard — 빈펄 사파리 푸꾸옥 USD 10 할인", code="WMVNBPSQ4",
+      company="우리카드", cat="activity", benefit="USD 10 할인 · USD 120 이상", fixed_usd=10, min_usd=120, currency="USD",
+      expiry="2026-12-31", regions=["vietnam"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["빈펄 사파리 푸꾸옥 한정"]),
+    e(id="klook-wmvnbwdq4", ota="klook", group="card", title="우리카드 Mastercard — 나트랑 빈원더스 USD 10 할인", code="WMVNBWDQ4",
+      company="우리카드", cat="activity", benefit="USD 10 할인 · USD 120 이상", fixed_usd=10, min_usd=120, currency="USD",
+      expiry="2026-12-31", regions=["vietnam"], url=K_DEALS, calc=False, conditions=K_WOORI_CONDS + ["나트랑 빈원더스 한정"]),
+)
+K_KBCHK_CONDS = ["KB국민 트래블러스 체크카드(마카오/홍콩 에디션) 전용", "USD 결제 전용", "계정당 1회", "2026-12-31 23:59 종료"]
+add(
+    e(id="klook-kbmchkdl20", ota="klook", group="card", title="KB 트래블러스 체크 — 홍콩 디즈니랜드 20% 할인", code="KBMCHKDL20",
+      company="KB국민카드", cat="activity", benefit="20% 할인 · 최대 USD 30", pct=20, cap_usd=30, currency="USD",
+      expiry="2026-12-31", regions=["hongkong"], url=K_DEALS, calc=False, conditions=K_KBCHK_CONDS + ["홍콩 디즈니랜드 한정"]),
+    e(id="klook-kbmchkonbt10", ota="klook", group="card", title="KB 트래블러스 체크 — 마카오 오픈탑 버스 나이트 투어 10% 할인", code="KBMCHKONBT10",
+      company="KB국민카드", cat="activity", benefit="10% 할인 · 최대 USD 10", pct=10, cap_usd=10, currency="USD",
+      expiry="2026-12-31", regions=["macau"], url=K_DEALS, calc=False, conditions=K_KBCHK_CONDS + ["마카오 오픈탑 버스 나이트 투어 한정"]),
+    e(id="klook-kbmchkcf10", ota="klook", group="card", title="KB 트래블러스 체크 — 코타이젯 페리 10% 할인", code="KBMCHKCF10",
+      company="KB국민카드", cat="transport", benefit="10% 할인 · 최대 USD 10", pct=10, cap_usd=10, currency="USD",
+      expiry="2026-12-31", regions=["macau"], url=K_DEALS, calc=False, conditions=K_KBCHK_CONDS + ["코타이젯 페리 한정"]),
+    e(id="klook-kbmchkpt10", ota="klook", group="card", title="KB 트래블러스 체크 — 홍콩 피크트램 10% 할인", code="KBMCHKPT10",
+      company="KB국민카드", cat="transport", benefit="10% 할인 · 최대 USD 10", pct=10, cap_usd=10, currency="USD",
+      expiry="2026-12-31", regions=["hongkong"], url=K_DEALS, calc=False, conditions=K_KBCHK_CONDS + ["홍콩 피크트램 한정"]),
+    e(id="klook-kbmchkptp1020", ota="klook", group="card", title="KB 트래블러스 체크 — 공항픽업 10% 할인", code="KBMCHKPTP1020",
+      company="KB국민카드", cat="airport", benefit="10% 할인 · 최대 USD 20", pct=10, cap_usd=20, currency="USD",
+      expiry="2026-12-31", regions=["hongkong", "macau"], url=K_DEALS, calc=True, conditions=K_KBCHK_CONDS + ["마카오·홍콩 공항픽업"]),
+    e(id="klook-kbmchkht10", ota="klook", group="card", title="KB 트래블러스 체크 — 호텔 10% 할인 (마카오·홍콩)", code="KBMCHKHT10",
+      company="KB국민카드", cat="hotel", benefit="10% 할인 · 최대 USD 20", pct=10, cap_usd=20, currency="USD",
+      expiry="2026-12-31", regions=["hongkong", "macau"], url=K_DEALS, calc=True, conditions=K_KBCHK_CONDS + ["2027-02-28까지 체크인·체크아웃", "마카오·홍콩 호텔"]),
+    e(id="klook-kbmchkact5", ota="klook", group="card", title="KB 트래블러스 체크 — 액티비티·어트랙션·투어 5% 할인", code="KBMCHKACT5",
+      company="KB국민카드", cat="activity", benefit="5% 할인 · 최대 USD 10", pct=5, cap_usd=10, currency="USD",
+      expiry="2026-12-31", regions=["hongkong", "macau"], url=K_DEALS, calc=True, conditions=K_KBCHK_CONDS + ["마카오·홍콩 액티비티·어트랙션·투어"]),
+)
+add(
+    e(id="klook-uppvnjp20q4", ota="klook", group="card", title="유니온페이 프리미엄 — 일본·베트남 상품 USD 20 할인", code="UPPVNJP20Q4",
+      company="유니온페이", cat="all", benefit="USD 20 할인 · USD 100 이상", fixed_usd=20, min_usd=100, currency="USD",
+      expiry="2026-12-31", regions=["japan", "vietnam"], url=K_DEALS, calc=True,
+      conditions=["유니온페이 프리미엄 카드 전용", "USD 결제 전용", "계정당 1회", "2026-12-31 23:59 종료"]),
+    e(id="klook-uppvnjp30q4", ota="klook", group="card", title="유니온페이 프리미엄 — 일본·베트남 상품 USD 30 할인", code="UPPVNJP30Q4",
+      company="유니온페이", cat="all", benefit="USD 30 할인 · USD 150 이상", fixed_usd=30, min_usd=150, currency="USD",
+      expiry="2026-12-31", regions=["japan", "vietnam"], url=K_DEALS, calc=True,
+      conditions=["유니온페이 프리미엄 카드 전용", "USD 결제 전용", "계정당 1회", "2026-12-31 23:59 종료"]),
+)
+# --- 카드사 공식 페이지 확인 추가 혜택 ---
+NH_EVT = "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6270"
+KH_EVT = "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1000057&mainCC=a"
+NH_CONDS = ["NH농협카드 공식 이벤트 페이지 확인", "회원가입·로그인 후 지정 페이지에서 쿠폰 다운로드", "USD 결제 전용", "BC·기업·선불/기프트 제외", "분기별 1계정당 1회", "예산 소진 시 조기 종료"]
+add(
+    e(id="klook-nh-upi-premium30", ota="klook", group="card_official", kind="coupon", title="NH농협 유니온페이 프리미엄 — 일본·베트남 상품 USD 30 할인",
+      company="NH농협카드", cat="all", benefit="USD 30 할인 · USD 150 이상", fixed_usd=30, min_usd=150, currency="USD",
+      expiry="2026-12-31", regions=["japan", "vietnam"], url=NH_EVT, source_url=NH_EVT, calc=True,
+      conditions=NH_CONDS + ["NH농협 유니온페이 프리미엄 카드", "2026-07-01~12-31"]),
+    e(id="klook-nh-upi-premium20", ota="klook", group="card_official", kind="coupon", title="NH농협 유니온페이 프리미엄 — 일본·베트남 상품 USD 20 할인",
+      company="NH농협카드", cat="all", benefit="USD 20 할인 · USD 100 이상", fixed_usd=20, min_usd=100, currency="USD",
+      expiry="2026-12-31", regions=["japan", "vietnam"], url=NH_EVT, source_url=NH_EVT, calc=True,
+      conditions=NH_CONDS + ["NH농협 유니온페이 프리미엄 카드", "2026-07-01~12-31"]),
+    e(id="klook-nh-upi-hotel6", ota="klook", group="card_official", kind="coupon", title="NH농협 유니온페이 일반 — 클룩 호텔 6% 할인",
+      company="NH농협카드", cat="hotel", benefit="6% 할인 · 최대 USD 300", pct=6, cap_usd=300, currency="USD",
+      expiry="2026-12-31", url=NH_EVT, source_url=NH_EVT, calc=True,
+      conditions=NH_CONDS + ["NH농협 유니온페이 일반 카드", "2026-07-01~12-31"]),
+    e(id="klook-nh-upi-all5", ota="klook", group="card_official", kind="coupon", title="NH농협 유니온페이 일반 — 클룩 상품 5% 할인",
+      company="NH농협카드", cat="all", benefit="5% 할인 · 최대 USD 100", pct=5, cap_usd=100, currency="USD",
+      expiry="2026-12-31", url=NH_EVT, source_url=NH_EVT, calc=True,
+      conditions=NH_CONDS + ["NH농협 유니온페이 일반 카드", "2026-07-01~12-31"]),
+)
+KB_MASTER_CONDS = ["KB국민카드 공식 이벤트 페이지 확인", "KB국민 마스터 개인 신용/체크(기업·BC·마에스트로 제외)", "USD 결제 · 클룩 전용 페이지 경유", "쿠폰 다운로드 후 등록(공식 페이지에 개별 코드 문자열 미표시)", "선착순 예산 소진 시 종료 · 타 행사 혜택 중복 불가", "2026-01-01~12-31"]
+add(
+    e(id="klook-kb-eu-outlet", ota="klook", group="card_official", kind="coupon", title="KB국민 마스터 — 유럽 3대 아울렛 쇼핑 익스프레스 50%",
+      company="KB국민카드", cat="activity", benefit="50% 할인", pct=50, currency="USD",
+      expiry="2026-12-31", regions=["europe"], url=KH_EVT, source_url=KH_EVT, calc=False,
+      conditions=KB_MASTER_CONDS + ["유럽 3대 아울렛 쇼핑 익스프레스 한정"]),
+    e(id="klook-kb-eu-disney", ota="klook", group="card_official", kind="coupon", title="KB국민 마스터 — 파리 디즈니랜드 USD 50 할인",
+      company="KB국민카드", cat="activity", benefit="USD 50 할인 · USD 200 이상", fixed_usd=50, min_usd=200, currency="USD",
+      expiry="2026-12-31", regions=["europe"], url=KH_EVT, source_url=KH_EVT, calc=True,
+      conditions=KB_MASTER_CONDS + ["파리 디즈니랜드 한정"]),
+    e(id="klook-kb-eu-all10", ota="klook", group="card_official", kind="coupon", title="KB국민 마스터 — 유럽 전 상품 10% 할인",
+      company="KB국민카드", cat="all", benefit="10% 할인 · 최대 USD 15", pct=10, cap_usd=15, min_usd=100, currency="USD",
+      expiry="2026-12-31", regions=["europe"], url=KH_EVT, source_url=KH_EVT, calc=True,
+      conditions=KB_MASTER_CONDS + ["USD 100 이상"]),
+    e(id="klook-kb-eu-tour", ota="klook", group="card_official", kind="coupon", title="KB국민 마스터 — 유럽 투어 USD 25 할인",
+      company="KB국민카드", cat="activity", benefit="USD 25 할인 · USD 100 이상", fixed_usd=25, min_usd=100, currency="USD",
+      expiry="2026-12-31", regions=["europe"], url=KH_EVT, source_url=KH_EVT, calc=True,
+      conditions=KB_MASTER_CONDS + ["유럽 투어 상품 한정"]),
+)
+
+add_expired(
+    dict(code="클룩할인262000", title="전 상품 5만 원 이상 2,000원 할인 (제3자 언급)", benefit="2,000원 할인", status="공식 확인 불가 — 쿠폰센터 8개 지역 목록에 미노출", url=K_DEALS, note="제휴·숨은 페이지 전용으로 추정"),
+    dict(code="클룩할인263000", title="전 상품 10만 원 이상 3,000원 할인 (제3자 언급)", benefit="3,000원 할인", status="공식 확인 불가 — 쿠폰센터 8개 지역 목록에 미노출", url=K_DEALS, note="제휴·숨은 페이지 전용으로 추정"),
+    dict(code="클룩할인267000", title="전 상품 20만 원 이상 7,000원 할인 (제3자 언급)", benefit="7,000원 할인", status="공식 확인 불가 — 쿠폰센터 8개 지역 목록에 미노출", url=K_DEALS, note="제휴·숨은 페이지 전용으로 추정"),
+    dict(code="BETTERONAPP", title="앱 첫 구매 5% (최대 1만 원) — 제3자 언급", benefit="5% 할인 · 최대 1만 원", status="공식 확인 불가 — 공개 쿠폰센터 미노출", url=K_DEALS, note="클룩 앱 내/제휴 안내에서 쓰이는 코드로 알려짐"),
+    dict(code="HOTELONAPP", title="앱 첫 호텔 예약 5% — 제3자 언급", benefit="5% 할인", status="공식 확인 불가 — 공개 쿠폰센터 미노출", url=K_DEALS, note="클룩 앱 내/제휴 안내에서 쓰이는 코드로 알려짐"),
+    dict(code="일본호텔20%KLK", title="일본 호텔 20% (최대 6만 원) — 제3자 언급", benefit="20% 할인 · 최대 6만 원", status="공식 확인 불가", url=K_DEALS, note="쿠폰센터 일본 탭 목록에 없음"),
+    dict(code="KLKTKDLDEC", title="도쿄 디즈니 10% (최대 1.5만 원) — 제3자 언급", benefit="10% 할인 · 최대 1.5만 원", status="공식 확인 불가", url=K_DEALS, note="쿠폰센터 일본 탭 목록에 없음"),
+    dict(code="TNA2026JPKRWINTER15OFF", title="일본·한국 겨울 투어 15% (최대 USD 10) — 제3자 언급", benefit="15% 할인 · 최대 USD 10", status="공식 확인 불가", url=K_DEALS, note="쿠폰센터 공개 목록에 미노출"),
+    dict(code="YEARENDIDATT5", title="인도네시아(트랜스 스튜디오 발리) 5% — 제3자 언급", benefit="5% 할인", status="공식 확인 불가 — 인도네시아 탭 미제공", url=K_DEALS, note="클룩 쿠폰센터에 인도네시아·태국·필리핀 탭 없음"),
+    dict(code="YEARENDTHATT5", title="태국 연말 지정 입장권 5% — 제3자 언급", benefit="5% 할인", status="공식 확인 불가 — 태국 탭 미제공", url=K_DEALS, note="클룩 쿠폰센터에 태국 탭 없음"),
+    dict(code="WORRYOFF50", title="여행자보험 50% — 제3자 언급", benefit="50% 할인", status="공식 확인 불가", url=K_DEALS, note="공식 보험 코드는 KRYEAREND50·PROTECT2026·PROTECTKR26"),
+    dict(code="KKP4000", title="카카오페이 4,000원 (20만 원 이상) — 제3자 언급", benefit="4,000원 할인", status="공식 확인 불가", url=K_DEALS, note="쿠폰센터 공개 목록에 미노출"),
+    dict(code="WRVISA3010", title="우리-Visa 클룩 20% 즉시할인 (최대 USD 30) — 카드사 공식 페이지 캐시 인용", benefit="20% 할인 · 최대 USD 30", status="원문 카드사 페이지 직접 확인 못함 — 참고용", url=K_DEALS, note="제3자 정리 인용. 카드사 공식 페이지에서 최종 확인 필요"),
+    dict(code="HNCNBUSDL20 / HNCNATT20", title="하나카드 트래블로그 체크 유니온페이 — 중국 테마파크·어트랙션 20%", benefit="20% 할인 · 최대 USD 30", status="공식 확인 불가 (제3자 집계)", url=K_DEALS, note="클룩 쿠폰센터 미노출"),
+    dict(code="UPPALL5Q4 / UPPHOT6Q4", title="유니온페이 일반 — 전 상품 5% / 호텔 6%", benefit="5~6% 할인", status="공식 확인 불가 (제3자 집계)", url=K_DEALS, note="클룩 쿠폰센터 미노출"),
+)
+
+# =====================================================================
+# 3) KKDAY  (공식 쿠폰팩·공식 블로그, 2026-12-18 확인)
+# =====================================================================
+KK_PACK = "https://www.kkday.com/ko/promo/couponpack"
+KK_BLOG = "https://www.kkday.com/ko/blog/39054/world-kkdaycode"
+KK_HYUNDAI = "https://www.kkday.com/ko/promo/hyundaicard-mpoint"
+KK_WOORI = "https://www.kkday.com/ko/promo/wooricard-bnf"
+KK_SHINHAN = "https://www.shinhancard.com/mob/MOBFM501N/MOBFM501R31.shc"
+KK_DEC = "2026-12-31"
+
+add(
+    e(id="kk-welcomeapp04", ota="kkday", group="newbie", title="신규 회원 앱 첫 구매 전 지역 전 상품 5% 할인", code="WELCOMEAPP04",
+      cat="all", benefit="5% 할인 · 최대 35,000원", pct=5, cap_krw=35000, currency="KRW",
+      expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)", url=KK_PACK, calc=True, featured=True, featured_rank=15,
+      conditions=["신규 회원 · 앱 첫 구매 전용", "쿠폰팩에서 다운로드", "전 지역 전 상품"]),
+    e(id="kk-welcomeapp05", ota="kkday", group="newbie", title="신규 회원 앱 첫 구매 체험/교통 50,000원 할인", code="WELCOMEAPP05",
+      cat="activity", benefit="50,000원 할인 · 최소 70만 원", fixed_krw=50000, min_krw=700000, currency="KRW",
+      expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)", url=KK_PACK, calc=True,
+      conditions=["신규 회원 · 앱 첫 구매", "체험/교통 상품", "최소 결제 70만 원", "쿠폰팩에서 다운로드"]),
+)
+add(
+    e(id="kk-kkgift05", ota="kkday", group="gift", title="연말선물 5% 할인쿠폰", code="KKGIFT05",
+      cat="all", benefit="5% 할인", pct=5, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      url=KK_PACK, calc=False, note="할인 한도는 공식 페이지에 표기 없음 — 쿠폰 약관/앱에서 확인하세요.",
+      conditions=["해외 인기 여행지 대상", "쿠폰팩에서 다운로드"]),
+    e(id="kk-kkgift03", ota="kkday", group="gift", title="연말선물 3% 할인쿠폰", code="KKGIFT03",
+      cat="all", benefit="3% 할인", pct=3, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      url=KK_PACK, calc=False, note="할인 한도는 공식 페이지에 표기 없음.",
+      conditions=["해외 인기 여행지 대상", "쿠폰팩에서 다운로드"]),
+    e(id="kk-kk26bye", ota="kkday", group="gift", title="연말선물 8% 할인쿠폰", code="KK26BYE",
+      cat="all", benefit="8% 할인", pct=8, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      url=KK_PACK, calc=False, note="할인 한도는 공식 페이지에 표기 없음.",
+      conditions=["해외 인기 여행지 대상", "쿠폰팩에서 다운로드"]),
+    e(id="kk-kk26byekr", ota="kkday", group="gift", title="연말 도메스틱(국내) 할인쿠폰", code="KK26BYEKR",
+      cat="all", benefit="국내 인기 여행지 할인", currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["korea"], url=KK_PACK, calc=False, note="할인율·한도는 공식 페이지에 표기 없음 — 쿠폰 약관 확인.",
+      conditions=["국내 인기 여행지 대상", "쿠폰팩에서 다운로드"]),
+)
+add(
+    e(id="kk-macau2625", ota="kkday", group="blog", title="마카오 투어 & 액티비티 25% 할인", code="MACAU2625",
+      cat="activity", benefit="25% 할인", pct=25, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["macau"], url=KK_BLOG, calc=False, note="할인 한도 표기 없음 — 쿠폰 약관 확인.",
+      conditions=["마카오 투어·액티비티 전체"]),
+    e(id="kk-macau2610", ota="kkday", group="blog", title="마카오 투어 & 액티비티 10% 할인", code="MACAU2610",
+      cat="activity", benefit="10% 할인", pct=10, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["macau"], url=KK_BLOG, calc=False, note="할인 한도 표기 없음 — 쿠폰 약관 확인.",
+      conditions=["마카오 투어·액티비티 전체"]),
+    e(id="kk-sws8", ota="kkday", group="blog", title="스위스 상품 8% 할인", code="KK2026SWS8",
+      cat="all", benefit="8% 할인", pct=8, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["switzerland"], url=KK_BLOG, calc=False, conditions=["스위스 전체 상품"]),
+    e(id="kk-sws10", ota="kkday", group="blog", title="스위스 상품 10% 할인", code="KK2026SWS10",
+      cat="all", benefit="10% 할인", pct=10, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["switzerland"], url=KK_BLOG, calc=False, conditions=["스위스 전체 상품"]),
+    e(id="kk-sws12", ota="kkday", group="blog", title="스위스 상품 12% 할인", code="KK2026SWS12",
+      cat="all", benefit="12% 할인", pct=12, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["switzerland"], url=KK_BLOG, calc=False, conditions=["스위스 전체 상품"]),
+    e(id="kk-thsr24", ota="kkday", group="blog", title="대만 고속철도(THSR) 50% 할인", code="KKTHSR24",
+      cat="transport", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["taiwan"], url=KK_BLOG, calc=False, conditions=["대만 THSR(고속철도) 한정"]),
+    e(id="kk-kswin85", ota="kkday", group="blog", title="겨울 관련 여행 상품 15% 할인", code="KSWIN85",
+      cat="all", benefit="15% 할인", pct=15, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      url=KK_BLOG, calc=False, conditions=["겨울 관련 여행 상품"]),
+    e(id="kk-kstour65", ota="kkday", group="blog", title="겨울 관련 여행 상품 35% 할인", code="KSTOUR65",
+      cat="all", benefit="35% 할인", pct=35, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      url=KK_BLOG, calc=False, conditions=["겨울 관련 여행 상품"]),
+    e(id="kk-ksnew50", ota="kkday", group="blog", title="겨울 관련 여행 상품 신규 한정 50% 할인", code="KSNEW50",
+      cat="all", benefit="신규 한정 50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      url=KK_BLOG, calc=False, conditions=["겨울 관련 여행 상품", "신규 고객 한정"]),
+    e(id="kk-hk5a", ota="kkday", group="blog", title="홍콩 옹핑 360 케이블카 50% 할인", code="KK2026HK5A",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["hongkong"], url=KK_BLOG, calc=False, conditions=["옹핑 360 케이블카 한정"]),
+    e(id="kk-hk5b", ota="kkday", group="blog", title="홍콩 빅토리아 피크트램 & 스카이테라사 50% 할인", code="KK2026HK5B",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["hongkong"], url=KK_BLOG, calc=False, conditions=["빅토리아 피크트램 & 스카이테라사 한정"]),
+    e(id="kk-hk5c", ota="kkday", group="blog", title="홍콩 빅토리아 하버 나이트 크루즈 50% 할인", code="KK2026HK5C",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["hongkong"], url=KK_BLOG, calc=False, conditions=["빅토리아 하버 나이트 크루즈 한정"]),
+    e(id="kk-thaia", ota="kkday", group="blog", title="치앙마이 나이트 사파리 50% 할인", code="KK26THAIA",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["thailand"], url=KK_BLOG, calc=False, conditions=["치앙마이 나이트 사파리 한정"]),
+    e(id="kk-thaij", ota="kkday", group="blog", title="방콕 BTS 스카이트레인 1일 패스 50% 할인", code="KK26THAIJ",
+      cat="transport", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["thailand"], url=KK_BLOG, calc=False, conditions=["방콕 BTS 1일 패스 한정"]),
+    e(id="kk-thaif", ota="kkday", group="blog", title="방콕 실롬 타이 쿠킹 클래스 50% 할인", code="KK26THAIF",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["thailand"], url=KK_BLOG, calc=False, conditions=["방콕 실롬 타이 쿠킹 클래스 한정"]),
+    e(id="kk-swsa", ota="kkday", group="blog", title="리기 칼트바드 스파 입장권 50% 할인", code="KK26SWSA",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["switzerland"], url=KK_BLOG, calc=False, conditions=["리기 칼트바드 스파 입장권 한정"]),
+    e(id="kk-swsb", ota="kkday", group="blog", title="리기산 일일권 50% 할인", code="KK26SWSB",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["switzerland"], url=KK_BLOG, calc=False, conditions=["리기산 일일권 한정"]),
+    e(id="kk-swsc", ota="kkday", group="blog", title="유럽 eSIM 50% 할인", code="KK26SWSC",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["switzerland"], url=KK_BLOG, calc=False, conditions=["유럽 eSIM 한정"]),
+    e(id="kk-gbtb50", ota="kkday", group="blog", title="싱가포르 가든스 바이 더 베이 50% 할인", code="KKGBTB50",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["singapore"], url=KK_BLOG, calc=False, conditions=["가든스 바이 더 베이 한정"]),
+    e(id="kk-river50", ota="kkday", group="blog", title="싱가포르 클락키 리버크루즈 50% 할인", code="KKRIVER50",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["singapore"], url=KK_BLOG, calc=False, conditions=["클락키 리버크루즈 한정"]),
+    e(id="kk-night50", ota="kkday", group="blog", title="싱가포르 만다이 나이트 사파리 50% 할인", code="KKNIGHT50",
+      cat="activity", benefit="50% 할인", pct=50, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["singapore"], url=KK_BLOG, calc=False, conditions=["만다이 나이트 사파리 한정"]),
+    e(id="kk-hfp5off", ota="kkday", group="blog", title="프리미엄 간사이 조이패스 1+1 추가 할인 5%", code="HFP5OFF",
+      cat="transport", benefit="5% 할인", pct=5, currency="KRW", expiry="2026-12-31", expiry_text="12월 캠페인 (~2026-12-31)",
+      regions=["japan"], url=KK_BLOG, calc=False, conditions=["프리미엄 간사이 조이패스 1+1 상품"]),
+)
+add(
+    e(id="kk-hyundai", ota="kkday", group="card", kind="auto", title="현대카드 M포인트 10% 사용 (10만 원 이상)", code=None,
+      company="현대카드", cat="all", benefit="10% M포인트 사용 · 최대 2만 M포인트", pct=10, cap_krw=20000, min_krw=100000,
+      currency="KRW", expiry="2026-12-31", expiry_text="2026-12-01~12-31", url=KK_HYUNDAI, calc=True,
+      conditions=["M포인트 적립·사용 가능한 현대카드(법인·Gift 제외)", "결제 방법에서 현대카드 선택 후 'M포인트 사용' 체크", "쿠폰·포인트 적용 후 최종 결제금액 10만 원 이상", "코드 입력이 아닌 결제수단 선택 방식"]),
+    e(id="kk-woori", ota="kkday", group="card", kind="auto", title="우리카드 3% 캐시백 (7만 원 이상)", code=None,
+      company="우리카드", cat="all", benefit="3% 캐시백 · 최대 1만 원", pct=3, cap_krw=10000, min_krw=70000,
+      currency="KRW", expiry="2026-12-31", expiry_text="12월 내내", url=KK_WOORI, calc=True,
+      conditions=["우리카드 앱에서 '#KKday' 꾹 담기 선행", "우리카드 개인 신용카드(체크·법인·선불·기프트 제외)", "최종 결제금액 7만 원 이상", "기간 내 1인 1회"]),
+    e(id="kk-shinhan", ota="kkday", group="card", kind="auto", title="신한카드 5% 캐시백 (12/15~31 상향, 7만 원 이상)", code=None,
+      company="신한카드", cat="all", benefit="5% 캐시백 (12/15~31 상향) · 7만 원 이상", pct=5, min_krw=70000,
+      currency="KRW", expiry="2026-12-31", expiry_text="12월 내내 (12/15~31 5% 상향)", url=KK_SHINHAN, calc=True,
+      conditions=["신한카드 고객(신한카드 마이샵 쿠폰 등록 필요)", "최종 결제금액 7만 원 이상", "기본 3% → 12월 15~31일 5% 캐시백 상향", "캐시백 한도는 공식 페이지에 표기 없음 — 결제 전 확인"]),
+)
+
+add_expired(
+    dict(code="26GWINTER65", title="온천·동남아 겨울 쿠폰 35% (최대 USD 25, 최소 USD 100)", benefit="35% 할인", status="공식 확인 불가 — 공식 블로그·쿠폰팩 미기재", url=KK_PACK, note="제3자 집계에만 노출"),
+    dict(code="26VISA10 / 26VISA05", title="VISA 전용 페이지 투어·eSIM 10% / 티켓·교통 5%", benefit="5~10% 할인 · 최대 USD 10", status="공식 확인 불가 (제3자 집계)", url=KK_PACK, note="공식 페이지에서 확인되지 않음"),
+    dict(code="26MASTER05 / 26MASTER10", title="마스터카드 프리미엄 5% / 10% (USD, 최대 USD 10)", benefit="5~10% 할인", status="공식 확인 불가 (제3자 집계)", url=KK_PACK, note="공식 페이지에서 확인되지 않음"),
+    dict(code="APPFIRSTBUY", title="신규회원 앱 첫 구매 해외상품 최대 10%", benefit="최대 10% 할인", status="공식 확인 불가 (제3자 집계)", url=KK_PACK, note="공식 쿠폰팩에 미기재"),
+    dict(code="WELCOME3 / WELCOMEAPP01", title="신규회원 8% (최대 1.5만 원) / 앱 전용 5% (최대 5만 원)", benefit="5~8% 할인", status="공식 확인 불가", url=KK_PACK, note="현행 공식 쿠폰은 WELCOMEAPP04·WELCOMEAPP05"),
+    dict(code="KKWINTER2K / 5K / 10K", title="12월 공용 2,000 / 5,000 / 10,000원 할인", benefit="2,000~10,000원 할인", status="공식 확인 불가", url=KK_PACK, note="공식 쿠폰팩·블로그 미기재"),
+    dict(code="NH농협카드 즉시할인", title="NH농협카드 즉시할인", benefit="—", status="종료 (2026-11-30, 제3자 기준)", url=KK_PACK, note="종료된 프로모션"),
+    dict(code="싱가포르 쿠폰 · 크루즈 20% · USJ 1+1", title="싱가포르 쿠폰·크루즈 20%·USJ 1+1", benefit="—", status="공식 확인 불가 — 12-01 공식 페이지에서 삭제됨", url=KK_PACK, note="제3자 기준"),
+)
+
+# =====================================================================
+# 4) AGODA  (카드사 제휴, 예약 2026-10-01~12-31 / 투숙 ~2027-06-30)
+# =====================================================================
+AG_CONDS = ["카드사 전용 아고다 페이지 경유", "결제 통화 USD 선택", "'프로모션 상품' 배지 숙소·객실의 선결제(지금 결제)만", "'숙소에서 요금 결제' 객실 제외 · 세금·봉사료 제외 객실 요금만 할인", "다른 할인·간편결제 중복 불가 · 예약 후 소급 불가 · 예산 소진 시 조기 종료"]
+AG_REGION_RATES = dict(default=7, special={"thailand": 10, "usa": 10, "malaysia": 10})
+
+AG_CARDS = [
+    ("신한카드", "https://www.agoda.com/ko-kr/shinhancard",
+     "https://www.shinhancard.com/pconts/html/benefit/event/1238187_2239.html", "official",
+     ["신한카드 고객(법인·BC·선불·기프트 제외)", "이용고객명 = 카드 소지자명", "해외이용수수료 발생"]),
+    ("KB국민카드", "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1002169&mainCC=a",
+     "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1002169&mainCC=a", "official",
+     ["KB국민 개인 신용/체크 국내외겸용 카드(K-World 포함)", "기업·BC·마에스트로 제외", "할인금액 제한 없음"]),
+    ("NH농협카드", "https://www.agoda.com/ko-kr/nhcard",
+     "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=4123", "official",
+     ["NH농협 해외겸용 개인카드(비씨·선불/기프트 제외)", "Mastercard/VISA는 USD 결제 권장", "순수 객실 요금 기준"]),
+    ("현대카드", "https://www.agoda.com/ko-kr/hyundaicard", None, "indirect",
+     ["모든 현대카드(법인·국내전용 제외)", "VISA/Mastercard 브랜드 결제 통화 변경 안내", "해외이용수수료 발생"]),
+    ("하나카드", "https://www.agoda.com/ko-kr/hanacard", None, "indirect",
+     ["하나카드 이름·로고가 있는 유효한 신용/체크카드", "선불 결제 완료 호텔 예약"]),
+    ("우리카드", "https://www.agoda.com/ko-kr/wooricard", None, "indirect",
+     ["'프로모션 상품' 배지 숙소", "전용 페이지 경유"]),
+    ("롯데카드", "https://www.agoda.com/ko-kr/lottecardevent", None, "indirect",
+     ["롯데카드 이름·로고가 있는 신용/체크카드", "선불 결제 완료 예약"]),
+    ("BC카드", "https://www.agoda.com/ko-kr/bccard", None, "indirect",
+     ["BC카드 이름·로고가 있는 신용/체크카드(해외승인)"]),
+]
+for i, (card, url, src, vlevel, extra) in enumerate(AG_CARDS):
+    add(e(id="agoda-" + str(i), ota="agoda", group="card", kind="auto", title=card + " 숙소 10% / 7% 즉시 할인", code=None,
+          company=card, cat="hotel", benefit="태국·미국·말레이시아 10% · 그 외 지역 7%",
+          region_rates=AG_REGION_RATES, currency="USD", expiry="2026-12-31",
+          expiry_text="예약 2026-10-01~12-31 · 투숙 ~2027-06-30",
+          url=url, source_url=src if src else url, verify=vlevel,
+          calc=True, featured=(i == 0), featured_rank=18 if i == 0 else 50,
+          conditions=AG_CONDS + extra + (["카드사 공식 이벤트 페이지 확인"] if vlevel == "official" else ["카드사 이벤트 안내 전문을 인용한 간접 확인 — 결제 전 카드사 페이지에서 최종 확인"])))
+
+add_expired(
+    dict(code=None, title="아고다 2026년 1~9월 이전 배너/지역 (중국·이탈리아 10%)", benefit="10%", status="구형 — 2026-10-01부터 대상 지역 변경", url="https://www.agoda.com/ko-kr/", note="2026-09분까지 10% 지역은 태국·중국·이탈리아였음 → 현재는 태국·미국·말레이시아"),
+    dict(code=None, title="신한카드×아고다 2025-10~2025-12 / 2026-01~03 이벤트", benefit="—", status="종료", url="https://www.agoda.com/ko-kr/shinhancard", note="신한카드 이벤트 페이지에 종료 표시"),
+    dict(code=None, title="삼성카드×아고다 (2026-09분까지 10%/7% 운영)", benefit="—", status="공식 페이지에서 확인 불가", url="https://www.agoda.com/ko-kr/", note="2026-10월 이후 전용 페이지가 열리지 않는다는 제3자 확인 — 12월 진행 여부 확인 불가"),
+    dict(code=None, title="트래블월렛 아고다 지역별 7~10%", benefit="7~10%", status="공식 페이지에서 확인 불가 (제3자 집계)", url="https://www.agoda.com/ko-kr/", note="공식 제휴 자료 미확인"),
+    dict(code=None, title="네이버페이·토스페이 11% 할인 (최대 USD 100)", benefit="11%", status="공식 페이지에서 확인 불가 (제3자 집계)", url="https://www.agoda.com/ko-kr/", note="제3자 집계 정보"),
+    dict(code=None, title="마스터카드 등급별 8~16% / 토스뱅크·카카오뱅크 체크 7~10%", benefit="7~16%", status="공식 페이지에서 확인 불가 (제3자 집계)", url="https://www.agoda.com/ko-kr/", note="등급별 상이 · 제3자 집계"),
+)
+
+# =====================================================================
+# 5) BOOKING.COM  (2026-12-18 공식 확인 1건)
+# =====================================================================
+BK_EVT = "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1000060&mainCC=a"
+add(
+    e(id="booking-kbvisa", ota="booking", group="card", kind="payback", title="KB국민 Visa 개인 신용카드 — 월렛포인트 10% 페이백", code=None,
+      company="KB국민카드", cat="hotel", benefit="월렛포인트 10% 페이백 · 최대 €200 상당",
+      pct=10, cap_krw=310000, cap_eur=200, currency="ANY",
+      expiry="2026-12-31", expiry_text="예약 ~2026-12-31 · 투숙 ~2027-01-05",
+      url=BK_EVT, source_url=BK_EVT, calc=True, featured=True, featured_rank=20,
+      conditions=["KB국민 Visa 개인 신용카드(KB국민 기업·비씨 제외)", "KB국민카드 공식 이벤트 페이지의 전용 '바로가기' 경유 예약·결제만", "부킹닷컴 앱 예약 제외", "'캐시백 배지' 숙소만 · 카드 결제 불가 숙소 제외", "취소·노쇼 제외 · GMT 기준", "체크아웃 후 64일 이후 Wallet 포인트 지급(계정 등록 이메일 사용)", "최대 €200 상당(약 31만 원 환산 기준)"]),
+)
+add_expired(
+    dict(code=None, title="Visa 카드 최대 10% 캐시백 (2026-10-01~12-31, 비자 전용 페이지)", benefit="최대 10%", status="공식 페이지에서 확인 불가 (제3자 집계)", url="https://www.booking.com/", note="KB국민 Visa 10% 월렛포인트백과 동일 이벤트의 Visa 일반 안내일 수 있음"),
+    dict(code=None, title="KB국민카드 최대 12% 리워드", benefit="12%", status="구형 이벤트 페이지 (종료)", url=BK_EVT, note="2023.12.01~12.31 등 종료된 이벤트"),
+    dict(code=None, title="롯데카드 10% 할인 (최대 5만 원, 최소 30만 원)", benefit="10%", status="종료/구형 (2026-01 기사 기준)", url="https://www.booking.com/", note="현행 공식 확인 불가"),
+    dict(code=None, title="현대카드 5% 캐시백 (최대 3만 원)", benefit="5%", status="종료/구형 (2026-01 기사 기준)", url="https://www.booking.com/", note="현행 공식 확인 불가"),
+    dict(code=None, title="신한카드(올댓) 부킹닷컴 8% 적립", benefit="8%", status="종료 (2022년 이벤트)", url="https://www.booking.com/", note="2022년 이벤트"),
+    dict(code=None, title="삼성·하나·우리·NH농협·BC 카드 제휴", benefit="—", status="공식 페이지에서 확인 불가", url="https://www.booking.com/", note="2026-12-18 검색 결과에서 공식 페이지 미확인"),
+    dict(code=None, title="'2027 새해맞이 특가 최소 15%' · '블랙프라이데이 최대 40%'", benefit="15~40%", status="공식 페이지에서 확인 불가 (제3자 할인코드 사이트)", url="https://www.booking.com/", note="부킹닷컴 공식 프로모션 페이지에서 직접 확인 필요"),
+    dict(code=None, title="Genius 회원 할인 10~20%", benefit="10~20%", status="카드사 제휴 아님 — 부킹닷컴 자체 로열티 프로그램", url="https://www.booking.com/", note="부킹닷컴 공식 정책(카드사 제휴 범위에서 제외)"),
+)
+
+# =====================================================================
+# 카드사별 최고 할인율 비교표 (수동 정리 — 데이터와 동일 출처)
+# =====================================================================
+COMPARISON = {
+    "trip": {
+        "cols": ["카드사", "호텔", "항공권", "액티비티", "결제 통화", "예약 기한"],
+        "rows": [
+            ["신한카드", "7% (SHINHAN7)", "10% 최대 $100 (SHFLT10)<br>4% (SHINHAN4)", "3% (SHINHAN3)", "USD", "~2027-03-31"],
+            ["KB국민카드", "6% (KBTPH6)", "3% (KBTP3)", "4% (KBTP4)", "USD", "~2027-12-31"],
+            ["마스터카드 World·World Elite", "15% 최대 $100 (MAPH15)<br>6% (MAP6)", "3% (MAP3)", "5% (MATRIP5)", "USD", "~2026-12-31"],
+            ["Visa", "6% (VISAHOTEL06)", "3% (VISAF3)", "4% (VISATOUR4)", "USD", "~2027-12-31"],
+            ["우리카드", "6% (WOORICARD06)", "3% (WOORICARD03)", "4% 최대 $25 (WOORICARDTNT4)", "호텔 모든 통화<br>항공·액티비티 USD", "~2027-06-30"],
+            ["BC카드", "7% (BCTRIP7)<br>6% (BCTRIP6)", "3% (BCTRIP3)", "3% (BCACTIVITY3)", "KRW", "~2027-12-31<br>(BCTRIP7은 12-31)"],
+            ["삼성카드", "3% 최대 1만 원 (SAMH3)", "3% 최대 1.2만 원 (SAMF3)", "5% (코드 문자열 미표시)", "KRW", "~2026-12-31"],
+        ],
+    },
+    "klook": {
+        "cols": ["카드 / 결제수단", "핵심 할인", "대상", "결제 통화", "기간"],
+        "rows": [
+            ["신한카드 SOL트립앤샵 체크(Visa)", "전상품 30% 최대 $50 (VISASHINHANALL30)<br>호텔 $50 / $100 할인", "일본·중국·베트남 호텔 제외 전상품", "USD", "2027-02-28"],
+            ["삼성카드 Visa", "호텔 $40 · 액티비티 $20 · 전상품 10% 최대 $15", "일본·중국 중심", "USD", "2027-01-31"],
+            ["우리카드 Mastercard", "전상품 $10 · 일본 액티비티 10% 최대 $15", "일본·베트남", "USD", "2026-12-31"],
+            ["KB국민 트래블러스 체크(마카오·홍콩)", "디즈니랜드 20% 최대 $30<br>호텔 10% 최대 $20", "마카오·홍콩", "USD", "2026-12-31"],
+            ["유니온페이 프리미엄", "일본·베트남 상품 $20 / $30", "일본·베트남", "USD", "2026-12-31"],
+            ["NH농협 유니온페이", "프리미엄 $20 / $30<br>일반 호텔 6% 최대 $300 · 상품 5% 최대 $100", "일본·베트남 / 전상품", "USD", "2026-12-31"],
+            ["KB국민카드 (마스터)", "유럽 전상품 10% 최대 $15<br>파리 디즈니 $50 · 투어 $25", "유럽", "USD", "2026-12-31"],
+        ],
+    },
+    "kkday": {
+        "cols": ["카드 / 결제수단", "혜택", "조건", "기간"],
+        "rows": [
+            ["현대카드", "10% M포인트 사용 (최대 2만)", "10만 원 이상 · 결제 시 'M포인트 사용' 체크", "2026-12-01~12-31"],
+            ["신한카드", "5% 캐시백 (12/15~31 상향)", "7만 원 이상 · 신한카드 마이샵 쿠폰 등록 필요", "12월 내내"],
+            ["우리카드", "3% 캐시백 (최대 1만 원)", "7만 원 이상 · 우리카드 앱 '#KKday' 꾹 담기 선행 · 1인 1회", "12월 내내"],
+        ],
+    },
+    "agoda": {
+        "cols": ["카드사", "할인율 (태국·미국·말레이시아 / 그 외)", "확인 수준", "예약 기한", "전용 페이지"],
+        "rows": [
+            ["신한카드", "10% / 7%", "공식 확인 (신한카드 이벤트 페이지)", "2026-12-31", "agoda.com/ko-kr/shinhancard"],
+            ["KB국민카드", "10% / 7% (한도 없음)", "공식 확인 (KB국민카드 이벤트)", "2026-12-31", "KB국민카드 이벤트 페이지"],
+            ["NH농협카드", "10% / 7%", "공식 확인 (NH농협카드 이벤트)", "2026-12-31", "agoda.com/ko-kr/nhcard"],
+            ["현대카드", "10% / 7%", "간접 확인 (카드사 안내 인용)", "2026-12-31", "agoda.com/ko-kr/hyundaicard"],
+            ["하나카드", "10% / 7%", "간접 확인 (카드사 안내 인용)", "2026-12-31", "agoda.com/ko-kr/hanacard"],
+            ["우리카드", "10% / 최대 7%", "간접 확인 (카드사 안내 인용)", "2026-12-31", "agoda.com/ko-kr/wooricard"],
+            ["롯데카드", "10% / 7%", "간접 확인 (카드사 안내 인용)", "2026-12-31", "agoda.com/ko-kr/lottecardevent"],
+            ["BC카드", "10% / 7%", "간접 확인 (카드사 안내 인용)", "2026-12-31", "agoda.com/ko-kr/bccard"],
+        ],
+    },
+    "booking": {
+        "cols": ["카드", "혜택", "조건", "기간"],
+        "rows": [
+            ["KB국민 Visa 개인 신용카드", "월렛포인트 10% 페이백 (최대 €200 상당)", "전용 바로가기 경유 · 앱 예약 제외 · 캐시백 배지 숙소 · 취소·노쇼 제외 · 체크아웃 64일 후 지급", "예약 ~2026-12-31<br>투숙 ~2027-01-05"],
+        ],
+    },
+}
+
+# =====================================================================
+# 사용 안내(GUIDE) & FAQ — OTA별
+# =====================================================================
+GUIDES = {
+    "trip": {
+        "steps": [
+            ("1. 코드 입력형은 결제 화면 '할인코드'란에 붙여넣기", [
+                "위 목록에서 원하는 혜택의 <strong>복사</strong> 버튼을 누릅니다.",
+                "트립닷컴(또는 카드사 전용 페이지)으로 이동해 항공권·호텔·액티비티를 장바구니에 담습니다.",
+                "결제 화면 하단의 <strong>'할인코드'</strong>란에 복사한 코드를 붙여넣고 적용합니다.",
+                "결제 통화(USD/KRW)와 할인 금액이 정상 차감되었는지 확인한 뒤 결제를 마칩니다.",
+            ]),
+            ("2. 쿠폰 받기형은 앱에서 먼저 담기", [
+                "반값 트립닷컴·트립타임·지역 프로모션은 <strong>트립닷컴 앱</strong>에서 '쿠폰 받기' 또는 '추가하기'를 눌러 계정에 담습니다.",
+                "호텔 쿠폰은 계정의 <strong>할인코드 탭</strong>에 들어오며, 결제 시 선택해 적용합니다.",
+                "선착순 수량이 소진되면 담아 둔 쿠폰도 사용할 수 없으니 오픈 시각(매일 11시, 트립타임 10시/18시, 지역 프로모션 수요일 등)에 맞춰 받으세요.",
+            ]),
+        ],
+        "checks": [
+            ("결제 통화 조건", "카드사 코드는 신한·KB국민·마스터·Visa가 USD 결제, 삼성·BC는 KRW 결제 조건입니다. 반값·트립타임·지역 쿠폰은 KRW 결제입니다."),
+            ("카드사 전용 페이지 경유", "카드사 할인코드는 트립닷컴이 지정한 카드사 전용 페이지 URL로 들어가서 결제해야 적용됩니다."),
+            ("중복 불가·주문당 1개", "쿠폰 1개 주문당 1개만 사용할 수 있고, 트립코인·다른 할인코드와 중복되지 않습니다."),
+            ("선착순·예산 소진", "많은 프로모션이 예산 소진 시 기한 전 종료됩니다. 결제 도중 소진되면 결제 완료 후 즉시 취소될 수 있습니다."),
+        ],
+    },
+    "klook": {
+        "steps": [
+            ("1. 결제 화면에서 바로 입력하기 (가장 빠름)", [
+                "상단 쿠폰 목록에서 원하는 혜택의 <strong>복사</strong> 버튼을 누릅니다.",
+                "클룩으로 이동해 원하는 투어·입장권·교통패스를 장바구니에 담습니다.",
+                "결제 화면의 <strong>프로모 코드 사용</strong>란에 복사한 코드를 붙여넣고 적용합니다.",
+                "할인 금액이 정상 차감되었는지 확인 후 결제를 마칩니다.",
+            ]),
+            ("2. 내 계정에 미리 쿠폰 등록해 두기", [
+                "클룩 로그인 후 <strong>[내 계정 &gt; 쿠폰]</strong> 메뉴로 이동합니다.",
+                "복사한 프로모션 코드를 입력하고 등록합니다.",
+                "결제할 때 쿠폰함에서 등록해 둔 코드를 선택해 적용합니다.",
+            ]),
+        ],
+        "checks": [
+            ("USD 결제 전용 카드 쿠폰", "결제수단(카드사) 쿠폰코드는 대부분 USD 결제 시에만 적용되고, '나중에 결제' 예약은 불가합니다."),
+            ("계정당 1회·타 결제 쿠폰 중복 불가", "다른 쿠폰코드와 함께 사용할 수 있지만 타 결제 쿠폰과는 중복할 수 없습니다."),
+            ("홍콩시간(HKT) 기준 만료", "쿠폰 만료 시각이 HKT 23:59 기준이라 한국 시간으로 다음 날 00:59로 표시될 수 있습니다."),
+            ("선착순 예산 소진", "유효기간이 남아 있어도 예산 소진 시 조기 종료되며, 취소·환불 시 쿠폰은 반환되지 않습니다."),
+        ],
+    },
+    "kkday": {
+        "steps": [
+            ("1. 쿠폰팩에서 쿠폰 다운로드", [
+                "KKday <strong>이 달의 쿠폰팩</strong> 페이지에서 원하는 쿠폰을 다운로드합니다.",
+                "또는 위 목록의 코드를 복사해 결제 화면 쿠폰 입력란에 넣습니다.",
+                "결제 단계에서 다운로드한 쿠폰을 선택해 적용합니다.",
+            ]),
+            ("2. 카드 혜택은 결제수단에서 적용", [
+                "현대카드 M포인트는 결제 방법에서 현대카드를 선택하고 <strong>'M포인트 사용'</strong>을 체크합니다.",
+                "우리카드는 우리카드 앱에서 <strong>'#KKday' 꾹 담기</strong>를 먼저 해야 합니다.",
+                "신한카드는 신한카드 마이샵에서 <strong>쿠폰 등록</strong>이 필요합니다.",
+            ]),
+        ],
+        "checks": [
+            ("개별 만료일 미표기", "공식 쿠폰팩에는 정확한 만료일이 없고 '12월 내내'로만 안내됩니다. 정확한 만료는 KKday 앱 &gt; 마이페이지 &gt; 쿠폰에서 확인하세요."),
+            ("신규 회원·앱 전용 조건", "WELCOMEAPP 코드는 신규 회원의 앱 첫 구매에만 적용됩니다."),
+            ("카드 혜택 사전 조건", "캐시백·M포인트는 최종 결제금액 기준(쿠폰·포인트 적용 후)이며 기간 내 1인 1회 등 조건이 붙습니다."),
+            ("선착순·중복 불가", "대부분의 할인코드는 다른 쿠폰과 중복 적용되지 않습니다."),
+        ],
+    },
+    "agoda": {
+        "steps": [
+            ("1. 카드사 전용 페이지로 접속", [
+                "위 카드사 카드의 <strong>사용</strong> 버튼으로 카드사 전용 아고다 페이지에 접속합니다.",
+                "결제 통화를 <strong>USD</strong>로 선택합니다.",
+            ]),
+            ("2. '프로모션 상품' 객실을 선결제", [
+                "<strong>'프로모션 상품' 배지</strong>가 있는 숙소·객실을 고르고 '지금 결제하기'로 선결제합니다.",
+                "카드 번호를 입력하면 즉시 자동으로 할인이 적용됩니다. (코드 입력 없음)",
+            ]),
+        ],
+        "checks": [
+            ("지역별 할인율", "태국·미국·말레이시아 숙소는 10%, 그 외 지역은 7% 즉시 할인입니다."),
+            ("현장 결제 제외", "'숙소에서 요금 결제' 객실은 할인 대상에서 제외됩니다."),
+            ("세금·봉사료 제외", "할인은 세금·봉사료·추가요금을 뺀 객실 요금에만 적용됩니다."),
+            ("예약 후 소급 불가", "다른 할인·간편결제와 중복 불가이며, 예약 후 소급 적용도 되지 않습니다."),
+        ],
+    },
+    "booking": {
+        "steps": [
+            ("1. KB국민카드 공식 이벤트 페이지에서 바로가기", [
+                "KB국민카드 공식 이벤트 페이지(eventNum=1000060)를 엽니다.",
+                "부킹닷컴 <strong>전용 '바로가기'</strong>를 통해 예약·결제까지 한 번에 진행합니다. (부킹닷컴 앱 예약은 제외)",
+            ]),
+            ("2. 캐시백 배지 숙소를 예약", [
+                "<strong>'캐시백 배지'</strong>가 붙은 숙소를 KB국민 Visa 개인 신용카드로 결제합니다.",
+                "체크아웃 후 <strong>64일 이후</strong> 계정 등록 이메일로 부킹닷컴 Wallet 포인트가 지급됩니다.",
+            ]),
+        ],
+        "checks": [
+            ("즉시 할인이 아닌 페이백", "결제 시 바로 깎이는 방식이 아니라 월렛포인트로 돌려받는 방식입니다."),
+            ("취소·노쇼 제외", "취소하거나 노쇼한 예약은 대상에서 제외됩니다."),
+            ("최대 €200 상당", "혜택 한도는 최대 €200 상당(약 31만 원 환산 기준)입니다."),
+            ("공식 확인 1건", "2026-12-18 기준 공식 확인된 부킹닷컴 카드 제휴는 KB국민 Visa 10% 페이백 1건입니다."),
+        ],
+    },
+}
+
+FAQS = {
+    "trip": [
+        ("트립닷컴 할인코드는 어디에 입력하나요?", "항공권·렌터카·투어 코드는 결제 화면 하단의 <strong>'할인코드'</strong>란에 복사한 코드를 붙여넣습니다. 호텔 쿠폰은 앱에서 '쿠폰 받기'를 누르면 계정의 할인코드 탭에 들어오고, 결제 시 선택해 적용합니다."),
+        ("코드를 입력했는데 적용되지 않아요.", "① 결제 통화가 코드 조건(USD/KRW)과 맞는지, ② 카드사 전용 페이지를 경유했는지, ③ 앱 전용 쿠폰인지, ④ 최소 결제 금액·제외 상품에 해당하지 않는지 확인하세요. 예산이 소진된 코드는 조기 종료될 수 있습니다."),
+        ("카드사 할인코드와 다른 쿠폰을 함께 쓸 수 있나요?", "대부분 쿠폰 1개 주문당 1개만 사용할 수 있고, 트립코인·다른 할인코드와 중복되지 않습니다."),
+        ("할인받은 예약을 취소하면 할인도 돌아오나요?", "취소 시 할인액은 환불되지 않고, 코드는 계정으로 재발행됩니다. 예약을 변경하면 코드는 무효가 됩니다."),
+        ("12월 20일에 끝나는 쿠폰은 무엇인가요?", "국내 여행 특가 라이브 쿠폰(국내선 항공 50%, 국내 호텔 10% 등)이 2026-12-20 23:59에 모두 종료됩니다. 마카오 쿠폰은 12-26, 트립타임·시크릿 쿠폰·TRIPFLIGHT26KR 등은 12-31에 종료됩니다."),
+        ("표에 없는 외부 블로그의 코드는 쓸 수 있나요?", "공식 페이지에서 원문을 확인하지 못한 코드(예: TRIPH5, LPF3)는 이 페이지에 유효 코드로 싣지 않고 아래 '지난 혜택'에만 기록했습니다. 공식 페이지에서 확인되지 않은 코드는 적용을 보장할 수 없습니다."),
+    ],
+    "klook": [
+        ("클룩 할인코드는 어디에 등록하고 사용하나요?", "결제 화면의 <strong>프로모 코드 사용</strong>란에 붙여넣거나, <strong>[내 계정 &gt; 쿠폰]</strong>에 미리 등록해 결제 시 쿠폰함에서 선택합니다."),
+        ("카드사 쿠폰 코드가 적용되지 않아요.", "대부분 <strong>USD 결제 전용</strong>이고 '나중에 결제' 예약은 불가합니다. 해당 카드 소지자 본인만 쓸 수 있고 계정당 1회입니다."),
+        ("쿠폰 코드를 여러 개 중복 적용할 수 있나요?", "다른 쿠폰코드와 함께 사용할 수 있지만, 타 결제 쿠폰과는 중복할 수 없습니다. 취득한 쿠폰은 계정당 1회 사용이 일반적입니다."),
+        ("만료 시각이 한국 시간과 다른 것 같아요.", "클룩 쿠폰은 홍콩시간(HKT) 23:59 기준이 많아 한국 시간(KST)으로 다음 날 00:59로 표시될 수 있습니다."),
+        ("발리·태국 전용 할인코드는 없나요?", "2026-12-18 기준 클룩 쿠폰센터 공개 탭(일본·대한민국·베트남·대만·싱가포르·말레이시아·중국·홍콩/마카오)에 인도네시아·태국 탭이 없습니다. 전용 코드를 확인할 수 없어 유효 코드로 싣지 않았고, 대신 공통 코드·카드 쿠폰을 안내합니다."),
+        ("결제를 취소하면 쿠폰이 돌아오나요?", "취소·환불 시 쿠폰은 반환되지 않습니다."),
+    ],
+    "kkday": [
+        ("KKday 쿠폰팩은 어떻게 받나요?", "KKday <strong>이 달의 쿠폰팩</strong> 페이지에서 쿠폰을 다운로드한 뒤 결제 단계에서 선택합니다. 코드 문자열이 있는 쿠폰은 결제 화면에 직접 입력할 수 있습니다."),
+        ("쿠폰의 정확한 만료일은 언제인가요?", "공식 쿠폰팩 페이지에는 개별 만료일이 기재돼 있지 않고 '12월 내내'로만 안내됩니다. 정확한 만료는 KKday 앱 &gt; 마이페이지 &gt; 쿠폰에서 확인하세요."),
+        ("신규 회원 쿠폰은 아무나 쓸 수 있나요?", "WELCOMEAPP04·WELCOMEAPP05는 신규 회원의 <strong>앱 첫 구매</strong> 전용이며, WELCOMEAPP05는 최소 결제 70만 원 조건이 있습니다."),
+        ("현대카드·우리카드·신한카드 혜택은 코드인가요?", "코드 입력이 아닙니다. 현대카드는 결제 시 'M포인트 사용' 체크, 우리카드는 우리카드 앱에서 '#KKday' 꾹 담기, 신한카드는 신한카드 마이샵 쿠폰 등록이 필요합니다."),
+        ("공식 페이지에 없는 코드를 봤어요.", "공식 쿠폰팩·공식 블로그에서 확인되지 않은 코드(26VISA10, 26MASTER05, APPFIRSTBUY 등)는 유효 코드로 싣지 않고 '지난 혜택' 섹션에만 기록했습니다."),
+    ],
+    "agoda": [
+        ("아고다 할인은 코드 입력 없이 자동 적용되나요?", "네. 카드사 전용 아고다 페이지 → USD 결제 → '프로모션 상품' 배지 객실 선결제 순서로 진행하면 카드 번호 입력만으로 즉시 할인됩니다."),
+        ("어떤 지역이 10% 할인인가요?", "태국·미국·말레이시아 숙소가 10%, 그 외 지역은 7%입니다."),
+        ("숙소에서 현장 결제해도 되나요?", "'숙소에서 요금 결제' 객실은 할인 대상에서 제외됩니다. 선결제(지금 결제)만 가능합니다."),
+        ("세금에도 할인이 붙나요?", "아니요. 세금·봉사료·추가요금을 뺀 객실 요금에만 할인이 적용됩니다."),
+        ("삼성카드 아고다 할인은 없나요?", "2026-09분까지 운영됐으나 2026-12-18 기준 공식 페이지에서 확인할 수 없어 싣지 않았습니다."),
+        ("카드사 할인은 중복되나요?", "다른 할인(아고다 할인코드·간편결제 등)과 중복되지 않으며 예약 후 소급 적용도 불가합니다."),
+    ],
+    "booking": [
+        ("부킹닷컴은 할인코드가 없나요?", "2026-12-18 기준 공식 확인된 혜택은 KB국민 Visa 개인 신용카드의 <strong>월렛포인트 10% 페이백</strong> 1건입니다. 할인코드 입력 방식이 아닙니다."),
+        ("포인트는 언제 지급되나요?", "체크아웃 후 <strong>64일 이후</strong> 계정 등록 이메일로 부킹닷컴 Wallet 포인트가 지급됩니다."),
+        ("부킹닷컴 앱으로 예약해도 되나요?", "앱 예약은 제외됩니다. KB국민카드 공식 이벤트 페이지의 전용 '바로가기'를 통해 예약·결제해야 합니다."),
+        ("어떤 숙소가 대상인가요?", "'캐시백 배지'가 붙은 숙소만 대상이고, 카드 결제가 불가한 숙소·취소·노쇼 예약은 제외됩니다."),
+        ("다른 카드사 제휴는 없나요?", "Visa 일반 캐시백, 롯데카드·현대카드·신한카드 제휴는 공식 페이지에서 확인할 수 없거나 종료된 구형 정보여서 유효 혜택으로 싣지 않았습니다."),
+    ],
+}
+
+# 홈 피드용 수기 강조 (featured=True 항목을 featured_rank 순으로 노출)
+VERIFY_PRINCIPLES = [
+    ("공식 페이지만", "kr.trip.com, klook.com 쿠폰센터, kkday.com 쿠폰팩·공식 블로그, 카드사 공식 이벤트 페이지 등 공개된 공식 화면에서 직접 확인한 내용만 싣습니다."),
+    ("만료·미확인은 분리", "만료·소진·공식 확인 불가 코드는 'EXPIRED · 지난 혜택'으로 내리고 복사 버튼을 없앴습니다. 낚시성 코드로 유입을 만들지 않습니다."),
+    ("숨은 조건 100% 공개", "결제 통화(KRW/USD), 최소 결제금액, 최대 할인 한도, 제외 상품, 1인 1회 제한까지 카드마다 그대로 표시합니다."),
+    ("확인 시각 기록", "모든 코드 카드에 마지막 확인 시각(2026-12-18 KST)을 남깁니다. 선착순·예산 소진 시 조기 종료될 수 있음을 함께 안내합니다."),
+]

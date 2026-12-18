@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smartstaylog.github.io/travelcode/sitemap.xml
