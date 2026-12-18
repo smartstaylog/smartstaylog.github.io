@@ -212,6 +212,8 @@ def tags_html(e, show_ota=True, verify=True):
         out.append(f'<span class="tag tag-hot">{esc(e["badge"])}</span>')
     if is_urgent(e):
         out.append('<span class="tag tag-urgent">마감 임박</span>')
+    if e.get("scheduled") and not e.get("badge"):
+        out.append('<span class="tag tag-urgent">시작 예정</span>')
     if e.get("verify") == "indirect":
         out.append('<span class="tag tag-indirect">카드사 안내 인용 · 간접 확인</span>')
     if verify:
@@ -380,7 +382,7 @@ def footer_html(prefix):
       </div>
     </div>
     <div class="disclosure">
-      <strong>제휴 마케팅 고지</strong> — 트래블코드는 트립닷컴 파트너스 제휴 프로그램에 참여하고 있으며, 사이트 내 트립닷컴 링크에는 제휴 파라미터(Allianceid·SID·trip_sub1)가 포함되어 있습니다. 이를 통해 예약이 완료되면 운영자가 일정 수수료를 받을 수 있으며, 이용자에게 추가 비용은 발생하지 않습니다. 클룩·KKday·아고다·부킹닷컴 링크는 현재 공식 페이지로 연결되며, 향후 제휴 승인 시 별도 고지 후 제휴 링크로 교체될 수 있습니다. 본 사이트는 각 서비스의 공식 페이지에서 공개 확인한 정보를 정리한 독립 정보 포털이며, 상표는 각 소유자의 자산입니다. 최종 할인 적용 여부와 조건은 예약·결제 화면과 공식 약관이 기준입니다.
+      <strong>제휴 마케팅 고지</strong> — 트래블코드는 트립닷컴 파트너스 제휴 프로그램에 참여하고 있으며, 사이트 내 트립닷컴 링크에는 제휴 파라미터(Allianceid·SID·trip_sub1)가 포함되어 있습니다. 이를 통해 예약이 완료되면 운영자가 일정 수수료를 받을 수 있으며, 이용자에게 추가 비용은 발생하지 않습니다. 클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스 링크는 현재 공식 페이지·카드사 이벤트 페이지로 연결되며, 향후 제휴 승인 시 별도 고지 후 제휴 링크로 교체될 수 있습니다. 본 사이트는 각 서비스의 공식 페이지에서 공개 확인한 정보를 정리한 독립 정보 포털이며, 상표는 각 소유자의 자산입니다. 최종 할인 적용 여부와 조건은 예약·결제 화면과 공식 약관이 기준입니다.
       <div class="footer-copy">© 2026 트래블코드 (TravelCode) · 기준일 2026-12-18 KST · 모든 금액·기간은 확인 시점 기준이며 변경될 수 있습니다.</div>
     </div>
   </div>
@@ -539,6 +541,9 @@ H1_HTML = {
     "kkday": '12월 <span class="hl">KKday 할인코드</span>· 쿠폰팩 총정리',
     "agoda": '12월 <span class="hl">아고다 카드사 제휴 할인</span> 총정리',
     "booking": '12월 <span class="hl">부킹닷컴 카드 제휴 혜택</span> 총정리',
+    "expedia": '12월 <span class="hl">익스피디아 할인코드</span>· 카드 제휴 총정리',
+    "hotels": '12월 <span class="hl">호텔스닷컴 할인코드</span>· 카드 제휴 총정리',
+    "aliexpress": '12월 <span class="hl">알리익스프레스 할인코드</span>· 카드 즉시할인 총정리',
 }
 
 
@@ -548,10 +553,14 @@ def ota_counts(ota_key):
     return len(valid), len(codes), len(valid) - len(codes)
 
 
+def upcoming_for(ota_key):
+    return [u for u in D.UPCOMING if u.get("ota") == ota_key]
+
+
 def feed_entries():
     feats = [e for e in D.ENTRIES if e.get("featured")]
     feats.sort(key=lambda x: (x.get("featured_rank", 99)))
-    return feats[:10]
+    return feats[:12]
 
 
 def feed_card_html(e):
@@ -593,6 +602,9 @@ def home_page():
         ago = ago_label(o["verified_dt"])
         count_txt = f"코드 {codes}개" if codes else f"혜택 {total}개"
         sub_count = f"+ 쿠폰·자동할인 {others}개" if codes and others else ""
+        up = upcoming_for(k)
+        if up:
+            sub_count = (sub_count + " · " if sub_count else "") + f"12/21 예정 {len(up)}개"
         cards.append(f'''<a class="ota-card" href="{k}/index.html">
   <div class="ota-card-top">
     <span class="ota-name"><span class="ota-mark" style="background:{o["brand_color"]}" aria-hidden="true">{esc(o["initial"])}</span>{esc(o["name"])}<span style="font-weight:600;font-size:12px;color:#8a99ab">{esc(o["en"])}</span></span>
@@ -618,7 +630,7 @@ def home_page():
   <div class="wrap">
     <p class="hero-kicker">VERIFIED TRAVEL DEALS · 매일 직접 확인한 살아있는 코드만</p>
     <h1>지금 되는 <span class="hl">할인코드</span>만.</h1>
-    <p class="hero-desc">블로그의 낚시성 '더보기' 클릭 유도에 지치셨나요? <strong>트래블코드</strong>는 트립닷컴·클룩·KKday·아고다·부킹닷컴의 공식 페이지를 직접 확인해 지금 결제창에서 바로 쓸 수 있는 살아있는 코드만 모았습니다. 만료·미확인 쿠폰은 과감히 뺐고, 통화·최소금액·한도 같은 숨은 조건은 100% 공개합니다.</p>
+    <p class="hero-desc">블로그의 낚시성 '더보기' 클릭 유도에 지치셨나요? <strong>트래블코드</strong>는 트립닷컴·클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스의 공식 페이지를 직접 확인해 지금 결제창에서 바로 쓸 수 있는 살아있는 코드만 모았습니다. 만료·미확인 쿠폰은 과감히 뺐고, 통화·최소금액·한도 같은 숨은 조건은 100% 공개합니다.</p>
     <ul class="trust-chips">
       <li>2026-12-18 공식 페이지 직접 확인</li>
       <li>만료·낚시 쿠폰 제로</li>
@@ -688,7 +700,7 @@ def home_page():
     }
     return html_page(
         "트래블코드 | 매일 검증된 여행 할인코드·쿠폰 포털",
-        "트립닷컴·클룩·KKday·아고다·부킹닷컴의 공식 페이지에서 2026년 12월 18일 직접 확인한 여행 할인코드와 쿠폰. 만료·낚시 쿠폰은 빼고, 통화·최소금액·한도 같은 숨은 조건까지 100% 공개했습니다. 결제 금액별 최대 할인 자동 계산기 포함.",
+        "트립닷컴·클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스의 공식 페이지에서 2026년 12월 18일 직접 확인한 여행 할인코드와 쿠폰. 만료·낚시 쿠폰은 빼고, 통화·최소금액·한도 같은 숨은 조건까지 100% 공개했습니다. 결제 금액별 최대 할인 자동 계산기 포함.",
         "", body, "", "home", jsonld,
     )
 
@@ -722,6 +734,15 @@ OTA_GROUPS = {
     ],
     "booking": [
         ("card", "공식 확인 카드 제휴 — 2026-12-18 기준 1건", "부킹닷컴은 할인코드 입력 방식이 아닌 전용 페이지 경유 + 월렛포인트 페이백 방식입니다."),
+    ],
+    "expedia": [
+        ("card", "카드·브랜드 제휴 할인코드 — 공식 확인", "카드사·브랜드사 공식 이벤트 페이지에서 교차 확인한 코드입니다. 모두 전용 링크 경유 + '지금 결제' 호텔 단독 예약이 조건입니다."),
+    ],
+    "hotels": [
+        ("card", "카드사 제휴 즉시할인 코드 — 공식 확인", "카드사 공식 이벤트 페이지에서 확인한 코드입니다. 모두 '지금 결제' 선결제 · 호텔 단독 예약이 조건이고, 앱 예약이 불가한 코드가 많습니다."),
+    ],
+    "aliexpress": [
+        ("card", "지금 바로 사용 가능한 카드 즉시할인", "2026-12-19 00시 기준 바로 적용할 수 있는 혜택입니다. 해외 배송 상품 + USD 결제 + 대상 카드 직접 결제 조건입니다."),
     ],
 }
 
@@ -791,6 +812,17 @@ def ota_page(ota_key):
 </section>
 '''
 
+    upcoming = upcoming_for(ota_key)
+    upcoming_html = ""
+    if upcoming:
+        up_cards = "".join(code_card_html(u) for u in upcoming)
+        upcoming_html = f'''<section class="code-group" id="upcoming">
+  <h2 class="group-title">곧 시작하는 프로모션 <span class="g-count">{len(upcoming)}개</span></h2>
+  <p class="group-desc">공식 공지에서 확인된 <strong>12/21 00:00 시작 예정</strong> 프로모션입니다. 시작 전에는 코드가 적용되지 않으니, 시작 시각 이후에 사용하세요.</p>
+  <div class="code-list">{up_cards}</div>
+</section>
+'''
+
     expired = D.EXPIRED_BY_OTA[ota_key]
     expired_html = "".join(expired_card_html(x, ota_key) for x in expired)
 
@@ -812,6 +844,10 @@ def ota_page(ota_key):
     quick_links = [
         ("#codes", "진행 중인 할인코드·쿠폰", f"{total}개"),
         ("#calc", "결제 금액별 할인 계산기", ""),
+    ]
+    if upcoming:
+        quick_links.append(("#upcoming", "곧 시작 예정 (12/21)", f"{len(upcoming)}개"))
+    quick_links += [
         ("#expired", "EXPIRED · 지난 혜택", f"{len(expired)}개"),
         ("#compare", "카드사별 최고 할인율 비교", ""),
         ("#guide", "사용 안내 (GUIDE)", ""),
@@ -858,7 +894,7 @@ def ota_page(ota_key):
       </div>
     </div>
     <div class="summary-bar" role="group" aria-label="쿠폰 현황 요약">
-      <div class="summary-box"><p class="summary-label">사용 가능</p><p class="summary-value">{total}개</p><div class="summary-note">공식 페이지에서 확인된 코드·쿠폰</div></div>
+      <div class="summary-box"><p class="summary-label">사용 가능</p><p class="summary-value">{total}개</p><div class="summary-note">공식 페이지 확인 코드·쿠폰{(" · 12/21 예정 " + str(len(upcoming)) + "개") if upcoming else ""}</div></div>
       <div class="summary-box is-accent"><p class="summary-label">최대 할인</p><p class="summary-value">{esc(o["max_discount"])}</p><div class="summary-note">{esc(o["max_discount_note"])}</div></div>
       <div class="summary-box"><p class="summary-label">마지막 확인</p><p class="summary-value"><span class="inline-dot" aria-hidden="true"></span>{esc(ago)}</p><div class="summary-note">2026-12-18 KST · 공식 페이지 직접 확인</div></div>
     </div>
@@ -879,6 +915,7 @@ def ota_page(ota_key):
         </div>
         {filter_html}
         {groups_html}
+        {upcoming_html}
       </section>
 
       <section id="expired" class="expired-sec" aria-labelledby="expired-title">
@@ -962,7 +999,7 @@ ABOUT_BODY = '''
   <header class="about-hero">
     <p class="hero-kicker">ABOUT TRAVELCODE · 서비스 소개</p>
     <h1>만료된 낚시 쿠폰에 지쳐서,<br>직접 만든 <span class="hl">실시간 검증 플랫폼</span></h1>
-    <p>트래블코드는 블로그의 "더보기" 클릭 유도와, 눌러도 안 되는 만료 쿠폰에 지친 사람이 직접 만들기 시작한 독립 여행 할인코드 포털입니다. 트립닷컴·클룩·KKday·아고다·부킹닷컴의 공식 페이지를 매일 직접 열어, 지금 결제창에서 실제로 쓸 수 있는 코드와 카드 혜택만 정리합니다.</p>
+    <p>트래블코드는 블로그의 "더보기" 클릭 유도와, 눌러도 안 되는 만료 쿠폰에 지친 사람이 직접 만들기 시작한 독립 여행 할인코드 포털입니다. 트립닷컴·클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스의 공식 페이지를 매일 직접 열어, 지금 결제창에서 실제로 쓸 수 있는 코드와 카드 혜택만 정리합니다.</p>
     <p>코드만 던져 놓고 끝내지 않습니다. 결제 통화·최소 결제 금액·최대 할인 한도·앱 전용 여부·카드사 조건·제외 대상까지 한 화면에 적고, 끝난 쿠폰은 미련 없이 내립니다.</p>
   </header>
 
@@ -1046,6 +1083,9 @@ ABOUT_BODY = '''
       <a class="about-ota" href="../kkday/index.html">KKday<small>쿠폰팩·공식 블로그</small></a>
       <a class="about-ota" href="../agoda/index.html">아고다<small>카드사 제휴 할인</small></a>
       <a class="about-ota" href="../booking/index.html">부킹닷컴<small>카드 제휴 페이백</small></a>
+      <a class="about-ota" href="../expedia/index.html">익스피디아<small>카드 제휴 할인코드</small></a>
+      <a class="about-ota" href="../hotels/index.html">호텔스닷컴<small>카드 제휴 즉시할인</small></a>
+      <a class="about-ota" href="../aliexpress/index.html">알리익스프레스<small>카드 즉시할인·코드</small></a>
     </div>
     <div class="callout" style="margin-top:18px">
       <span class="callout-title">고지</span>
@@ -1123,7 +1163,7 @@ def make_og_images():
     d.text((340, 94), "TravelCode", font=F(22), fill="#63758a")
     d.text((72, 200), "지금 되는 할인코드만.", font=F(78), fill="#0d1b2a", stroke_width=2, stroke_fill="#0d1b2a")
     d.rectangle([72, 318, 660, 338], fill="#bfeedd")
-    d.text((72, 368), "트립닷컴 · 클룩 · KKday · 아고다 · 부킹닷컴", font=F(28), fill="#26384d")
+    d.text((72, 368), "트립닷컴 · 클룩 · KKday · 아고다 · 부킹닷컴 · 익스피디아 · 호텔스닷컴 · 알리", font=F(25), fill="#26384d")
     d.text((72, 414), "공식 페이지에서 직접 확인한 살아있는 코드만 · 숨은 조건 100% 공개", font=F(24), fill="#63758a")
     # chips
     chips = ["✓ 2026-12-18 확인", "✓ 만료·낚시 쿠폰 제로", "✓ 할인 계산기"]
@@ -1158,7 +1198,7 @@ def write_static():
     make_og_images()
 
     # sitemap
-    urls = [("", "1.0"), ("trip/", "0.9"), ("klook/", "0.9"), ("kkday/", "0.9"), ("agoda/", "0.9"), ("booking/", "0.9"), ("about/", "0.6")]
+    urls = [("", "1.0")] + [(k + "/", "0.9") for k in OTA_ORDER] + [("about/", "0.6")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, prio in urls:
         sm.append(f'  <url><loc>{BASE_URL}{path}</loc><lastmod>{D.UPDATED}</lastmod><changefreq>daily</changefreq><priority>{prio}</priority></url>')
@@ -1224,33 +1264,11 @@ def main():
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
 
-    # EXPIRED_BY_OTA 준비
-    D.EXPIRED_BY_OTA = {k: [x for x in D.EXPIRED if True] if False else [] for k in OTA_ORDER}
-    # data.py의 EXPIRED는 ota 순서대로 쌓이므로 그룹 경계로 나눔
-    groups = [
-        ("trip", [x for x in D.EXPIRED if x.get("url") and ("trip.com" in x["url"] or "trip.com" in (x.get("url") or ""))]),
-        ("klook", [x for x in D.EXPIRED if x.get("url") and "klook.com" in x["url"]]),
-        ("kkday", [x for x in D.EXPIRED if x.get("url") and "kkday.com" in x["url"]]),
-        ("agoda", [x for x in D.EXPIRED if x.get("url") and "agoda.com" in x["url"]]),
-        ("booking", [x for x in D.EXPIRED if x.get("url") and "booking.com" in x["url"] and "trip.com" not in x["url"] and "agoda.com" not in x["url"]]),
-    ]
-    D.EXPIRED_BY_OTA = {k: v for k, v in groups}
-    # URL 기준 분류에 빠진 항목 보정 (KB 이벤트 페이지는 booking 그룹에 직접 넣지 않고 수동 배정)
-    for x in D.EXPIRED:
-        matched = False
-        for k, v in D.EXPIRED_BY_OTA.items():
-            if x in v:
-                matched = True
-                break
-        if not matched:
-            # booking KB 이벤트 링크
-            if "card.kbcard.com" in (x.get("url") or "") and "eventNum=1000060" in (x.get("url") or ""):
-                D.EXPIRED_BY_OTA["booking"].append(x)
-            else:
-                print("WARN unmatched expired:", x.get("title"))
-    # 정렬(원래 D.EXPIRED 순서 유지)
-    for k in D.EXPIRED_BY_OTA:
-        D.EXPIRED_BY_OTA[k] = [x for x in D.EXPIRED if x in D.EXPIRED_BY_OTA[k]]
+    # EXPIRED_BY_OTA — data.py에서 각 항목에 기록한 ota 키로 분류
+    D.EXPIRED_BY_OTA = {k: [x for x in D.EXPIRED if x.get("ota") == k] for k in OTA_ORDER}
+    unmatched = [x.get("title") for x in D.EXPIRED if x.get("ota") not in OTA_ORDER]
+    if unmatched:
+        print("WARN unmatched expired:", unmatched)
 
     write_static()
     write("assets/data.js", build_data_js())
