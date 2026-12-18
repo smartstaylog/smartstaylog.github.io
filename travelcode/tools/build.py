@@ -644,27 +644,9 @@ def home_page():
     feed = "".join(feed_card_html(e) for e in feed_entries())
 
     body = f'''
-<section class="hero">
-  <div class="wrap">
-    <p class="hero-kicker">VERIFIED TRAVEL DEALS · 매일 직접 확인한 살아있는 코드만</p>
-    <h1>지금 되는 <span class="hl">할인코드</span>만.</h1>
-    <p class="hero-desc">블로그의 낚시성 '더보기' 클릭 유도에 지치셨나요? <strong>트래블코드</strong>는 트립닷컴·클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스의 공식 페이지를 직접 확인해 지금 결제창에서 바로 쓸 수 있는 살아있는 코드만 모았습니다. 만료·미확인 쿠폰은 과감히 뺐고, 통화·최소금액·한도 같은 숨은 조건은 100% 공개합니다.</p>
-    <ul class="trust-chips">
-      <li>2026-12-18 공식 페이지 직접 확인</li>
-      <li>만료·낚시 쿠폰 제로</li>
-      <li>숨은 조건(통화·최소금액·한도) 100% 공개</li>
-      <li>복사 한 번으로 코드 입력</li>
-    </ul>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#calc">결제 금액으로 최대 할인 계산하기</a>
-      <a class="btn" href="#feed">최근 확인된 코드 보기</a>
-      <a class="btn btn-ghost" href="about/index.html">검증 원칙 보기 →</a>
-    </div>
-  </div>
-</section>
-
 <section class="ota-grid-section" aria-label="여행사별 할인코드">
   <div class="wrap">
+    <h1 class="sr-only">트래블코드 — 매일 검증된 여행 할인코드·쿠폰</h1>
     <div class="ota-grid">{''.join(cards)}</div>
   </div>
 </section>
