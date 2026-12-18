@@ -158,7 +158,7 @@
     card: "all"
   };
 
-  var OTA_NAMES = { trip: "트립닷컴", klook: "클룩", kkday: "KKday", agoda: "아고다", booking: "부킹닷컴" };
+  var OTA_NAMES = { trip: "트립닷컴", klook: "클룩", kkday: "KKday", agoda: "아고다", booking: "부킹닷컴", expedia: "익스피디아", hotels: "호텔스닷컴", aliexpress: "알리익스프레스" };
   var CAT_NAMES = { hotel: "호텔·숙소", flight: "항공권", activity: "투어·액티비티", transport: "교통·패스", car: "렌터카", airport: "공항픽업·샌딩", insurance: "여행자보험", package: "항공+호텔", all: "전 상품" };
   var CUR_LABEL = { KRW: "KRW 결제", USD: "USD 결제", ANY: "통화 무관" };
 
