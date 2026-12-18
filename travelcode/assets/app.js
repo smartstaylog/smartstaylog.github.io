@@ -240,6 +240,7 @@
 
   function evaluateCombo(c, k, st) {
     if (!c.stackable || !k.stackable) return null;
+    if (c.ota !== k.ota) return null; // 같은 여행사 안에서만 STEP 1 + STEP 2 조합 가능
     if (st.amount < minInCur(c, st.cur)) return null;
     var d1 = discountFor(c, st.amount, st.cur, st.dest);
     if (d1 <= 0) return null;
@@ -273,7 +274,7 @@
     coupons.forEach(function (c) {
       if (!c.stackable) return;
       cards.forEach(function (k) {
-        if (!k.stackable) return;
+        if (!k.stackable || k.ota !== c.ota) return;
         var r = evaluateCombo(c, k, st);
         if (r) results.push(r);
       });

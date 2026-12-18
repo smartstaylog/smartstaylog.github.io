@@ -325,16 +325,16 @@ add(
 )
 
 # --- 쿠폰 받기형: 반값·트립타임·신규회원 ---
-HALF_CONDS = ["매일 오전 11시(KST) 선착순", "트립닷컴 앱 전용 · 쿠폰 받기형", "한국 출발 국제선 · 전 세계 호텔", "KRW 결제 · 1개 주문당 1개 · 다른 할인 중복 불가", "수량 소진 시 조기 종료"]
+HALF_CONDS = ["매일 오전 11시(KST) 선착순", "트립닷컴 앱 전용 · 쿠폰 받기형", "KRW 결제 · 1개 주문당 1개 · 다른 할인 중복 불가", "수량 소진 시 조기 종료"]
 add(
     e(id="trip-half-flight", ota="trip", group="coupon", kind="coupon", title="요즘은 다 트립이야 — 항공권 반값 쿠폰", badge="반값",
       cat="flight", benefit="항공권 최대 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
       expiry="2027-01-24", expiry_text="2027-01-24 (캠페인 종료)", url=T_WINTER, calc=True, featured=True, featured_rank=8,
-      conditions=HALF_CONDS + ["항공 탑승 ~2027-08-31 (노선별 상이)", "개별 쿠폰 만료는 쿠폰 약관 확인"]),
+      conditions=HALF_CONDS + ["한국 출발 국제선", "항공 탑승 ~2027-08-31 (노선별 상이)", "개별 쿠폰 만료는 쿠폰 약관 확인"]),
     e(id="trip-half-hotel", ota="trip", group="coupon", kind="coupon", title="요즘은 다 트립이야 — 호텔 반값 쿠폰", badge="반값",
       cat="hotel", benefit="호텔 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
       expiry="2027-01-24", expiry_text="2027-01-24 (캠페인 종료)", url=T_WINTER, calc=True, featured=True, featured_rank=1,
-      conditions=HALF_CONDS + ["호텔 숙박 ~2027-08-31 (호텔별 상이)", "개별 쿠폰 만료는 쿠폰 약관 확인"]),
+      conditions=HALF_CONDS + ["전 세계 호텔", "호텔 숙박 ~2027-08-31 (호텔별 상이)", "개별 쿠폰 만료는 쿠폰 약관 확인"]),
     e(id="trip-half-pkg", ota="trip", group="coupon", kind="coupon", title="요즘은 다 트립이야 — 항공+호텔 반값 쿠폰", badge="반값",
       cat="package", benefit="항공+호텔 최대 50%", pct=50, currency="KRW",
       expiry="2027-01-24", expiry_text="2027-01-24 (캠페인 종료)", url=T_WINTER, calc=False,
