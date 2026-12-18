@@ -644,9 +644,15 @@ def home_page():
     feed = "".join(feed_card_html(e) for e in feed_entries())
 
     body = f'''
+<section class="home-banner" aria-labelledby="home-banner-title">
+  <div class="wrap">
+    <h1 class="home-banner-title" id="home-banner-title">매일 확인하는 살아있는 여행 할인코드</h1>
+    <p class="home-banner-sub">오늘({D.UPDATED}) 공식 페이지에서 직접 검증한 사용 가능한 코드만 매일 업데이트합니다.</p>
+  </div>
+</section>
+
 <section class="ota-grid-section" aria-label="여행사별 할인코드">
   <div class="wrap">
-    <h1 class="sr-only">트래블코드 — 매일 검증된 여행 할인코드·쿠폰</h1>
     <div class="ota-grid">{''.join(cards)}</div>
   </div>
 </section>

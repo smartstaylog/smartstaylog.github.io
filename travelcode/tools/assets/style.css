@@ -123,8 +123,16 @@ button { font-family: inherit; cursor: pointer; }
 .trust-chips li::before { content: "✓ "; color: var(--green); font-weight: 900; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
+/* ---------- Home compact banner ---------- */
+.home-banner {
+  padding: 16px 0 12px; border-bottom: 1px solid var(--line-2);
+  background: linear-gradient(90deg, #eef5ff 0%, #f3fbf8 45%, #ffffff 100%);
+}
+.home-banner-title { font-size: clamp(20px, 2.6vw, 27px); line-height: 1.25; letter-spacing: -0.035em; font-weight: 800; margin: 0 0 3px; color: var(--ink); word-break: keep-all; }
+.home-banner-sub { font-size: 13px; color: var(--ink-2); margin: 0; word-break: keep-all; }
+
 /* ---------- OTA hub grid ---------- */
-.ota-grid-section { padding: 20px 0 8px; }
+.ota-grid-section { padding: 12px 0 8px; }
 .ota-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .ota-card {
   display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line);
@@ -456,7 +464,10 @@ table.compare tbody tr:hover { background: #fafcff; }
   .section-head > div { min-width: 0; }
   .hero { padding: 34px 0 16px; }
   .hero-desc { font-size: 15px; }
-  .ota-grid-section { padding-top: 14px; }
+  .home-banner { padding: 10px 0 9px; }
+  .home-banner-title { font-size: 19px; margin-bottom: 2px; }
+  .home-banner-sub { font-size: 12px; }
+  .ota-grid-section { padding-top: 10px; }
   .ota-grid { grid-template-columns: 1fr; gap: 12px; }
   .ota-card { min-height: 0; padding: 16px; }
   .ota-max { font-size: 32px; }
