@@ -149,9 +149,10 @@
   var elResult = $("#calcResult");
   var elQuick = $all(".calc-quick button", calcRoot);
 
+  var activeCurBtn = calcRoot.querySelector(".cur-toggle button.is-active");
   var state = {
     ota: elOta ? elOta.value : (calcRoot.getAttribute("data-ota") || "all"),
-    cur: "KRW",
+    cur: (activeCurBtn && activeCurBtn.getAttribute("data-cur")) || "KRW",
     amount: 100000,
     dest: "",
     card: "all"
@@ -345,7 +346,7 @@
       return;
     }
     var saveStr = fmtMoney(best.total, st.cur);
-    var krwEq = st.cur === "USD" ? "약 " + fmtKRW(toCur(best.total, "USD", "KRW")) : "";
+    var krwEq = st.cur === "USD" ? "· 약 " + fmtKRW(toCur(best.total, "USD", "KRW")) : "";
     var finalStr = fmtMoney(best.final, st.cur);
 
     var step1 = best.steps.filter(function (s) { return s.kind === "coupon"; })[0] || null;
@@ -473,5 +474,6 @@
   if (elDest) state.dest = elDest.value || "";
   if (elCard) state.card = elCard.value || "all";
   if (elOta) state.ota = elOta.value || "all";
+  updateQuickLabels();
   runCalc();
 })();

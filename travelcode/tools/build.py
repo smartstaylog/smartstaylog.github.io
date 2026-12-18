@@ -453,6 +453,17 @@ def calc_block(ota_key, prefix=""):
     card_opts = '<option value="all">선택 안 함 — 모든 카드 혜택 포함</option>' + "".join(
         f'<option value="{esc(c)}">{esc(c)}</option>' for c in D.CARDS
     )
+    def_cur = "USD" if ota_key == "aliexpress" else "KRW"
+    def_amt = "100" if ota_key == "aliexpress" else "100000"
+    def_ph = "결제 예정 금액 (예: 100)" if def_cur == "USD" else "결제 예정 금액 (예: 100000)"
+    krw_cls = ' class="is-active"' if def_cur == "KRW" else ""
+    usd_cls = ' class="is-active"' if def_cur == "USD" else ""
+    krw_press = "true" if def_cur == "KRW" else "false"
+    usd_press = "true" if def_cur == "USD" else "false"
+    if ota_key == "aliexpress":
+        quick_html = '<button type="button" data-amt="50">$50</button><button type="button" data-amt="100">$100</button><button type="button" data-amt="200">$200</button>'
+    else:
+        quick_html = '<button type="button" data-amt="50000">50,000원</button><button type="button" data-amt="100000">100,000원</button><button type="button" data-amt="200000">200,000원</button>'
     if ota_key:
         ota_field = f'<span class="calc-field">여행사 <strong style="font-weight:800;color:var(--ink)">{esc(ota["name"])}</strong></span>'
         ota_select = ""
@@ -473,16 +484,14 @@ def calc_block(ota_key, prefix=""):
     <div class="calc-row">
       {ota_field}
       <div class="cur-toggle" role="group" aria-label="결제 통화 선택">
-        <button type="button" data-cur="KRW" class="is-active" aria-pressed="true">₩ 원</button>
-        <button type="button" data-cur="USD" aria-pressed="false">$ 달러</button>
+        <button type="button" data-cur="KRW"{krw_cls} aria-pressed="{krw_press}">₩ 원</button>
+        <button type="button" data-cur="USD"{usd_cls} aria-pressed="{usd_press}">$ 달러</button>
       </div>
-      <input class="calc-amount" id="calcAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="결제 예정 금액 (예: 100000)" aria-label="결제 예정 금액" value="100000">
+      <input class="calc-amount" id="calcAmount" type="text" inputmode="numeric" autocomplete="off" placeholder="{def_ph}" aria-label="결제 예정 금액" value="{def_amt}">
       <button type="button" class="calc-clear" id="calcClear">지우기</button>
     </div>
     <div class="calc-quick" role="group" aria-label="빠른 금액 선택">
-      <button type="button" data-amt="50000">50,000원</button>
-      <button type="button" data-amt="100000">100,000원</button>
-      <button type="button" data-amt="200000">200,000원</button>
+      {quick_html}
     </div>
     <div class="calc-row-2">
       <label class="calc-field">여행지 <select id="calcDest" class="calc-dest">{dest_opts}</select></label>
