@@ -1,6 +1,7 @@
 ---
 title: "해외여행 데이터, eSIM·로밍·유심 — 하루 11,000원에 담긴 데이터가 다릅니다"
 description: "로밍·eSIM·현지 유심은 편의가 아니라 번호와 요금 구조에서 갈립니다. KT 하루종일 로밍 베이직은 하루 11,000원에 1GB, LG U+ 하루 데이터 로밍은 같은 11,000원에 300MB, SKT OnePass 500은 9,900원에 500MB입니다. 국내판 갤럭시는 모델에 따라 eSIM이 빠져 있고, 인도네시아는 현지 유심에 IMEI 등록이 필요합니다. 2026년 12월 각사 공식 안내로 확인했습니다."
+meta_description: "KT 하루종일 로밍 베이직은 하루 11,000원에 1GB, LG U+ 하루 데이터 로밍은 11,000원에 300MB, SKT OnePass 500은 9,900원에 500MB입니다. 국내판 갤럭시 eSIM 지원 여부와 인도네시아 IMEI 등록까지 비교했습니다."
 category: "여행·꿀팁"
 date: 2026-12-14 21:10:00 +0900
 image: /assets/images/thumbs/travel-esim-roaming-2026.png

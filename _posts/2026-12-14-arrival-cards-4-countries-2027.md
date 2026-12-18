@@ -1,6 +1,7 @@
 ---
 title: "입국 전 3일, 나라마다 다른 전자신고서 네 개 — 발리·태국·싱가포르·말레이시아"
 description: "발리 All Indonesia, 태국 TDAC, 싱가포르 SGAC, 말레이시아 MDAC는 모두 무료이고 비자가 아닙니다. 도착 3일 전부터 낼 수 있는 시점, 공식 주소, 관광세·입국료처럼 신고서와 별개로 내는 돈, 수수료를 요구하는 사칭 사이트 구별법을 2026년 12월 공식 안내로 비교했습니다."
+meta_description: "발리 All Indonesia, 태국 TDAC, 싱가포르 SGAC, 말레이시아 MDAC를 2026년 12월 공식 안내로 비교했습니다. 모두 무료이고 비자가 아니며 도착 3일 전부터 제출할 수 있습니다. 공식 주소와 관광세·입국료, 사칭 사이트 구별법까지 정리했습니다."
 category: "여행·꿀팁"
 date: 2026-12-14 23:10:00 +0900
 image: /assets/images/thumbs/arrival-cards-4-countries-2027.png

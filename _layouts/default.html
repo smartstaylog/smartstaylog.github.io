@@ -20,7 +20,8 @@
   {%- else %}
   <title>{{ site.title }} | {{ site.brand }} — {{ site.tagline }}</title>
   {%- endif %}
-  {%- assign meta_description = page.description | default: site.description | strip_html | normalize_whitespace | truncate: 158 %}
+  {%- assign meta_description_source = page.meta_description | default: page.description | default: site.description %}
+  {%- assign meta_description = meta_description_source | strip_html | normalize_whitespace | truncate: 158 %}
   <meta name="description" content="{{ meta_description | escape }}">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
@@ -50,7 +51,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": {{ page.title | jsonify }},
-    "description": {{ page.description | jsonify }},
+    "description": {{ page.meta_description | default: page.description | jsonify }},
     "datePublished": "{{ page.date | date_to_xmlschema }}",
     "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
     "image": [{{ og_image | absolute_url | jsonify }}],
@@ -130,6 +131,7 @@
         {%- for cat in site.data.categories %}
         <a href="{{ cat.slug | prepend: '/category/' | append: '/' | relative_url }}" class="cat-link{% if page.category == cat.name %} is-active{% endif %}">{{ cat.name }}</a>
         {%- endfor %}
+        <a href="{{ '/trip-coupons/' | relative_url }}" class="cat-link{% if page.url == '/trip-coupons/' %} is-active{% endif %}">여행 할인코드</a>
         <a class="cat-nav-extra" href="{{ '/about/' | relative_url }}">편집 원칙 ↗</a>
       </div>
     </nav>
@@ -150,6 +152,7 @@
         {%- for cat in site.data.categories %}
         <a href="{{ cat.slug | prepend: '/category/' | append: '/' | relative_url }}">{{ cat.name }}</a>
         {%- endfor %}
+        <a href="{{ '/trip-coupons/' | relative_url }}">여행 할인코드</a>
         <a href="{{ '/about/' | relative_url }}">소개·편집 원칙</a>
         <a href="{{ '/privacy/' | relative_url }}">개인정보·쿠키</a>
         <a href="{{ '/sitemap.xml' | relative_url }}">사이트맵</a>
@@ -167,7 +170,7 @@
       </div>
       <div>
         <h2>광고·제휴</h2>
-        <p>여행·꿀팁 카테고리 페이지와 모든 글 하단의 숙소 추천 배너는 <strong>트립닷컴 파트너스 제휴 링크</strong>입니다. 링크를 거쳐 예약이 이뤄지면 이 사이트가 트립닷컴으로부터 소개 수수료를 받습니다. 예약금액은 트립닷컴에서 결제하는 금액 그대로이며, 수수료가 글의 숫자나 결론을 바꾸지는 않습니다. 이 제휴 배너 말고 다른 배너형 유료 광고(애드센스 등)는 싣지 않습니다.</p>
+        <p>여행·꿀팁 카테고리 페이지와 모든 글 하단의 숙소 추천 배너, <a href="{{ '/trip-coupons/' | relative_url }}">여행 할인코드 페이지</a>의 프로모션·예약 링크는 <strong>트립닷컴 파트너스 제휴 링크</strong>입니다. 링크를 거쳐 예약이 이뤄지면 이 사이트가 트립닷컴으로부터 소개 수수료를 받습니다. 예약금액은 트립닷컴에서 결제하는 금액 그대로이며, 수수료가 글의 숫자나 결론을 바꾸지는 않습니다. 이 제휴 배너 말고 다른 배너형 유료 광고(애드센스 등)는 싣지 않습니다.</p>
       </div>
     </div>
 

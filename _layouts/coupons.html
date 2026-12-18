@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{%- comment -%}
+  여행 할인코드 허브 레이아웃 (/trip-coupons/, 추후 /klook-coupons/ 등 확장)
+  - 제공처 탭(.coupon-providers)에 활성 탭 1개를 두고, 다음 제공처(클룩)가 준비되면
+    아래 주석 위치에 <a class="coupon-provider" ...>클룩 할인코드</a>를 추가합니다.
+  - 본문은 각 페이지(index.html)의 content로 들어가고, 하단 동적 배너 include 안에
+    기존 글과 동일한 1줄 초소형 제휴 고지(.trip-dynamic-note)가 함께 붙습니다.
+{%- endcomment -%}
+<article class="coupon-page">
+  <header class="page-head">
+    <div class="wrap">
+      <span class="chip">{{ page.kicker | default: "여행 할인코드" }}</span>
+      <h1>{{ page.title }}</h1>
+      {%- if page.description %}<p>{{ page.description }}</p>{% endif %}
+      <p class="meta-line coupon-meta">
+        <span>기준일 {{ page.updated | default: site.time | date: "%Y년 %-m월 %-d일" }}</span>
+        <span class="dot"></span>
+        <span>kr.trip.com 공식 페이지에서 직접 확인</span>
+        <span class="dot"></span>
+        <span>출처와 조건은 각 프로모션 페이지 참고</span>
+      </p>
+    </div>
+  </header>
+
+  <div class="wrap coupon-wrap">
+    <nav class="coupon-providers" aria-label="여행사별 할인코드">
+      <span class="coupon-providers-label">할인코드 모음</span>
+      <a class="coupon-provider is-active" href="{{ '/trip-coupons/' | relative_url }}" aria-current="page">트립닷컴 할인코드</a>
+      {%- comment -%}
+      추후 제공처 추가 예시:
+      <a class="coupon-provider" href="{{ '/klook-coupons/' | relative_url }}">클룩 할인코드</a>
+      {%- endcomment -%}
+    </nav>
+
+    {{ content }}
+
+    {% include trip-dynamic-banner.html sub1="sslg-trip-coupons" %}
+  </div>
+</article>
