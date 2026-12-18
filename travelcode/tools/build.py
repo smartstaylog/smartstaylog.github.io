@@ -2,7 +2,7 @@
 """트래블코드 정적 사이트 빌드 스크립트.
    python3 build.py  →  ../travelcode/ 에 HTML·assets·sitemap 생성
 """
-import os, re, json, shutil, html
+import os, re, json, shutil, html, hashlib
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit, parse_qsl, urlencode, urlunsplit
 
@@ -12,6 +12,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(os.path.join(HERE, "..", "travelcode"))
 BASE_URL = "https://smartstaylog.github.io/travelcode/"
 KST = timezone(timedelta(hours=9))
+
+def _asset_ver():
+    h = hashlib.md5()
+    for fn in ("data.py", "build.py", "assets/style.css", "assets/app.js"):
+        with open(os.path.join(HERE, fn), "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest()[:8]
+
+ASSET_VER = _asset_ver()
 
 BUILD_NOW = datetime.now(KST)
 REF_NOW = datetime(2026, 12, 18, 23, 59, tzinfo=KST)  # 기준 시각(데이터 확인일)
@@ -419,7 +428,7 @@ def html_page(title, description, canonical_path, body, prefix, active, jsonld=N
 <meta name="twitter:image" content="{esc(og_img)}">
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VER}">
 {ld}
 </head>
 <body>
@@ -429,8 +438,8 @@ def html_page(title, description, canonical_path, body, prefix, active, jsonld=N
 {body}
 </main>
 {footer_html(prefix)}
-<script src="{prefix}assets/data.js"></script>
-<script src="{prefix}assets/app.js"></script>
+<script src="{prefix}assets/data.js?v={ASSET_VER}"></script>
+<script src="{prefix}assets/app.js?v={ASSET_VER}"></script>
 </body>
 </html>'''
 
