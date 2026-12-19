@@ -1259,7 +1259,8 @@ EN_CSS = """<style id="en-compact">
 .en-page .ota-card { min-height: 0; padding: 15px 14px 12px; }
 .en-page .ota-count { white-space: nowrap; }
 .en-page .ota-card-top { gap: 6px; }
-.en-page .ota-card-foot { gap: 6px; font-size: 12px; }
+.en-page .ota-card-foot { gap: 4px; font-size: 11.5px; }
+.en-page .ota-time, .en-page .ota-go { white-space: nowrap; }
 .en-page .ota-max { font-size: 34px; }
 .en-page .section { padding: 26px 0 2px; }
 .en-page .section-head { margin-bottom: 10px; }
