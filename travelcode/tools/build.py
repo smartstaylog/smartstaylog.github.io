@@ -196,6 +196,57 @@ def tp_aff(url):
     return url
 
 
+TP_AFFILIATES_EN = {
+    "klook.com": {"campaign_id": "137", "p": "4110", "sub_id": "travelcode-en-klook"},
+    "kkday.com": {"campaign_id": "633", "p": "9074", "sub_id": "travelcode-en-kkday"},
+}
+TP_TRIP_SUB1_EN = "travelcode-en"
+
+
+def tp_aff_en(url):
+    """영문 /en/ 페이지 전용 Travelpayouts 링크 — 목적지별 sub_id=travelcode-en-klook / travelcode-en-kkday."""
+    if not url:
+        return url
+    host = (urlsplit(url).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    for domain, cfg in TP_AFFILIATES_EN.items():
+        if host == domain or host.endswith("." + domain):
+            q = urlencode([
+                ("campaign_id", cfg["campaign_id"]),
+                ("marker", TP_MARKER),
+                ("p", cfg["p"]),
+                ("sub_id", cfg["sub_id"]),
+                ("trs", TP_TRS),
+                ("u", url),
+            ])
+            return "https://tp.media/r?" + q
+    return url
+
+
+def trip_aff_en(url):
+    """영문 /en/ 페이지 전용 Trip.com 파트너스 링크 — Allianceid·SID·trip_sub1=travelcode-en."""
+    if not url:
+        return url
+    parts = urlsplit(url)
+    q = parse_qsl(parts.query, keep_blank_values=True)
+    kept = [(k, v) for k, v in q if k.lower() not in ("allianceid", "sid", "trip_sub1")]
+    kept += [("Allianceid", D.TRIP_ALLIANCE_ID), ("SID", D.TRIP_SID), ("trip_sub1", TP_TRIP_SUB1_EN)]
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(kept), parts.fragment))
+
+
+def aff_en(url):
+    """영문 페이지 제휴 링크 자동 변환: klook/kkday → Travelpayouts, trip.com → Trip.com 파트너스, 그 외 공식 URL은 그대로."""
+    if not url:
+        return url
+    host = (urlsplit(url).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    if host == "trip.com" or host.endswith(".trip.com"):
+        return trip_aff_en(url)
+    return tp_aff_en(url)
+
+
 def final_url(e_or_ota, url=None, sub=None):
     """트립닷컴은 제휴 파라미터 부착, 클룩·KKday는 Travelpayouts 링크, 다른 OTA는 공식 URL 그대로."""
     if isinstance(e_or_ota, dict):
@@ -399,6 +450,7 @@ def header_html(prefix, active):
         cls = ' class="is-active"' if nav_key == active else ""
         aria = ' aria-current="page"' if nav_key == active else ""
         links.append(f'<a{cls}{aria} href="{prefix}{path}">{esc(label)}</a>')
+    lang = f'<nav class="lang-switch" aria-label="언어 선택"><span class="is-active" aria-current="true">KR</span><a href="{prefix}en/index.html" hreflang="en" lang="en">EN</a></nav>'
     return f'''<header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{prefix}index.html" aria-label="트래블코드 홈">
@@ -407,6 +459,7 @@ def header_html(prefix, active):
       <span class="brand-sub">TravelCode</span>
     </a>
     <nav class="main-nav" aria-label="주요 서비스">{''.join(links)}</nav>
+    {lang}
     <span class="header-badge"><span class="pulse" aria-hidden="true"></span>매일 확인한 코드만</span>
   </div>
 </header>'''
@@ -445,12 +498,15 @@ def footer_html(prefix):
 </footer>'''
 
 
-def html_page(title, description, canonical_path, body, prefix, active, jsonld=None, og_type="website"):
+def html_page(title, description, canonical_path, body, prefix, active, jsonld=None, og_type="website", alternates=None):
     canonical = BASE_URL + canonical_path
     og_img = BASE_URL + "assets/og.png"
     ld = ""
     if jsonld:
         ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + "</script>"
+    alt = ""
+    if alternates:
+        alt = "".join(f'<link rel="alternate" hreflang="{esc(k)}" href="{esc(v)}">\n' for k, v in alternates)
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -459,7 +515,7 @@ def html_page(title, description, canonical_path, body, prefix, active, jsonld=N
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}">
-<meta name="theme-color" content="#1f6feb">
+{alt}<meta name="theme-color" content="#1f6feb">
 <meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="트래블코드">
 <meta property="og:title" content="{esc(title)}">
@@ -756,6 +812,7 @@ def home_page():
         "트래블코드 | 매일 검증된 여행 할인코드·쿠폰 포털",
         "트립닷컴·클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스의 공식 페이지에서 2026년 12월 18일 직접 확인한 여행 할인코드와 쿠폰. 만료·낚시 쿠폰은 빼고, 통화·최소금액·한도 같은 숨은 조건까지 100% 공개했습니다. 결제 금액별 최대 할인 자동 계산기 포함.",
         "", body, "", "home", jsonld,
+        alternates=[("ko", BASE_URL), ("en", EN_URL), ("x-default", BASE_URL)],
     )
 
 
@@ -1176,6 +1233,741 @@ NOT_FOUND_BODY = '''
 
 
 # ----------------------------------------------------------------------------
+# English landing page: /en/ — Korea travel deals for international visitors
+# ----------------------------------------------------------------------------
+EN_URL = BASE_URL + "en/"
+EN_CHECKED = "2026-12-19"
+EN_CHECKED_LABEL = "19 Dec 2026 (KST)"
+
+EN_PLAT_LABEL = {"klook": "Klook", "kkday": "KKday", "trip": "Trip.com", "official": "Official"}
+EN_PLAT = {
+    "klook": '<span class="plat plat-klook">Klook</span>',
+    "kkday": '<span class="plat plat-kkday">KKday</span>',
+    "trip": '<span class="plat plat-trip">Trip.com</span>',
+    "official": '<span class="plat plat-official">Official</span>',
+}
+
+
+def en_rel(url):
+    return "sponsored nofollow noopener" if aff_en(url) != url else "noopener"
+
+
+def en_a(url, label, cls=""):
+    href = aff_en(url)
+    c = f' class="{cls}"' if cls else ""
+    return f'<a{c} href="{esc(href)}" target="_blank" rel="{en_rel(url)}">{label}</a>'
+
+
+def en_pills(links, with_plat=False):
+    """links: [(url, platform, label), ...] → pill links."""
+    out = []
+    for url, plat, label in links:
+        href = aff_en(url)
+        tag = EN_PLAT.get(plat, "") if with_plat else ""
+        out.append(
+            f'<a class="en-pill" href="{esc(href)}" target="_blank" rel="{en_rel(url)}">'
+            f'{tag}{esc(label)} →</a>'
+        )
+    return '<div class="en-pill-row">' + "".join(out) + "</div>"
+
+
+def en_deal_card(url, plat, title, desc):
+    href = aff_en(url)
+    go = EN_PLAT_LABEL.get(plat, "official")
+    return f'''<a class="en-link-card" href="{esc(href)}" target="_blank" rel="{en_rel(url)}">
+  {EN_PLAT.get(plat, "")}
+  <span class="en-link-title">{esc(title)}</span>
+  <span class="en-link-desc">{esc(desc)}</span>
+  <span class="en-link-go">Open {esc(go)} page →</span>
+</a>'''
+
+
+def en_code_card(code, num, unit, lbl, tags, title, benefit, url, btn_label, specs, conds, source):
+    href = aff_en(url)
+    return f'''<article class="code-card" id="code-{esc(code.lower())}">
+  <div class="code-discount is-blue"><span class="num">{esc(num)}</span><span class="unit">{esc(unit)}</span><span class="lbl">{esc(lbl)}</span></div>
+  <div class="code-body">
+    <div class="tag-row">{''.join(tags)}</div>
+    <h3 class="code-title">{esc(title)}</h3>
+    <p class="code-benefit">{esc(benefit)}</p>
+    <div class="code-action-row">
+      <button type="button" class="code-chip" data-code="{esc(code)}" aria-label="Copy {esc(code)}"><span>{esc(code)}</span><span class="code-copy">Copy</span><span class="code-done">Copied</span></button>
+      <a class="btn btn-primary btn-sm" href="{esc(href)}" target="_blank" rel="{en_rel(url)}">{esc(btn_label)} →</a>
+    </div>
+    <ul class="code-specs">{''.join(specs)}</ul>
+    <ul class="cond-list">{''.join(conds)}</ul>
+    <p class="code-note">Source: {source}</p>
+  </div>
+</article>'''
+
+
+EN_FAQ = [
+    (
+        "AREX or airport limousine — which is better for getting from Incheon Airport to Seoul?",
+        "It depends on where you are staying. The <strong>AREX Express</strong> runs non-stop between Incheon Airport and Seoul Station in about 43 minutes from Terminal 1 (51 minutes from Terminal 2), with reserved seats and an adult fare of KRW 13,000 — best if your hotel is near Seoul Station or central Seoul. The <strong>AREX all-stop train</strong> costs about KRW 4,750 from Terminal 1 with a T-money card (about 59 minutes) and stops at Hongik Univ. (Hongdae), Gongdeok and Gimpo Airport, which the Express skips. The <strong>airport limousine bus</strong> (K-Limousine routes 6701, 6702, 6703, 6705A, plus night routes N6701 and N6703) stops near major hotels from City Hall to Gangnam and Jamsil, but travel time depends on traffic.",
+        "It depends on where you are staying. The AREX Express runs non-stop between Incheon Airport and Seoul Station in about 43 minutes from Terminal 1 (51 minutes from Terminal 2), with reserved seats and an adult fare of KRW 13,000 — best if your hotel is near Seoul Station or central Seoul. The AREX all-stop train costs about KRW 4,750 from Terminal 1 with a T-money card (about 59 minutes) and stops at Hongik Univ. (Hongdae), Gongdeok and Gimpo Airport, which the Express skips. The airport limousine bus (K-Limousine routes 6701, 6702, 6703, 6705A, plus night routes N6701 and N6703) stops near major hotels from City Hall to Gangnam and Jamsil, but travel time depends on traffic.",
+    ),
+    (
+        "Klook or KKday — which should I use for Korea?",
+        "Both sell the same big Korea tickets — Everland, Lotte World, N Seoul Tower, AREX and the Busan Sky Capsule — and prices change by date and promotion, so compare the final price after any code on both. On 19 Dec 2026, Klook's English South Korea coupon page listed three public codes (NEWAID15OFFTNA, TNA10OFF2026AID and KLOOKWINTERRAIL), while KKday's English site listed Korea-specific codes on its Busan wellness promotion page (26BTOWELL and 26BTOWELL20). Check the product page for 'foreigners only' rules: KKday's Lotte World and Everland tickets, for example, are for non-Korean passport holders and you need your passport at the gate.",
+        "Both sell the same big Korea tickets — Everland, Lotte World, N Seoul Tower, AREX and the Busan Sky Capsule — and prices change by date and promotion, so compare the final price after any code on both. On 19 Dec 2026, Klook's English South Korea coupon page listed three public codes (NEWAID15OFFTNA, TNA10OFF2026AID and KLOOKWINTERRAIL), while KKday's English site listed Korea-specific codes on its Busan wellness promotion page (26BTOWELL and 26BTOWELL20). Check the product page for foreigners-only rules: KKday's Lotte World and Everland tickets, for example, are for non-Korean passport holders and you need your passport at the gate.",
+    ),
+    (
+        "Do I need a Korean phone number or an eSIM in Korea?",
+        "Most travel eSIMs (Airalo, Saily, Yesim, GigSky) are data-only: they give you 4G/5G data but no Korean phone number, so you cannot make local calls or receive SMS on them. That is fine for maps, messaging apps and bookings by email, but some Korean apps, reservations and verification steps ask for a local number. If you need one, choose a 'native' SIM or eSIM that explicitly includes a Korean 010 number and SMS — for example, SKT native eSIM plans sold on Trip.com. Keep your home SIM active for bank and OTP texts, and set the travel eSIM as your data line.",
+        "Most travel eSIMs (Airalo, Saily, Yesim, GigSky) are data-only: they give you 4G/5G data but no Korean phone number, so you cannot make local calls or receive SMS on them. That is fine for maps, messaging apps and bookings by email, but some Korean apps, reservations and verification steps ask for a local number. If you need one, choose a native SIM or eSIM that explicitly includes a Korean 010 number and SMS — for example, SKT native eSIM plans sold on Trip.com. Keep your home SIM active for bank and OTP texts, and set the travel eSIM as your data line.",
+    ),
+    (
+        "T-money vs WOWPASS — what is the difference?",
+        "T-money is a reloadable transit card (KRW 3,000–5,000 at convenience stores) for the subway, city buses and the all-stop AREX train, with transfer discounts. Top it up with cash in KRW 1,000 units at convenience stores and station machines, and refund the leftover balance before you leave (KRW 500 fee; the card price is not refunded). WOWPASS is a prepaid card issued at kiosks in subway stations, hotels and convenience stores that combines currency exchange (16 currencies) and card payments with a T-money transit function — useful if you want one card for spending and transport, and it works in shops that take cards but not cash.",
+        "T-money is a reloadable transit card (KRW 3,000–5,000 at convenience stores) for the subway, city buses and the all-stop AREX train, with transfer discounts. Top it up with cash in KRW 1,000 units at convenience stores and station machines, and refund the leftover balance before you leave (KRW 500 fee; the card price is not refunded). WOWPASS is a prepaid card issued at kiosks in subway stations, hotels and convenience stores that combines currency exchange (16 currencies) and card payments with a T-money transit function — useful if you want one card for spending and transport, and it works in shops that take cards but not cash.",
+    ),
+    (
+        "Are these promo codes real, and how do I use them?",
+        "Yes — every code listed here was read on the brand's official English page on 19 Dec 2026 (KST), together with its conditions. Enter the code in the 'Promo code' or 'Coupon code' box at checkout (for KKday's Busan wellness codes, the discount is tied to the products on its promotion page). Codes are limited, first-come, first-served and can change without notice; if a code does not apply, the activity is not eligible or the usage limit has been reached — the checkout page is always final. We do not list affiliate-only codes or codes copied from Korean-language (KRW checkout) pages on this English page.",
+        "Yes — every code listed here was read on the brand's official English page on 19 Dec 2026 (KST), together with its conditions. Enter the code in the Promo code or Coupon code box at checkout (for KKday's Busan wellness codes, the discount is tied to the products on its promotion page). Codes are limited, first-come, first-served and can change without notice; if a code does not apply, the activity is not eligible or the usage limit has been reached — the checkout page is always final. We do not list affiliate-only codes or codes copied from Korean-language (KRW checkout) pages on this English page.",
+    ),
+    (
+        "Is the N Seoul Tower observatory open?",
+        "Check the date. Both Klook and KKday listed the N Seoul Tower Observatory as closed for maintenance from 1 Jan 2027 to 31 Mar 2027 ('Observatory deck not available: 2027.01.01 ~ 2027.03.31' on Klook; 'closed from Jan 1, 2027 to Mar 31, 2027' on KKday) when we checked on 19 Dec 2026. The Namsan park area, love-lock terrace and Namsan cable car are separate from the observatory ticket — check the official N Seoul Tower notice before planning a visit in that period.",
+        "Check the date. Both Klook and KKday listed the N Seoul Tower Observatory as closed for maintenance from 1 Jan 2027 to 31 Mar 2027 (Observatory deck not available: 2027.01.01 to 2027.03.31 on Klook; closed from Jan 1, 2027 to Mar 31, 2027 on KKday) when we checked on 19 Dec 2026. The Namsan park area, love-lock terrace and Namsan cable car are separate from the observatory ticket — check the official N Seoul Tower notice before planning a visit in that period.",
+    ),
+    (
+        "Lotte World or Everland — which theme park should I pick?",
+        "Lotte World is inside Seoul at Jamsil Station (Subway Line 2), with a large indoor zone that works on rainy or cold days. Everland is in Yongin, Gyeonggi-do, outside Seoul — mostly outdoor, with the T Express wooden coaster, Panda World and seasonal gardens; reach it by shuttle or express bus from Seoul, or by the EverLine light rail from Giheung Station. Both parks sell discounted e-tickets on Klook and KKday, and the foreign-visitor tickets require your passport at the gate.",
+        "Lotte World is inside Seoul at Jamsil Station (Subway Line 2), with a large indoor zone that works on rainy or cold days. Everland is in Yongin, Gyeonggi-do, outside Seoul — mostly outdoor, with the T Express wooden coaster, Panda World and seasonal gardens; reach it by shuttle or express bus from Seoul, or by the EverLine light rail from Giheung Station. Both parks sell discounted e-tickets on Klook and KKday, and the foreign-visitor tickets require your passport at the gate.",
+    ),
+    (
+        "Do these links cost me extra?",
+        "No. TravelCode takes part in the Trip.com Partner Program and the Travelpayouts affiliate programs for Klook and KKday: if you book through our links we may earn a commission, at no extra cost to you. Prices and terms are set by the provider and shown on its checkout page. Airalo, Saily, Yesim, GigSky, AREX, T-money and WOWPASS links go to official pages and are not affiliate links.",
+        "No. TravelCode takes part in the Trip.com Partner Program and the Travelpayouts affiliate programs for Klook and KKday: if you book through our links we may earn a commission, at no extra cost to you. Prices and terms are set by the provider and shown on its checkout page. Airalo, Saily, Yesim, GigSky, AREX, T-money and WOWPASS links go to official pages and are not affiliate links.",
+    ),
+]
+
+
+def en_header_html():
+    nav = [
+        ("#codes", "Promo codes"),
+        ("#klook", "Klook"),
+        ("#kkday", "KKday"),
+        ("#trip", "Trip.com"),
+        ("#cities", "Cities"),
+        ("#airport", "Airport"),
+        ("#esim", "eSIM"),
+        ("#faq", "FAQ"),
+    ]
+    links = "".join(f'<a href="{href}">{esc(label)}</a>' for href, label in nav)
+    return f'''<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="TravelCode Korea deals home">
+      <img src="../assets/logo.svg" alt="" width="30" height="30">
+      <span class="brand-name">Travel<b>Code</b></span>
+      <span class="brand-sub">Korea</span>
+    </a>
+    <nav class="main-nav" aria-label="Main">{links}</nav>
+    <nav class="lang-switch" aria-label="Language"><a href="../index.html" hreflang="ko" lang="ko">KR</a><span class="is-active" aria-current="true">EN</span></nav>
+    <span class="header-badge"><span class="pulse" aria-hidden="true"></span>Checked 19 Dec 2026</span>
+  </div>
+</header>'''
+
+
+def en_footer_html():
+    return f'''<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="24" height="24"> TravelCode <span style="font-weight:600;font-size:12px;color:#7c8b9c">Korea deals</span></div>
+        <p class="footer-tagline">Verified travel deals for visitors to Korea — read on official pages, with the conditions in plain sight. No made-up codes, no expired coupons.</p>
+      </div>
+      <div>
+        <p class="footer-title">ON THIS PAGE</p>
+        <ul class="footer-links">
+          <li><a href="#codes">Verified promo codes</a></li>
+          <li><a href="#klook">Klook Korea</a></li>
+          <li><a href="#kkday">KKday Korea</a></li>
+          <li><a href="#trip">Trip.com Korea</a></li>
+          <li><a href="#cities">Seoul · Busan · Jeju</a></li>
+          <li><a href="#airport">Incheon Airport transfers</a></li>
+          <li><a href="#esim">Korea eSIM tips</a></li>
+          <li><a href="#money">T-money &amp; WOWPASS</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">TRAVELCODE</p>
+        <ul class="footer-links">
+          <li><a href="../index.html" hreflang="ko" lang="ko">트래블코드 홈 (Korean)</a></li>
+          <li><a href="../klook/index.html" lang="ko">클룩 할인코드 (Korean)</a></li>
+          <li><a href="../kkday/index.html" lang="ko">KKday 할인코드 (Korean)</a></li>
+          <li><a href="../trip/index.html" lang="ko">트립닷컴 할인코드 (Korean)</a></li>
+          <li><a href="../about/index.html" lang="ko">서비스 소개 (Korean)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="disclosure">
+      <strong>Affiliate disclosure</strong> — TravelCode takes part in the Trip.com Partner Program and the Travelpayouts affiliate programs for Klook and KKday. Klook, KKday and Trip.com links on this page are affiliate links (Klook and KKday via tp.media tracking links; Trip.com with Allianceid, SID and trip_sub1 parameters), so we may earn a commission when you book through them — at no extra cost to you. Links to Airalo, Saily, Yesim, GigSky, AREX, T-money, WOWPASS and VisitKorea point to official pages and are not affiliate links. Information was read on official pages on 19 Dec 2026 (KST) and can change; the provider's checkout page and terms are final. TravelCode is an independent information site and is not affiliated with these brands; all trademarks belong to their owners.
+      <div class="footer-copy">© 2026 TravelCode · Last checked 19 Dec 2026 (KST) · KRW fares are from official sites; promotions are shown in USD as stated on the provider pages.</div>
+    </div>
+  </div>
+</footer>'''
+
+
+def en_page():
+    # ---- Verified promo codes (all read on official EN pages, 2026-12-19 KST) ----
+    klook_deals = "https://www.klook.com/en-US/deals/?coureg=1010"
+    kkday_wellness = "https://www.kkday.com/en-us/promo/bto_wellness"
+    src_klook = en_a(klook_deals, "Klook en-US South Korea promo code page", "en-inline-link") + ", checked 19 Dec 2026 (KST)."
+    src_kkday = en_a(kkday_wellness, "KKday en-us Busan Wellness promo page", "en-inline-link") + ", checked 19 Dec 2026 (KST)."
+
+    code_cards = [
+        en_code_card(
+            "NEWAID15OFFTNA", "15", "%", "off",
+            ['<span class="tag tag-cat">Klook</span>', '<span class="tag tag-kind">Verified code</span>', '<span class="tag tag-region">South Korea</span>'],
+            "15% off selected tours & activities",
+            "15% off · max USD 10 · no minimum spend",
+            klook_deals, "Use on Klook",
+            ["<li><b>Max discount</b> USD 10</li>", "<li><b>Min. spend</b> None</li>", "<li><b>Limit</b> 1 use per Klook user</li>", "<li><b>Expires</b> 19 Mar 2027 (00:59 KST)</li>"],
+            ["<li>Valid on selected tours and activities only — Klook shows the applicable activities for this code.</li>", "<li>First come, first served: coupons are limited and can run out.</li>", "<li>Each Klook user can redeem this promo code once.</li>"],
+            src_klook,
+        ),
+        en_code_card(
+            "TNA10OFF2026AID", "10", "%", "off",
+            ['<span class="tag tag-cat">Klook</span>', '<span class="tag tag-kind">Verified code</span>', '<span class="tag tag-region">South Korea</span>'],
+            "10% off selected tours & activities",
+            "10% off · up to USD 30 off · no minimum spend",
+            klook_deals, "Use on Klook",
+            ["<li><b>Max discount</b> USD 30</li>", "<li><b>Min. spend</b> None</li>", "<li><b>Limit</b> 1 use per Klook user</li>", "<li><b>Expires</b> 31 Dec 2026</li>"],
+            ["<li>Valid on selected tour and activity products; the actual discount is shown on the payment page.</li>", "<li>First come, first served: codes are limited.</li>", "<li>Each Klook user can use this code once.</li>"],
+            src_klook,
+        ),
+        en_code_card(
+            "KLOOKWINTERRAIL", "10", "%", "off",
+            ['<span class="tag tag-cat">Klook</span>', '<span class="tag tag-kind">Verified code</span>', '<span class="tag tag-region">Korea trains</span>'],
+            "10% off train tickets (including Korea trains)",
+            "10% off · max USD 15 · no minimum spend",
+            klook_deals, "Use on Klook",
+            ["<li><b>Max discount</b> USD 15</li>", "<li><b>Min. spend</b> None</li>", "<li><b>Limit</b> Up to 2 uses per user</li>", "<li><b>Expires</b> 31 Dec 2026</li>"],
+            ["<li>Valid on selected train tickets: Korea trains, Japan Shinkansen &amp; trains, Europe trains and China trains.</li>", "<li>Klook's terms: each user can use it 2 times; codes are limited and applied in checkout order.</li>", "<li>If checkout warns that the code is not applicable, the usage limit has been reached.</li>"],
+            src_klook,
+        ),
+        en_code_card(
+            "26BTOWELL", "70", "%", "off",
+            ['<span class="tag tag-cat">KKday</span>', '<span class="tag tag-kind">Verified code</span>', '<span class="tag tag-region">Busan wellness</span>'],
+            "Busan wellness — up to 70% off (up to USD 38 off)",
+            "Use code 26BTOWELL for 70% off eligible Busan wellness products · up to USD 38 off",
+            kkday_wellness, "See deal on KKday",
+            ["<li><b>Booking</b> 5 Oct – 31 Dec 2026</li>", "<li><b>Use date</b> 5 Oct 2026 – 31 Mar 2027</li>", "<li><b>Max off</b> USD 38</li>", "<li><b>Products</b> 13 listed Busan wellness items</li>"],
+            ["<li>Applies only to the 13 eligible products listed on the KKday promo page (surfing, yoga, yacht, spa, temple trekking, beauty and more).</li>", "<li>First come, first served; the promotion can end once the limit is reached.</li>", "<li>No reissue after cancellation; no refund if the code was not applied at checkout.</li>"],
+            src_kkday,
+        ),
+        en_code_card(
+            "26BTOWELL20", "20", "%", "off",
+            ['<span class="tag tag-cat">KKday</span>', '<span class="tag tag-kind">Verified code</span>', '<span class="tag tag-region">Busan spa</span>'],
+            "Busan spa & jjimjilbang — 20% off (up to USD 20 off)",
+            "Use code 26BTOWELL20 for 20% off · up to USD 20 off",
+            kkday_wellness, "See deal on KKday",
+            ["<li><b>Booking</b> 5 Oct – 31 Dec 2026</li>", "<li><b>Use date</b> 5 Oct 2026 – 31 Mar 2027</li>", "<li><b>Max off</b> USD 20</li>", "<li><b>Products</b> 2 listed Busan spa items</li>"],
+            ["<li>Valid on KKday's Busan Club D Oasis Spa &amp; Water Park Ticket and Hillspa Ocean View Jjimjilbang &amp; Sauna (Haeundae).</li>", "<li>First come, first served.</li>", "<li>No refund if the code was not applied at checkout.</li>"],
+            src_kkday,
+        ),
+    ]
+
+    # ---- Klook deal cards ----
+    klook_cards = [
+        en_deal_card("https://www.klook.com/en-US/destination/co1010-south-korea/1-things-to-do/", "klook", "Things to do in South Korea", "The full Klook catalogue for Korea — 999+ things to do listed on Klook."),
+        en_deal_card("https://www.klook.com/en-US/destination/c13-seoul/1-things-to-do/", "klook", "Things to do in Seoul", "Palaces, DMZ tours, Han River cruises, food tours and city passes."),
+        en_deal_card("https://www.klook.com/en-US/destination/c46-busan/1-things-to-do/", "klook", "Things to do in Busan", "Haeundae Sky Capsule, beach trains, yachts and day tours."),
+        en_deal_card("https://www.klook.com/en-US/destination/c20544-jeju/1-things-to-do/", "klook", "Things to do in Jeju", "UNESCO day tours, aquariums, parks and island activities."),
+        en_deal_card("https://www.klook.com/en-US/activity/252-everland-seoul/", "klook", "Everland Korea Ticket", "Everland 1-day ticket — e-ticket entry at Yongin, Gyeonggi-do."),
+        en_deal_card("https://www.klook.com/en-US/activity/251-lotte-world-seoul/", "klook", "Lotte World Ticket in Seoul", "Indoor + outdoor theme park at Jamsil Station, Subway Line 2."),
+        en_deal_card("https://www.klook.com/en-US/activity/412-n-seoul-tower-seoul/", "klook", "N Seoul Tower Observatory Ticket", "Note: the observatory is listed as unavailable 1 Jan – 31 Mar 2027 for maintenance."),
+        en_deal_card("https://www.klook.com/en-US/activity/3819-discover-seoul-pass-seoul/", "klook", "Discover Seoul Pass", "70+ Seoul attractions; valid for non-Korean passport holders only."),
+        en_deal_card("https://www.klook.com/en-US/activity/81576-visit-busan-pass/", "klook", "Visit Busan Pass", "40+ Busan attractions, including Lotte World Busan and Busan X the Sky."),
+        en_deal_card("https://www.klook.com/en-US/activity/133293-haeundae-blueline-park-ticket-in-busan/", "klook", "Haeundae Blueline Park — Sky Capsule & Beach Train", "Coastal Sky Capsule and beach train tickets in Haeundae, Busan."),
+        en_deal_card("https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/", "klook", "AREX Incheon Airport Express Voucher", "Non-stop airport train to Seoul Station — activate the ticket in the Klook app."),
+        en_deal_card("https://www.klook.com/en-US/airport-transfers/city/13-seoul-airport/", "klook", "Seoul private airport transfers", "Pre-booked car transfers between Incheon Airport and Seoul."),
+    ]
+
+    # ---- KKday deal cards ----
+    kkday_cards = [
+        en_deal_card("https://www.kkday.com/en-us/destination/kr-seoul", "kkday", "Seoul travel guide", "KKday's Seoul hub — top 10 things to do, tickets and tours."),
+        en_deal_card("https://www.kkday.com/en-us/destination/kr-busan", "kkday", "Busan travel guide", "Busan hub — Sky Capsule, spa, yacht and day tours."),
+        en_deal_card("https://www.kkday.com/en-us/destination/kr-jeju", "kkday", "Jeju travel guide", "Jeju hub — island tours, Snoopy Garden, Arte Museum and more."),
+        en_deal_card("https://www.kkday.com/en-us/category/kr-seoul/attraction-tickets/list", "kkday", "Seoul attraction tickets", "Lotte World, N Seoul Tower, Everland, Seoul Sky and more."),
+        en_deal_card("https://www.kkday.com/en-us/category/kr-seoul/experiences/list", "kkday", "Seoul tours & experiences", "Hanbok rental, DMZ tours, Nami Island day trips and shows."),
+        en_deal_card("https://www.kkday.com/en-us/category/kr-busan/attraction-tickets/list", "kkday", "Busan attraction tickets", "Sky Capsule & beach train, Visit Busan Pass, Lotte World Busan."),
+        en_deal_card("https://www.kkday.com/en-us/category/kr-jeju/experiences/list", "kkday", "Jeju tours & experiences", "East, south and west Jeju day tours with English guides."),
+        en_deal_card("https://www.kkday.com/en-us/product/2914-everland-theme-park-admission-ticket-korea", "kkday", "Everland E-Ticket", "Instant e-ticket with QR entry — foreign passport holders only."),
+        en_deal_card("https://www.kkday.com/en-us/product/2948-lotte-world-ticket-seoul-korea", "kkday", "Lotte World Seoul Tickets: 1-Day Pass & Magic Pass", "QR entry with the 1-Day Pass; bring your passport or ARC."),
+        en_deal_card("https://www.kkday.com/en-us/product/2768-n-seoul-tower-observatory-ticket-south-korea", "kkday", "N Seoul Tower Tickets | Namsan Tower Observatory", "Note: KKday lists the observatory as closed 1 Jan – 31 Mar 2027."),
+        en_deal_card("https://www.kkday.com/en-us/product/123012-haeundae-blueline-park-sky-capsule-beach-train-ticket", "kkday", "Busan Sky Capsule & Beach Train Tickets", "Reserve a dated time slot for the Haeundae Blueline Park."),
+        en_deal_card("https://www.kkday.com/en-us/product/2930-korea-ktx-train-discounted-korail-day-pass", "kkday", "KORAIL PASS — KTX Train Ticket", "Unlimited KTX rides for foreign visitors; e-voucher for seat reservations."),
+    ]
+
+    # ---- Trip.com deal cards ----
+    trip_cards = [
+        en_deal_card("https://www.trip.com/things-to-do/list/south-korea/", "trip", "Things to do in South Korea", "Tours, attraction tickets and experiences across Korea on Trip.com."),
+        en_deal_card("https://www.trip.com/things-to-do/list/seoul/", "trip", "Things to do in Seoul", "Seoul attraction tickets, day tours and experiences."),
+        en_deal_card("https://www.trip.com/things-to-do/list/busan/", "trip", "Things to do in Busan", "Busan tours, tickets and coastal experiences."),
+        en_deal_card("https://www.trip.com/things-to-do/list/jeju/", "trip", "Things to do in Jeju", "Jeju tours, attraction tickets and activities."),
+        en_deal_card("https://www.trip.com/hotels/seoul-hotels-list-274/", "trip", "Seoul hotels", "Compare Seoul hotels by area — Myeongdong, Dongdaemun, Gangnam and more."),
+        en_deal_card("https://www.trip.com/things-to-do/experiences/southkorea-simcard/", "trip", "South Korea SIM cards & eSIM", "Prepaid SIM and eSIM plans for Korea, including SKT native eSIM with a 010 number."),
+        en_deal_card("https://www.trip.com/guide/phone/esim-south-korea.html", "trip", "South Korea eSIM guide", "Trip.com's guide to Korea eSIM plans, coverage and prices."),
+        en_deal_card("https://www.trip.com/airport-transfers/", "trip", "Airport transfers", "Book a private airport transfer between Incheon Airport and your hotel."),
+    ]
+
+    # ---- City cards ----
+    def city_row(item, links):
+        return f'<li><span class="en-city-item">{item}</span>{en_pills(links)}</li>'
+
+    seoul_card = f'''<article class="en-city-card">
+  <h3>Seoul <span class="en-city-sub" lang="ko">서울</span></h3>
+  <p class="en-city-intro">Palaces, theme parks, city views and day trips — most of it reachable by Subway Line 2.</p>
+  <ul class="en-city-list">
+    {city_row("Things to do", [("https://www.klook.com/en-US/destination/c13-seoul/1-things-to-do/", "klook", "Klook"), ("https://www.kkday.com/en-us/category/kr-seoul/attraction-tickets/list", "kkday", "KKday"), ("https://www.trip.com/things-to-do/list/seoul/", "trip", "Trip.com")])}
+    {city_row("Lotte World (Jamsil)", [("https://www.klook.com/en-US/activity/251-lotte-world-seoul/", "klook", "Klook"), ("https://www.kkday.com/en-us/product/2948-lotte-world-ticket-seoul-korea", "kkday", "KKday")])}
+    {city_row("Everland (Yongin, outside Seoul)", [("https://www.klook.com/en-US/activity/252-everland-seoul/", "klook", "Klook"), ("https://www.kkday.com/en-us/product/2914-everland-theme-park-admission-ticket-korea", "kkday", "KKday")])}
+    {city_row("N Seoul Tower (observatory closed 1 Jan – 31 Mar 2027)", [("https://www.klook.com/en-US/activity/412-n-seoul-tower-seoul/", "klook", "Klook"), ("https://www.kkday.com/en-us/product/2768-n-seoul-tower-observatory-ticket-south-korea", "kkday", "KKday")])}
+    {city_row("Discover Seoul Pass (70+ attractions)", [("https://www.klook.com/en-US/activity/3819-discover-seoul-pass-seoul/", "klook", "Klook")])}
+    {city_row("DMZ Tour from Seoul", [("https://www.klook.com/en-US/activity/216-dmz-tour-gyeonggi-do/", "klook", "Klook")])}
+  </ul>
+</article>'''
+
+    busan_card = f'''<article class="en-city-card">
+  <h3>Busan <span class="en-city-sub" lang="ko">부산</span></h3>
+  <p class="en-city-intro">Coastal trains, beaches, a city pass and — until 31 Mar 2027 — the Busan wellness promo codes.</p>
+  <ul class="en-city-list">
+    {city_row("Things to do", [("https://www.klook.com/en-US/destination/c46-busan/1-things-to-do/", "klook", "Klook"), ("https://www.kkday.com/en-us/category/kr-busan/attraction-tickets/list", "kkday", "KKday"), ("https://www.trip.com/things-to-do/list/busan/", "trip", "Trip.com")])}
+    {city_row("Visit Busan Pass (40+ attractions)", [("https://www.klook.com/en-US/activity/81576-visit-busan-pass/", "klook", "Klook")])}
+    {city_row("Haeundae Sky Capsule &amp; Beach Train", [("https://www.klook.com/en-US/activity/133293-haeundae-blueline-park-ticket-in-busan/", "klook", "Klook"), ("https://www.kkday.com/en-us/product/123012-haeundae-blueline-park-sky-capsule-beach-train-ticket", "kkday", "KKday")])}
+    {city_row("Busan wellness — 70% off code 26BTOWELL", [("https://www.kkday.com/en-us/promo/bto_wellness", "kkday", "KKday")])}
+  </ul>
+</article>'''
+
+    jeju_card = f'''<article class="en-city-card">
+  <h3>Jeju <span class="en-city-sub" lang="ko">제주</span></h3>
+  <p class="en-city-intro">Volcanic coastlines, UNESCO day tours and family attractions on Korea's southern island.</p>
+  <ul class="en-city-list">
+    {city_row("Things to do", [("https://www.klook.com/en-US/destination/c20544-jeju/1-things-to-do/", "klook", "Klook"), ("https://www.kkday.com/en-us/category/kr-jeju/experiences/list", "kkday", "KKday"), ("https://www.trip.com/things-to-do/list/jeju/", "trip", "Trip.com")])}
+    {city_row("Jeju Day Tour for First-Time Visitors (UNESCO sites)", [("https://www.klook.com/en-US/activity/346-eastern-jeju-discovery-jeju/", "klook", "Klook")])}
+    {city_row("Aqua Planet Jeju Ticket [Foreigners Only]", [("https://www.klook.com/en-US/activity/1959-aqua-planet-jeju/", "klook", "Klook")])}
+  </ul>
+</article>'''
+
+    # ---- Airport cards ----
+    arex_express = f'''<article class="en-tip-card">
+  <span class="tag tag-cat">AREX Express</span>
+  <h3>Fastest: non-stop to Seoul Station</h3>
+  <p>Best if your hotel is near Seoul Station or central Seoul. The Express skips every station between Incheon Airport and Seoul Station.</p>
+  <ul class="en-facts">
+    <li><b>Time</b> 43 min from Terminal 1 · 51 min from Terminal 2</li>
+    <li><b>Fare</b> Adult KRW 13,000 · child (6–12) KRW 9,500</li>
+    <li><b>Seats</b> Reserved · free Wi-Fi and city check-in at Seoul Station</li>
+    <li><b>Stops</b> Incheon Airport T1 / T2 ↔ Seoul Station only</li>
+    <li><b>Tickets</b> Separate ticket before boarding — T-money is not an Express ticket</li>
+  </ul>
+  {en_pills([("https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/", "klook", "Klook AREX voucher"), ("https://www.kkday.com/en-us/product/2878-arex-incheon-airport-express-train-one-way-nonstop-ticket-to-seoul-station-south-korea", "kkday", "KKday AREX ticket"), ("https://www.airportrailroad.com/train/express/introduce", "official", "Official AREX page")], with_plat=True)}
+</article>'''
+
+    arex_allstop = f'''<article class="en-tip-card">
+  <span class="tag tag-cat">AREX All-stop train</span>
+  <h3>Cheapest train — stops in the city</h3>
+  <p>Tap a T-money card like the subway. Use it if you are staying around Hongik Univ. (Hongdae) or Gongdeok — the Express does not stop there.</p>
+  <ul class="en-facts">
+    <li><b>Time</b> about 59 min from Terminal 1 to Seoul Station (66 min from T2)</li>
+    <li><b>Fare</b> KRW 4,750 from T1 · KRW 5,350 from T2 with a transport card</li>
+    <li><b>Stops</b> Hongik Univ., Gongdeok, Gimpo Airport, Digital Media City and more</li>
+    <li><b>Seats</b> No reservation — just tap and ride</li>
+  </ul>
+  {en_pills([("https://english.visitseoul.net/airport-to-seoul/1078", "official", "VisitSeoul airport guide"), ("https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663", "official", "T-money card guide")], with_plat=True)}
+</article>'''
+
+    limousine = f'''<article class="en-tip-card">
+  <span class="tag tag-cat">Airport limousine bus</span>
+  <h3>Door-to-hotel bus (K-Limousine)</h3>
+  <p>K-Limousine routes stop near major hotels. Route 6701 runs to City Hall / Gwanghwamun, 6702 to Namsan / Dongdaemun, 6703 to Gangnam / COEX and 6705A to Jamsil / East Seoul — plus late-night N6701 and N6703.</p>
+  <ul class="en-facts">
+    <li><b>Boarding</b> ICN Terminal 1, 1st floor (outside arrivals) · Terminal 2, B1 bus terminal</li>
+    <li><b>Luggage</b> Each adult ticket includes 2 checked bags, up to 40 kg in total</li>
+    <li><b>Seats</b> First-come boarding — no seat reservation</li>
+    <li><b>Traffic</b> Travel time depends on road traffic</li>
+  </ul>
+  {en_pills([("https://www.kkday.com/en-us/product/4052-airport-transfer-k-airport-limousine-bus-ticket-incheon-seoul", "kkday", "KKday K-Limousine ticket")], with_plat=True)}
+</article>'''
+
+    private_transfer = f'''<article class="en-tip-card">
+  <span class="tag tag-cat">Private transfer</span>
+  <h3>Pre-booked car to your door</h3>
+  <p>Good with heavy luggage, small children or a late-night arrival. Compare the flat price for your group against the train fare before you book.</p>
+  <ul class="en-facts">
+    <li><b>Where</b> Driver meets you at the arrivals hall</li>
+    <li><b>Price</b> Fixed per vehicle — depends on car size and area</li>
+    <li><b>Book</b> Reserve online at least a day ahead in peak season</li>
+  </ul>
+  {en_pills([("https://www.trip.com/airport-transfers/", "trip", "Trip.com airport transfers"), ("https://www.klook.com/en-US/airport-transfers/city/13-seoul-airport/", "klook", "Klook Seoul transfers")], with_plat=True)}
+</article>'''
+
+    # ---- eSIM cards ----
+    esim_cards = [
+        en_deal_card("https://www.airalo.com/south-korea-esim", "official", "Airalo — South Korea eSIM", "South Korea eSIM plans from US$4.00 on Airalo's official store."),
+        en_deal_card("https://saily.com/esim-south-korea/", "official", "Saily — South Korea eSIM", "Plans from US$3.99; Saily lists KT and SK Telecom (5G) and LG Uplus (4G)."),
+        en_deal_card("https://yesim.app/", "official", "Yesim — eSIM for travellers", "Prepaid eSIM data plans; check the South Korea plan on the official site."),
+        en_deal_card("https://www.gigsky.com/", "official", "GigSky — international eSIM", "Global and regional eSIM plans; see South Korea options on the official site."),
+        en_deal_card("https://www.trip.com/things-to-do/experiences/southkorea-simcard/", "trip", "Trip.com — South Korea SIM cards & eSIM", "32 SIM and eSIM products, including a 5G eSIM and an SKT native eSIM with a 010 number."),
+        en_deal_card("https://www.trip.com/guide/phone/esim-south-korea.html", "trip", "Trip.com — South Korea eSIM guide", "Plan types, data amounts and validity explained by Trip.com."),
+    ]
+
+    # ---- FAQ ----
+    faq_html = "".join(
+        f'''<details class="faq-item">
+  <summary>{q}</summary>
+  <div class="faq-answer"><p>{a_html}</p></div>
+</details>'''
+        for q, a_html, _ in EN_FAQ
+    )
+    faq_ld = {
+        "@type": "FAQPage",
+        "@id": EN_URL + "#faq",
+        "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a_text}}
+            for q, _, a_text in EN_FAQ
+        ],
+    }
+
+    title = "Korea Travel Deals & Promo Codes (Seoul, Busan, Jeju) | TravelCode"
+    description = ("Verified Korea travel promo codes and official Seoul, Busan and Jeju tour, ticket and transit links from Klook, KKday and Trip.com — "
+                   "AREX airport train, theme parks, eSIM and T-money tips. Checked 19 Dec 2026 (KST); real codes only.")
+    jsonld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "@id": EN_URL + "#webpage",
+                "url": EN_URL,
+                "name": title,
+                "description": description,
+                "inLanguage": "en",
+                "dateModified": EN_CHECKED,
+                "datePublished": EN_CHECKED,
+                "isPartOf": {"@type": "WebSite", "name": "TravelCode", "alternateName": "트래블코드", "url": BASE_URL},
+                "about": {"@type": "Place", "name": "South Korea"},
+                "publisher": {"@type": "Organization", "name": "TravelCode", "url": BASE_URL},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "TravelCode", "item": BASE_URL},
+                    {"@type": "ListItem", "position": 2, "name": "Korea travel deals (English)", "item": EN_URL},
+                ],
+            },
+            faq_ld,
+        ],
+    }
+
+    body = f'''
+<section class="hero en-hero" aria-labelledby="en-h1">
+  <div class="wrap">
+    <p class="hero-kicker">South Korea travel deals · Checked {esc(EN_CHECKED_LABEL)}</p>
+    <h1 id="en-h1">Korea travel deals &amp; promo codes for visitors</h1>
+    <p class="hero-desc">Verified promo codes and official <strong>Seoul, Busan and Jeju</strong> tour, ticket and transit links from <strong>Klook</strong>, <strong>KKday</strong> and <strong>Trip.com</strong> — the same English pages you see at checkout. No made-up codes, no hidden conditions.</p>
+    <ul class="trust-chips">
+      <li>5 verified promo codes</li>
+      <li>Official Korea tour &amp; ticket pages</li>
+      <li>AREX, eSIM &amp; T-money guide</li>
+      <li>Checked 19 Dec 2026 (KST)</li>
+    </ul>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#codes">See verified promo codes ↓</a>
+      <a class="btn" href="#cities">Seoul · Busan · Jeju ↓</a>
+      <a class="btn" href="#airport">Airport transfer guide ↓</a>
+      <a class="btn btn-ghost" href="#faq">FAQ ↓</a>
+    </div>
+  </div>
+</section>
+
+<section class="ota-grid-section" aria-label="Korea deals at a glance">
+  <div class="wrap">
+    <div class="ota-grid">
+      <a class="ota-card" href="#codes">
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#ff5a1f" aria-hidden="true">K</span>Klook<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">3 verified codes</span></div>
+        <p class="ota-label">Top verified code</p>
+        <p class="ota-max">15%</p>
+        <p class="ota-sub">15% tours &amp; activities · 10% tours · 10% train tickets (Korea trains)</p>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked {esc(EN_CHECKED)}</span><span class="ota-go">See codes →</span></div>
+      </a>
+      <a class="ota-card" href="#codes">
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#00a3a3" aria-hidden="true">K</span>KKday<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">2 verified codes</span></div>
+        <p class="ota-label">Top verified code</p>
+        <p class="ota-max">70%</p>
+        <p class="ota-sub">Busan wellness code 26BTOWELL (up to USD 38 off) · 20% Busan spa code</p>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked {esc(EN_CHECKED)}</span><span class="ota-go">See codes →</span></div>
+      </a>
+      <a class="ota-card" href="#trip">
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#2f6fed" aria-hidden="true">T</span>Trip.com<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">Korea pages</span></div>
+        <p class="ota-label">Official pages</p>
+        <p class="ota-max" style="font-size:30px">Tours</p>
+        <p class="ota-sub">Tours, Seoul hotels, SIM/eSIM and airport transfers</p>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked {esc(EN_CHECKED)}</span><span class="ota-go">See pages →</span></div>
+      </a>
+      <a class="ota-card" href="#cities">
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#e0398a" aria-hidden="true">S</span>Seoul<span style="font-weight:600;font-size:12px;color:#8a99ab">City guide</span></span><span class="ota-count">Tickets &amp; passes</span></div>
+        <p class="ota-label">Things to do</p>
+        <p class="ota-max" style="font-size:30px">Seoul</p>
+        <p class="ota-sub">Lotte World, N Seoul Tower, Discover Seoul Pass, DMZ tour</p>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>by city</span><span class="ota-go">See picks →</span></div>
+      </a>
+      <a class="ota-card" href="#cities">
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#1f6feb" aria-hidden="true">B</span>Busan<span style="font-weight:600;font-size:12px;color:#8a99ab">City guide</span></span><span class="ota-count">Tickets &amp; passes</span></div>
+        <p class="ota-label">Things to do</p>
+        <p class="ota-max" style="font-size:30px">Busan</p>
+        <p class="ota-sub">Visit Busan Pass, Haeundae Sky Capsule, wellness codes</p>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>by city</span><span class="ota-go">See picks →</span></div>
+      </a>
+      <a class="ota-card" href="#airport">
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#0d9f6e" aria-hidden="true">G</span>Airport &amp; eSIM<span style="font-weight:600;font-size:12px;color:#8a99ab">Guide</span></span><span class="ota-count">Travel guide</span></div>
+        <p class="ota-label">Getting around</p>
+        <p class="ota-max" style="font-size:30px">AREX</p>
+        <p class="ota-sub">Airport train vs limousine bus, eSIM tips, T-money &amp; WOWPASS</p>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>guide</span><span class="ota-go">Read guide →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="codes">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Live promo codes · checked 19 Dec 2026 (KST)</p>
+        <h2 class="section-title">Verified Korea promo codes</h2>
+        <p class="section-desc">Only codes we could read on Klook and KKday's official English pages for South Korea today. Codes are limited and first-come, first-served — confirm the discount on the checkout page.</p>
+      </div>
+    </div>
+    <div class="code-list">{''.join(code_cards)}</div>
+    <div class="callout" style="margin-top:16px">
+      <span class="callout-title">Why these five — and only these</span>
+      <p>We list a code only after seeing it on the brand's official English page for South Korea on the check date. Affiliate-only codes and codes copied from Korean-language (KRW checkout) pages are left out. For the current list, see {en_a(klook_deals, "Klook's South Korea promo code page", "en-inline-link")} and {en_a(kkday_wellness, "KKday's Busan wellness page", "en-inline-link")}.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="klook">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Klook · English pages</p>
+        <h2 class="section-title">Klook Korea: tours, tickets &amp; passes</h2>
+        <p class="section-desc">Official Klook pages for South Korea in English. Apply a code above at checkout.</p>
+      </div>
+      <a class="section-link" href="#codes">Verified codes ↑</a>
+    </div>
+    <div class="en-link-grid">{''.join(klook_cards)}</div>
+  </div>
+</section>
+
+<section class="section" id="kkday">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">KKday · English pages</p>
+        <h2 class="section-title">KKday Korea: attraction tickets &amp; tours</h2>
+        <p class="section-desc">Official KKday en-us pages for Seoul, Busan and Jeju. Foreign-visitor tickets on KKday require your passport at the gate.</p>
+      </div>
+      <a class="section-link" href="#codes">Verified codes ↑</a>
+    </div>
+    <div class="en-link-grid">{''.join(kkday_cards)}</div>
+  </div>
+</section>
+
+<section class="section" id="trip">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Trip.com · English pages</p>
+        <h2 class="section-title">Trip.com Korea: tours, hotels &amp; SIM cards</h2>
+        <p class="section-desc">Official Trip.com pages for South Korea — tours and tickets, Seoul hotels, airport transfers and Korea eSIM/SIM plans.</p>
+      </div>
+    </div>
+    <div class="en-link-grid">{''.join(trip_cards)}</div>
+  </div>
+</section>
+
+<section class="section" id="cities">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">By city</p>
+        <h2 class="section-title">Seoul · Busan · Jeju — what to book first</h2>
+        <p class="section-desc">The tickets most visitors book, with every brand side by side so you can compare the final price on each.</p>
+      </div>
+    </div>
+    <div class="en-city-grid">
+      {seoul_card}
+      {busan_card}
+      {jeju_card}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="airport">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Incheon Airport → Seoul</p>
+        <h2 class="section-title">AREX vs airport limousine vs private transfer</h2>
+        <p class="section-desc">Pick by where you are staying: Seoul Station (Express), Hongdae or Gongdeok (all-stop train), a hotel door (limousine bus), or your own car.</p>
+      </div>
+    </div>
+    <div class="en-tip-grid">
+      {arex_express}
+      {arex_allstop}
+      {limousine}
+      {private_transfer}
+    </div>
+    <p class="en-source">Fares and times: {en_a("https://www.airportrailroad.com/train/express/introduce", "AREX official Express page", "en-inline-link")}, {en_a("https://english.visitseoul.net/airport-to-seoul/1078", "VisitSeoul's Airport to City guide", "en-inline-link")} and KKday's AREX / K-Limousine product pages, checked 19 Dec 2026. Fares can change — check the official timetable before you travel.</p>
+  </div>
+</section>
+
+<section class="section" id="esim">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Korea eSIM &amp; internet</p>
+        <h2 class="section-title">Korea eSIM: what to know before you buy</h2>
+        <p class="section-desc">Most travel eSIMs work well in Korea — the catch is whether you need a Korean phone number.</p>
+      </div>
+    </div>
+    <div class="guide-card">
+      <h3>Before you buy a Korea eSIM</h3>
+      <div class="guide-checks">
+        <div class="guide-check"><strong>Most travel eSIMs are data-only</strong><span>Airalo, Saily, Yesim and GigSky sell data plans without a Korean phone number — no local calls or SMS.</span></div>
+        <div class="guide-check"><strong>Need a Korean phone number?</strong><span>Choose a "native" SIM or eSIM that explicitly includes a 010 number and SMS — for example, SKT native eSIM plans sold on Trip.com. Some Korean apps and booking steps ask for a local number.</span></div>
+        <div class="guide-check"><strong>Check your phone first</strong><span>Your phone must be carrier-unlocked and eSIM-compatible. Install the eSIM on Wi-Fi before you fly, then turn on data roaming for that line on arrival.</span></div>
+        <div class="guide-check"><strong>Keep your home SIM active</strong><span>Leave your usual line on for bank and OTP texts, and set the travel eSIM as the data line.</span></div>
+        <div class="guide-check"><strong>Networks in Korea</strong><span>Saily lists KT and SK Telecom (5G) and LG Uplus (4G). Trip.com's Korea eSIM plans list LG U+ and SK Telecom as operators.</span></div>
+        <div class="guide-check"><strong>Check fair use</strong><span>"Unlimited" plans often have hotspot or speed limits — read the plan details before buying.</span></div>
+      </div>
+    </div>
+    <div class="en-link-grid" style="margin-top:12px">{''.join(esim_cards)}</div>
+    <p class="en-source">Airalo, Saily, Yesim and GigSky links go to official pages and are not affiliate links. Trip.com links are affiliate links.</p>
+  </div>
+</section>
+
+<section class="section" id="money">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Money &amp; transit cards</p>
+        <h2 class="section-title">T-money vs WOWPASS: paying and getting around</h2>
+        <p class="section-desc">One is a transit card you top up with cash; the other is a prepaid card that also does currency exchange and T-money.</p>
+      </div>
+    </div>
+    <div class="en-tip-grid">
+      <article class="en-tip-card">
+        <span class="tag tag-cat">T-money</span>
+        <h3>Reloadable transit card</h3>
+        <p>The simplest way to ride the subway and city buses. Tap on boarding and get a transfer discount within 30 minutes (up to 1 hour between 21:00 and 07:00).</p>
+        <ul class="en-facts">
+          <li><b>Buy</b> Convenience stores (GS25, CU, 7-Eleven, etc.) or subway station information centres — KRW 3,000–5,000</li>
+          <li><b>Top up</b> Cash in KRW 1,000 units at convenience stores and station machines</li>
+          <li><b>Use on</b> Seoul subway, city buses and the all-stop AREX train — not the AREX Express</li>
+          <li><b>Refund</b> Leftover balance at card sales locations — KRW 500 fee; the card price is not refunded. Over KRW 50,000 only at T-money Town near Seoul Station Exit 10</li>
+        </ul>
+        {en_pills([("https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663", "official", "VisitKorea transportation cards"), ("https://tmoney.co.kr/aeb/biz/bridge/foreignTravel.dev", "official", "T-money Travel Card (KRW 4,000)")], with_plat=True)}
+      </article>
+      <article class="en-tip-card">
+        <span class="tag tag-cat">WOWPASS</span>
+        <h3>Exchange + prepaid card + T-money</h3>
+        <p>An all-in-one card for visitors, issued and topped up at kiosks in subway stations, hotels and convenience stores. Use it as a prepaid card for payments and as a T-money transit card.</p>
+        <ul class="en-facts">
+          <li><b>Top up</b> Exchange 16 currencies at a kiosk, or top up by card or e-wallet in the app</li>
+          <li><b>Pay</b> Card merchants across Korea — no foreign transaction fee per WOWPASS</li>
+          <li><b>Withdraw</b> Remaining balance in KRW cash at kiosks — up to KRW 100,000 per withdrawal, KRW 1,000 fee</li>
+          <li><b>Transit</b> Works as a T-money transportation card; check the balance in the app</li>
+        </ul>
+        {en_pills([("https://wowpass.io/?lang=en_US", "official", "WOWPASS official (English)"), ("https://tmoney.co.kr/aeb/biz/bridge/foreignTravel.dev", "official", "T-money Travel Card + (with WOWPASS)")], with_plat=True)}
+      </article>
+    </div>
+    <p class="en-source">T-money terms: {en_a("https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663", "VisitKorea's Transportation Cards guide", "en-inline-link")} and {en_a("https://tmoney.co.kr/aeb/biz/bridge/foreignTravel.dev", "T-money Travel Card page", "en-inline-link")}. WOWPASS terms: {en_a("https://wowpass.io/?lang=en_US", "wowpass.io", "en-inline-link")}. Checked 19 Dec 2026.</p>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">FAQ</p>
+        <h2 class="section-title">Korea travel questions, answered</h2>
+        <p class="section-desc">AREX vs limousine, Klook vs KKday, eSIM tips, T-money vs WOWPASS and more.</p>
+      </div>
+    </div>
+    <div class="faq-list">{faq_html}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="en-how">
+  <div class="wrap">
+    <div class="callout">
+      <span class="callout-title" id="en-how">How TravelCode checks deals</span>
+      <p>Every code on this page was read on the official English page named in its Source line on 19 Dec 2026 (KST), and the conditions are printed in full. When a code stops working or a promotion ends, it is removed at the next check. Prices and terms always come from Klook, KKday or Trip.com and are final on their checkout pages. <a class="en-inline-link" href="../index.html" hreflang="ko" lang="ko">트래블코드 (the Korean site)</a> covers Korea-market deals separately.</p>
+    </div>
+  </div>
+</section>
+'''
+    return html_page_en(title, description, body, jsonld)
+
+
+def html_page_en(title, description, body, jsonld=None):
+    canonical = EN_URL
+    og_img = BASE_URL + "assets/og.png"
+    ld = ""
+    if jsonld:
+        ld = '<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False) + "</script>"
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{esc(canonical)}">
+<link rel="alternate" hreflang="en" href="{esc(canonical)}">
+<link rel="alternate" hreflang="ko" href="{esc(BASE_URL)}">
+<link rel="alternate" hreflang="x-default" href="{esc(BASE_URL)}">
+<meta name="theme-color" content="#1f6feb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TravelCode">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:image" content="{esc(og_img)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{esc(og_img)}">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/style.css?v={ASSET_VER}">
+{ld}
+{TP_SCRIPT}
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to content ↓</a>
+{en_header_html()}
+<main id="main-content">
+{body}
+</main>
+{en_footer_html()}
+<script src="../assets/app.js?v={ASSET_VER}"></script>
+</body>
+</html>'''
+
+
+# ----------------------------------------------------------------------------
 # assets / static files / og image
 # ----------------------------------------------------------------------------
 def make_og_images():
@@ -1252,10 +2044,16 @@ def write_static():
     make_og_images()
 
     # sitemap
-    urls = [("", "1.0")] + [(k + "/", "0.9") for k in OTA_ORDER] + [("about/", "0.6")]
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    urls = [("", "1.0"), ("en/", "0.9")] + [(k + "/", "0.9") for k in OTA_ORDER] + [("about/", "0.6")]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for path, prio in urls:
-        sm.append(f'  <url><loc>{BASE_URL}{path}</loc><lastmod>{D.UPDATED}</lastmod><changefreq>daily</changefreq><priority>{prio}</priority></url>')
+        block = f'  <url><loc>{BASE_URL}{path}</loc><lastmod>{D.UPDATED}</lastmod><changefreq>daily</changefreq><priority>{prio}</priority>'
+        if path in ("", "en/"):
+            block += (f'\n    <xhtml:link rel="alternate" hreflang="ko" href="{BASE_URL}"/>'
+                      f'\n    <xhtml:link rel="alternate" hreflang="en" href="{BASE_URL}en/"/>'
+                      f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE_URL}"/>')
+        block += "</url>"
+        sm.append(block)
     sm.append("</urlset>")
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(sm) + "\n")
@@ -1279,6 +2077,7 @@ def write_static():
 - `index.html` — 메인 허브 (히어로 · OTA 카드 · 할인 계산기 · 최근 확인한 코드 · 4가지 약속)
 - `trip/`, `klook/`, `kkday/`, `agoda/`, `booking/` — 여행사별 상세 (요약 바 · 계산기 · 코드 카드 · EXPIRED · 카드사 비교 · GUIDE · FAQ)
 - `about/` — 서비스 소개 · 3대 운영 원칙 · 4단계 검증 프로세스
+- `en/` — 한국을 찾는 외국인 여행객용 영문 페이지(Klook·KKday·Trip.com 영문 공식 코드·공식 페이지, AREX·eSIM·T-money/WOWPASS 안내, 상단 KR/EN 전환)
 - `assets/data.js` — 계산기·제휴 설정 데이터 (자동 생성)
 - `assets/app.js` — 코드 복사 · 카테고리 필터 · 공유 · 할인 계산기 (STEP 1 할인코드 + STEP 2 결제수단 조합)
 - `assets/style.css` — 디자인 토큰 (화이트 + 블루/에메랄드)
@@ -1288,6 +2087,7 @@ def write_static():
 
 - **트립닷컴**: `tools/data.py`의 `TRIP_ALLIANCE_ID` / `TRIP_SID` / `TRIP_SUB1_PREFIX` 값을 바꾸고 `python3 tools/build.py` 실행.
 - **클룩 · KKday**: Travelpayouts(계정 825212, source 620187)의 `tp.media/r` 리다이렉트 규칙으로 `final_url()`·`tp_aff()`가 모든 klook.com·kkday.com 목적지 URL을 자동 변환합니다(`TP_AFFILIATES`의 campaign_id·p·sub_id).
+- **영문 `/en/` 페이지**: 같은 Travelpayouts 규칙에 `sub_id`만 `travelcode-en-klook` / `travelcode-en-kkday`로 다른 `TP_AFFILIATES_EN`·`tp_aff_en()`을 쓰고, 트립닷컴은 `trip_aff_en()`으로 `trip_sub1=travelcode-en`을 붙입니다(`aff_en()`이 도메인별로 자동 분기).
 - **아고다 · 부킹닷컴**: `assets/data.js`의 `affiliate` 객체에 `partnerId`가 준비되어 있고, 각 OTA 데이터의 `url`을 제휴 링크로 바꾼 뒤 `tools/build.py` 실행 (각 코드의 `url`은 `tools/data.py`에서 관리).
 - 제휴 파라미터가 붙은 링크에는 `rel="sponsored nofollow noopener"`가 자동 부착됩니다.
 
@@ -1331,6 +2131,7 @@ def main():
     for k in OTA_ORDER:
         write(f"{k}/index.html", ota_page(k))
     write("about/index.html", about_page())
+    write("en/index.html", en_page())
     write("404.html", html_page("페이지를 찾을 수 없습니다 | 트래블코드", "요청하신 페이지를 찾을 수 없습니다.", "404.html", NOT_FOUND_BODY, "/travelcode/", "404"))
     # tools 복사 (재빌드용)
     os.makedirs(os.path.join(OUT, "tools"), exist_ok=True)

@@ -9,6 +9,7 @@
   "use strict";
 
   var DATA = window.TC_DATA || { entries: [], otas: {}, rateKrwPerUsd: 1346 };
+  var IS_EN = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
   var RATE = DATA.rateKrwPerUsd || 1346;
   var MINOR = { KRW: 0, USD: 2 };
 
@@ -84,11 +85,11 @@
     var code = chip.getAttribute("data-code");
     if (!code) return;
     copyText(code).then(function (ok) {
-      if (ok === false) { toast("복사에 실패했어요. 코드를 길게 눌러 직접 복사해 주세요."); return; }
+      if (ok === false) { toast(IS_EN ? "Copy failed. Press and hold the code to copy it." : "복사에 실패했어요. 코드를 길게 눌러 직접 복사해 주세요."); return; }
       chip.classList.add("is-copied");
       clearTimeout(chip._t);
       chip._t = setTimeout(function () { chip.classList.remove("is-copied"); }, 1800);
-      toast(code + " 복사됨!");
+      toast(IS_EN ? code + " copied!" : code + " 복사됨!");
     });
   });
 
@@ -102,11 +103,11 @@
         return;
       }
       copyText(url).then(function () {
-        toast("링크가 복사됐어요!");
+        toast(IS_EN ? "Link copied!" : "링크가 복사됐어요!");
         var lbl = shareBtn.querySelector(".share-label");
         if (lbl) {
           var old = lbl.textContent;
-          lbl.textContent = "복사됨";
+          lbl.textContent = IS_EN ? "Copied" : "복사됨";
           setTimeout(function () { lbl.textContent = old; }, 1600);
         }
       });

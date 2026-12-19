@@ -11,6 +11,7 @@
 - `index.html` — 메인 허브 (히어로 · OTA 카드 · 할인 계산기 · 최근 확인한 코드 · 4가지 약속)
 - `trip/`, `klook/`, `kkday/`, `agoda/`, `booking/` — 여행사별 상세 (요약 바 · 계산기 · 코드 카드 · EXPIRED · 카드사 비교 · GUIDE · FAQ)
 - `about/` — 서비스 소개 · 3대 운영 원칙 · 4단계 검증 프로세스
+- `en/` — 한국을 찾는 외국인 여행객용 영문 페이지(Klook·KKday·Trip.com 영문 공식 코드·공식 페이지, AREX·eSIM·T-money/WOWPASS 안내, 상단 KR/EN 전환)
 - `assets/data.js` — 계산기·제휴 설정 데이터 (자동 생성)
 - `assets/app.js` — 코드 복사 · 카테고리 필터 · 공유 · 할인 계산기 (STEP 1 할인코드 + STEP 2 결제수단 조합)
 - `assets/style.css` — 디자인 토큰 (화이트 + 블루/에메랄드)
@@ -20,6 +21,7 @@
 
 - **트립닷컴**: `tools/data.py`의 `TRIP_ALLIANCE_ID` / `TRIP_SID` / `TRIP_SUB1_PREFIX` 값을 바꾸고 `python3 tools/build.py` 실행.
 - **클룩 · KKday**: Travelpayouts(계정 825212, source 620187)의 `tp.media/r` 리다이렉트 규칙으로 `final_url()`·`tp_aff()`가 모든 klook.com·kkday.com 목적지 URL을 자동 변환합니다(`TP_AFFILIATES`의 campaign_id·p·sub_id).
+- **영문 `/en/` 페이지**: 같은 Travelpayouts 규칙에 `sub_id`만 `travelcode-en-klook` / `travelcode-en-kkday`로 다른 `TP_AFFILIATES_EN`·`tp_aff_en()`을 쓰고, 트립닷컴은 `trip_aff_en()`으로 `trip_sub1=travelcode-en`을 붙입니다(`aff_en()`이 도메인별로 자동 분기).
 - **아고다 · 부킹닷컴**: `assets/data.js`의 `affiliate` 객체에 `partnerId`가 준비되어 있고, 각 OTA 데이터의 `url`을 제휴 링크로 바꾼 뒤 `tools/build.py` 실행 (각 코드의 `url`은 `tools/data.py`에서 관리).
 - 제휴 파라미터가 붙은 링크에는 `rel="sponsored nofollow noopener"`가 자동 부착됩니다.
 
