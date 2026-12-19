@@ -22,6 +22,17 @@ def _asset_ver():
 
 ASSET_VER = _asset_ver()
 
+# Travelpayouts Drive 인증·수익화 스크립트 (트래블코드 전용, 모든 페이지 <head> 끝에 삽입)
+TP_SCRIPT = """<script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
+  (function () {
+      var script = document.createElement("script");
+      script.async = 1;
+      script.setAttribute("data-cmp-ab","2");
+      script.src = 'https://emrld.ltd/NjIwMTg3.js?t=620187';
+      document.head.appendChild(script);
+  })();
+</script>"""
+
 BUILD_NOW = datetime.now(KST)
 REF_NOW = datetime(2026, 12, 18, 23, 59, tzinfo=KST)  # 기준 시각(데이터 확인일)
 ASOF = datetime(2026, 12, 18, 23, 59, tzinfo=KST)
@@ -430,6 +441,7 @@ def html_page(title, description, canonical_path, body, prefix, active, jsonld=N
 <link rel="apple-touch-icon" href="{prefix}assets/apple-touch-icon.png">
 <link rel="stylesheet" href="{prefix}assets/style.css?v={ASSET_VER}">
 {ld}
+{TP_SCRIPT}
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문 바로가기 ↓</a>
