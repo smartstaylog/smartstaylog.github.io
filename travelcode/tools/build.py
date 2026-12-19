@@ -1256,7 +1256,10 @@ EN_CSS = """<style id="en-compact">
 .en-page .home-banner-sub { font-size: 12.5px; }
 .en-page .home-banner-sub strong { color: var(--blue-dark); }
 .en-page .ota-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.en-page .ota-card { min-height: 0; padding: 15px 15px 12px; }
+.en-page .ota-card { min-height: 0; padding: 15px 14px 12px; }
+.en-page .ota-count { white-space: nowrap; }
+.en-page .ota-card-top { gap: 6px; }
+.en-page .ota-card-foot { gap: 6px; font-size: 12px; }
 .en-page .ota-max { font-size: 34px; }
 .en-page .section { padding: 26px 0 2px; }
 .en-page .section-head { margin-bottom: 10px; }
@@ -1614,28 +1617,28 @@ def en_page():
   <div class="wrap">
     <div class="ota-grid">
       <a class="ota-card" href="#codes">
-        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#ff5a1f" aria-hidden="true">K</span>Klook<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">3 verified codes</span></div>
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#ff5a1f" aria-hidden="true">K</span>Klook<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">3 codes</span></div>
         <p class="ota-label">Top verified code</p>
         <p class="ota-max">15%</p>
         <p class="ota-sub">15% tours · 10% tours · 10% train tickets</p>
         <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 19 Dec 2026</span><span class="ota-go">See codes →</span></div>
       </a>
       <a class="ota-card" href="#codes">
-        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#00a3a3" aria-hidden="true">K</span>KKday<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">2 verified codes</span></div>
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#00a3a3" aria-hidden="true">K</span>KKday<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">2 codes</span></div>
         <p class="ota-label">Top verified code</p>
         <p class="ota-max">70%</p>
         <p class="ota-sub">Busan wellness 26BTOWELL (up to USD 38 off) · 20% spa</p>
         <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 19 Dec 2026</span><span class="ota-go">See codes →</span></div>
       </a>
       <a class="ota-card" href="{esc(aff_en("https://www.trip.com/things-to-do/list/south-korea/"))}" target="_blank" rel="sponsored nofollow noopener">
-        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#2f6fed" aria-hidden="true">T</span>Trip.com<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">Korea pages</span></div>
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#2f6fed" aria-hidden="true">T</span>Trip.com<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">Pages</span></div>
         <p class="ota-label">Official pages</p>
         <p class="ota-max" style="font-size:30px">Tours</p>
         <p class="ota-sub">Tours · Seoul hotels · SIM/eSIM · airport transfers</p>
         <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 19 Dec 2026</span><span class="ota-go">Open Trip.com →</span></div>
       </a>
       <a class="ota-card" href="#guides">
-        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#0d9f6e" aria-hidden="true">G</span>Airport &amp; eSIM<span style="font-weight:600;font-size:12px;color:#8a99ab">Guide</span></span><span class="ota-count">Quick guide</span></div>
+        <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#0d9f6e" aria-hidden="true">G</span>Airport &amp; eSIM</span><span class="ota-count">Guide</span></div>
         <p class="ota-label">Getting around</p>
         <p class="ota-max" style="font-size:30px">AREX</p>
         <p class="ota-sub">Airport train, limousine, T-money &amp; eSIM — 3 lines each</p>
