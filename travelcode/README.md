@@ -19,7 +19,8 @@
 ## 제휴 링크 교체 방법
 
 - **트립닷컴**: `tools/data.py`의 `TRIP_ALLIANCE_ID` / `TRIP_SID` / `TRIP_SUB1_PREFIX` 값을 바꾸고 `python3 tools/build.py` 실행.
-- **클룩 · KKday · 아고다 · 부킹닷컴**: `assets/data.js`의 `affiliate` 객체에 `partnerId`가 준비되어 있고, 각 OTA 데이터의 `url`을 제휴 링크로 바꾼 뒤 `tools/build.py` 실행 (각 코드의 `url`은 `tools/data.py`에서 관리).
+- **클룩 · KKday**: Travelpayouts(계정 825212, source 620187)의 `tp.media/r` 리다이렉트 규칙으로 `final_url()`·`tp_aff()`가 모든 klook.com·kkday.com 목적지 URL을 자동 변환합니다(`TP_AFFILIATES`의 campaign_id·p·sub_id).
+- **아고다 · 부킹닷컴**: `assets/data.js`의 `affiliate` 객체에 `partnerId`가 준비되어 있고, 각 OTA 데이터의 `url`을 제휴 링크로 바꾼 뒤 `tools/build.py` 실행 (각 코드의 `url`은 `tools/data.py`에서 관리).
 - 제휴 파라미터가 붙은 링크에는 `rel="sponsored nofollow noopener"`가 자동 부착됩니다.
 
 ## 갱신 방법
@@ -30,4 +31,4 @@
 
 ## 고지
 
-트래블코드는 트립닷컴 파트너스 제휴 프로그램에 참여하고 있습니다. 모든 정보는 공식 페이지에서 확인한 시점 기준이며, 최종 조건은 예약·결제 화면과 공식 약관이 기준입니다.
+트래블코드는 트립닷컴 파트너스와 Travelpayouts(클룩·KKday) 제휴 프로그램에 참여하고 있습니다. 모든 정보는 공식 페이지에서 확인한 시점 기준이며, 최종 조건은 예약·결제 화면과 공식 약관이 기준입니다.

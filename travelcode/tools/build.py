@@ -165,16 +165,51 @@ def trip_aff(url, sub_id):
     return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(kept), parts.fragment))
 
 
+TP_MARKER = "825212"
+TP_TRS = "620187"
+TP_AFFILIATES = {
+    "klook.com": {"campaign_id": "137", "p": "4110", "sub_id": "travelcode-klook"},
+    "kkday.com": {"campaign_id": "633", "p": "9074", "sub_id": "travelcode-kkday"},
+}
+
+
+def tp_aff(url):
+    """klook.com·kkday.com 목적지 URL을 Travelpayouts 제휴 리다이렉트 링크(tp.media/r)로 감싼다.
+    Travelpayouts '제휴 링크' 도구에서 같은 목적지 URL로 생성한 링크의 x-url-full 형식 그대로:
+    https://tp.media/r?campaign_id=..&marker=825212&p=..&sub_id=travelcode-..&trs=620187&u=<목적지>"""
+    if not url:
+        return url
+    host = (urlsplit(url).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    for domain, cfg in TP_AFFILIATES.items():
+        if host == domain or host.endswith("." + domain):
+            q = urlencode([
+                ("campaign_id", cfg["campaign_id"]),
+                ("marker", TP_MARKER),
+                ("p", cfg["p"]),
+                ("sub_id", cfg["sub_id"]),
+                ("trs", TP_TRS),
+                ("u", url),
+            ])
+            return "https://tp.media/r?" + q
+    return url
+
+
 def final_url(e_or_ota, url=None, sub=None):
-    """트립닷컴은 제휴 파라미터 부착, 다른 OTA는 공식 URL 그대로."""
+    """트립닷컴은 제휴 파라미터 부착, 클룩·KKday는 Travelpayouts 링크, 다른 OTA는 공식 URL 그대로."""
     if isinstance(e_or_ota, dict):
         e = e_or_ota
         ota = e["ota"]
         u = url or e.get("url") or OTAS[ota]["home"]
-        return trip_aff(u, sub or e["id"]) if ota == "trip" else u
+        if ota == "trip":
+            return trip_aff(u, sub or e["id"])
+        return tp_aff(u)
     ota = e_or_ota
     u = url
-    return trip_aff(u, sub or ("home-" + ota)) if ota == "trip" else u
+    if ota == "trip":
+        return trip_aff(u, sub or ("home-" + ota))
+    return tp_aff(u)
 
 
 def discount_badge(e, extra_class=""):
@@ -306,6 +341,7 @@ def expired_card_html(x, ota=None):
     xurl = x.get("url") or ""
     if ota == "trip" and xurl:
         xurl = trip_aff(xurl, "expired-" + re.sub(r"[^a-z0-9]+", "-", (x.get("code") or x.get("title", ""))[:20].lower()).strip("-"))
+    xurl = tp_aff(xurl)
     link = f'<a class="expired-link" href="{esc(xurl)}" target="_blank" rel="nofollow noopener">공식 페이지 ↗</a>' if xurl else ""
     return f'''<article class="expired-card">
   <div class="expired-badge">EXPIRED</div>
@@ -402,7 +438,7 @@ def footer_html(prefix):
       </div>
     </div>
     <div class="disclosure">
-      <strong>제휴 마케팅 고지</strong> — 트래블코드는 트립닷컴 파트너스 제휴 프로그램에 참여하고 있으며, 사이트 내 트립닷컴 링크에는 제휴 파라미터(Allianceid·SID·trip_sub1)가 포함되어 있습니다. 이를 통해 예약이 완료되면 운영자가 일정 수수료를 받을 수 있으며, 이용자에게 추가 비용은 발생하지 않습니다. 클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스 링크는 현재 공식 페이지·카드사 이벤트 페이지로 연결되며, 향후 제휴 승인 시 별도 고지 후 제휴 링크로 교체될 수 있습니다. 본 사이트는 각 서비스의 공식 페이지에서 공개 확인한 정보를 정리한 독립 정보 포털이며, 상표는 각 소유자의 자산입니다. 최종 할인 적용 여부와 조건은 예약·결제 화면과 공식 약관이 기준입니다.
+      <strong>제휴 마케팅 고지</strong> — 트래블코드는 트립닷컴 파트너스와 Travelpayouts(클룩·KKday) 제휴 프로그램에 참여하고 있으며, 사이트 내 트립닷컴·클룩·KKday 링크에는 각 제휴 파라미터(트립닷컴 Allianceid·SID·trip_sub1, 클룩·KKday Travelpayouts 추적 파라미터)가 포함되어 있습니다. 이를 통해 예약이 완료되면 운영자가 일정 수수료를 받을 수 있으며, 이용자에게 추가 비용은 발생하지 않습니다. 아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스 링크는 현재 공식 페이지·카드사 이벤트 페이지로 연결되며, 향후 제휴 승인 시 별도 고지 후 제휴 링크로 교체될 수 있습니다. 본 사이트는 각 서비스의 공식 페이지에서 공개 확인한 정보를 정리한 독립 정보 포털이며, 상표는 각 소유자의 자산입니다. 최종 할인 적용 여부와 조건은 예약·결제 화면과 공식 약관이 기준입니다.
       <div class="footer-copy">© 2026 트래블코드 (TravelCode) · 기준일 2026-12-18 KST · 모든 금액·기간은 확인 시점 기준이며 변경될 수 있습니다.</div>
     </div>
   </div>
@@ -552,8 +588,8 @@ def build_data_js():
         "affiliate": {
             "trip": {"allianceId": D.TRIP_ALLIANCE_ID, "sid": D.TRIP_SID, "sub1Prefix": D.TRIP_SUB1_PREFIX,
                      "note": "트립닷컴 파트너스 제휴 파라미터. 페이지의 정적 링크에도 동일 값이 박혀 있음"},
-            "klook": {"partnerId": None, "officialBase": "https://www.klook.com/ko/", "note": "제휴 승인 후 partnerId를 넣고 링크를 교체"},
-            "kkday": {"partnerId": None, "officialBase": "https://www.kkday.com/ko/", "note": "제휴 승인 후 링크 교체"},
+            "klook": {"network": "Travelpayouts", "campaignId": "137", "p": "4110", "marker": TP_MARKER, "trs": TP_TRS, "subId": "travelcode-klook", "officialBase": "https://www.klook.com/ko/", "note": "Travelpayouts tp.media/r 리다이렉트 규칙으로 모든 klook.com 목적지 URL을 제휴 링크로 변환"},
+            "kkday": {"network": "Travelpayouts", "campaignId": "633", "p": "9074", "marker": TP_MARKER, "trs": TP_TRS, "subId": "travelcode-kkday", "officialBase": "https://www.kkday.com/ko/", "note": "Travelpayouts tp.media/r 리다이렉트 규칙으로 모든 kkday.com 목적지 URL을 제휴 링크로 변환"},
             "agoda": {"partnerId": None, "officialBase": "https://www.agoda.com/ko-kr/", "note": "카드사 전용 페이지 URL 구조 유지"},
             "booking": {"partnerId": None, "officialBase": "https://www.booking.com/", "note": "제휴 승인 후 link 교체"},
         },
@@ -1107,7 +1143,7 @@ ABOUT_BODY = '''
     </div>
     <div class="callout" style="margin-top:18px">
       <span class="callout-title">고지</span>
-      <p>쿠폰의 최종 적용 여부는 예약·결제 화면과 공식 약관이 기준입니다. 계산기의 결과는 최대 예상 절약액이며 실제 청구액을 보장하지 않습니다. 표시된 할인은 예약·결제 화면에서 조건이 달라질 수 있으니 최종 적용 여부와 금액은 결제 화면에서 확인하세요. 트래블코드는 트립닷컴 파트너스 제휴 프로그램에 참여하고 있으며, 제휴 링크를 통한 예약 시 운영자가 수수료를 받을 수 있습니다(이용자 추가 비용 없음).</p>
+      <p>쿠폰의 최종 적용 여부는 예약·결제 화면과 공식 약관이 기준입니다. 계산기의 결과는 최대 예상 절약액이며 실제 청구액을 보장하지 않습니다. 표시된 할인은 예약·결제 화면에서 조건이 달라질 수 있으니 최종 적용 여부와 금액은 결제 화면에서 확인하세요. 트래블코드는 트립닷컴 파트너스와 Travelpayouts(클룩·KKday) 제휴 프로그램에 참여하고 있으며, 제휴 링크를 통한 예약 시 운영자가 수수료를 받을 수 있습니다(이용자 추가 비용 없음).</p>
     </div>
   </section>
 </div>
@@ -1251,7 +1287,8 @@ def write_static():
 ## 제휴 링크 교체 방법
 
 - **트립닷컴**: `tools/data.py`의 `TRIP_ALLIANCE_ID` / `TRIP_SID` / `TRIP_SUB1_PREFIX` 값을 바꾸고 `python3 tools/build.py` 실행.
-- **클룩 · KKday · 아고다 · 부킹닷컴**: `assets/data.js`의 `affiliate` 객체에 `partnerId`가 준비되어 있고, 각 OTA 데이터의 `url`을 제휴 링크로 바꾼 뒤 `tools/build.py` 실행 (각 코드의 `url`은 `tools/data.py`에서 관리).
+- **클룩 · KKday**: Travelpayouts(계정 825212, source 620187)의 `tp.media/r` 리다이렉트 규칙으로 `final_url()`·`tp_aff()`가 모든 klook.com·kkday.com 목적지 URL을 자동 변환합니다(`TP_AFFILIATES`의 campaign_id·p·sub_id).
+- **아고다 · 부킹닷컴**: `assets/data.js`의 `affiliate` 객체에 `partnerId`가 준비되어 있고, 각 OTA 데이터의 `url`을 제휴 링크로 바꾼 뒤 `tools/build.py` 실행 (각 코드의 `url`은 `tools/data.py`에서 관리).
 - 제휴 파라미터가 붙은 링크에는 `rel="sponsored nofollow noopener"`가 자동 부착됩니다.
 
 ## 갱신 방법
@@ -1262,7 +1299,7 @@ def write_static():
 
 ## 고지
 
-트래블코드는 트립닷컴 파트너스 제휴 프로그램에 참여하고 있습니다. 모든 정보는 공식 페이지에서 확인한 시점 기준이며, 최종 조건은 예약·결제 화면과 공식 약관이 기준입니다.
+트래블코드는 트립닷컴 파트너스와 Travelpayouts(클룩·KKday) 제휴 프로그램에 참여하고 있습니다. 모든 정보는 공식 페이지에서 확인한 시점 기준이며, 최종 조건은 예약·결제 화면과 공식 약관이 기준입니다.
 """
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8") as f:
         f.write(readme)
