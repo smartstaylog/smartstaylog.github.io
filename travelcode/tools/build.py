@@ -1566,7 +1566,7 @@ def en_page():
     <li><b>Stops</b> Incheon Airport T1 / T2 ↔ Seoul Station only</li>
     <li><b>Tickets</b> Separate ticket before boarding — T-money is not an Express ticket</li>
   </ul>
-  {en_pills([("https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/", "klook", "Klook AREX voucher"), ("https://www.kkday.com/en-us/product/2878-arex-incheon-airport-express-train-one-way-nonstop-ticket-to-seoul-station-south-korea", "kkday", "KKday AREX ticket"), ("https://www.airportrailroad.com/train/express/introduce", "official", "Official AREX page")], with_plat=True)}
+  {en_pills([("https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/", "klook", "AREX voucher"), ("https://www.kkday.com/en-us/product/2878-arex-incheon-airport-express-train-one-way-nonstop-ticket-to-seoul-station-south-korea", "kkday", "AREX ticket"), ("https://www.airportrailroad.com/train/express/introduce", "official", "AREX express page")], with_plat=True)}
 </article>'''
 
     arex_allstop = f'''<article class="en-tip-card">
@@ -1592,7 +1592,7 @@ def en_page():
     <li><b>Seats</b> First-come boarding — no seat reservation</li>
     <li><b>Traffic</b> Travel time depends on road traffic</li>
   </ul>
-  {en_pills([("https://www.kkday.com/en-us/product/4052-airport-transfer-k-airport-limousine-bus-ticket-incheon-seoul", "kkday", "KKday K-Limousine ticket")], with_plat=True)}
+  {en_pills([("https://www.kkday.com/en-us/product/4052-airport-transfer-k-airport-limousine-bus-ticket-incheon-seoul", "kkday", "K-Limousine airport bus ticket")], with_plat=True)}
 </article>'''
 
     private_transfer = f'''<article class="en-tip-card">
@@ -1604,7 +1604,7 @@ def en_page():
     <li><b>Price</b> Fixed per vehicle — depends on car size and area</li>
     <li><b>Book</b> Reserve online at least a day ahead in peak season</li>
   </ul>
-  {en_pills([("https://www.trip.com/airport-transfers/", "trip", "Trip.com airport transfers"), ("https://www.klook.com/en-US/airport-transfers/city/13-seoul-airport/", "klook", "Klook Seoul transfers")], with_plat=True)}
+  {en_pills([("https://www.trip.com/airport-transfers/", "trip", "Airport transfers"), ("https://www.klook.com/en-US/airport-transfers/city/13-seoul-airport/", "klook", "Seoul private airport transfers")], with_plat=True)}
 </article>'''
 
     # ---- eSIM cards ----
@@ -1885,7 +1885,7 @@ def en_page():
           <li><b>Withdraw</b> Remaining balance in KRW cash at kiosks — up to KRW 100,000 per withdrawal, KRW 1,000 fee</li>
           <li><b>Transit</b> Works as a T-money transportation card; check the balance in the app</li>
         </ul>
-        {en_pills([("https://wowpass.io/?lang=en_US", "official", "WOWPASS official (English)"), ("https://tmoney.co.kr/aeb/biz/bridge/foreignTravel.dev", "official", "T-money Travel Card + (with WOWPASS)")], with_plat=True)}
+        {en_pills([("https://wowpass.io/?lang=en_US", "official", "wowpass.io (English)"), ("https://tmoney.co.kr/aeb/biz/bridge/foreignTravel.dev", "official", "T-money Travel Card + (with WOWPASS)")], with_plat=True)}
       </article>
     </div>
     <p class="en-source">T-money terms: {en_a("https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663", "VisitKorea's Transportation Cards guide", "en-inline-link")} and {en_a("https://tmoney.co.kr/aeb/biz/bridge/foreignTravel.dev", "T-money Travel Card page", "en-inline-link")}. WOWPASS terms: {en_a("https://wowpass.io/?lang=en_US", "wowpass.io", "en-inline-link")}. Checked 19 Dec 2026.</p>
