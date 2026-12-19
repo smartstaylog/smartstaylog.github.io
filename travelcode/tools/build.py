@@ -1263,6 +1263,7 @@ EN_CSS = """<style id="en-compact">
 .en-page .ota-time, .en-page .ota-go { white-space: nowrap; }
 .en-page .ota-max { font-size: 34px; }
 .en-page .section { padding: 26px 0 2px; }
+.en-page main > section[id] { scroll-margin-top: 72px; }
 .en-page .section-head { margin-bottom: 10px; }
 .en-page .section-title { font-size: 21px; }
 .en-page .section-desc { font-size: 13px; margin-top: 2px; }
@@ -1323,6 +1324,7 @@ EN_CSS = """<style id="en-compact">
   .en-page .en-city { padding: 13px 14px; }
   .en-page .en-city-name { font-size: 1.3rem; margin-bottom: 8px; }
   .en-page .section { padding-top: 22px; }
+  .en-page main > section[id] { scroll-margin-top: 94px; }
 }
 </style>"""
 
