@@ -202,6 +202,21 @@ TP_AFFILIATES_EN = {
 }
 TP_TRIP_SUB1_EN = "travelcode-en"
 
+# Travelpayouts에서 2026-12-19 발급한 /en/ 전용 제휴 단축링크(tpo.mx, sub_id 포함).
+# 이미 제휴 링크라 aff_en()이 그대로 두므로 en_rel()이 sponsored rel을 붙인다.
+TP_EN_DIRECT = {
+    "airalo": "https://airalo.tpo.mx/GYfLoITi",          # sub_id travelcode-airalo — 12%, 쿠키 30일, 웹(앱 제외)
+    "saily": "https://saily.tpo.mx/EMCAsO0H",           # sub_id travelcode-saily — 15%, 쿠키 30일, 웹·앱(최초 예약)
+    "yesim": "https://yesim.tpo.mx/5BkUkAzo",           # sub_id travelcode-yesim — 18%, 쿠키 90일, 웹·앱
+    "gigsky": "https://gigsky.tpo.mx/X7kWQNWQ",         # sub_id travelcode-gigsky — 20%, 쿠키 30일, 웹·앱
+    "welcomepickups": "https://tpo.mx/xw76Oc76",        # sub_id travelcode-welcomepickups — Sightseeing Rides 9%, 쿠키 45일, 웹(앱 제외)
+}
+
+
+def _is_tp_direct(url):
+    host = (urlsplit(url).hostname or "").lower()
+    return host == "tpo.mx" or host.endswith(".tpo.mx")
+
 
 def tp_aff_en(url):
     """영문 /en/ 페이지 전용 Travelpayouts 링크 — 목적지별 sub_id=travelcode-en-klook / travelcode-en-kkday."""
@@ -1247,6 +1262,7 @@ EN_PLAT = {
     "kkday": '<span class="plat plat-kkday">KKday</span>',
     "trip": '<span class="plat plat-trip">Trip.com</span>',
     "official": '<span class="plat plat-official">Official</span>',
+    "welcome": '<span class="plat plat-welcome">Welcome Pickups</span>',
 }
 
 # EN 전용 컴팩트 스타일 (이 페이지에만 인라인 삽입 — 공용 style.css 는 건드리지 않음)
@@ -1273,6 +1289,7 @@ EN_CSS = """<style id="en-compact">
 .en-page .feed-actions { margin-bottom: 8px; }
 .en-page .feed-meta { font-size: 12px; gap: 3px 8px; }
 .en-page .en-pill { padding: 4px 9px; font-size: 11.5px; }
+.en-page .plat-welcome { color: #1a7f5a; }
 .en-page .en-source { font-size: 11.5px; line-height: 1.55; margin: 8px 0 0; }
 .en-page .en-gcard { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); min-width: 0; }
 .en-page .en-gcard h3 { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
@@ -1330,7 +1347,9 @@ EN_CSS = """<style id="en-compact">
 
 
 def en_rel(url):
-    return "sponsored nofollow noopener" if aff_en(url) != url else "noopener"
+    if aff_en(url) != url or _is_tp_direct(url):
+        return "sponsored nofollow noopener"
+    return "noopener"
 
 
 def en_a(url, label, cls=""):
@@ -1460,7 +1479,7 @@ def en_footer_html():
       </div>
     </div>
     <div class="disclosure">
-      <strong>Affiliate disclosure</strong> — TravelCode takes part in the Trip.com Partner Program and the Travelpayouts affiliate programs for Klook and KKday; we may earn a commission when you book through our links, at no extra cost to you. Links to Airalo, Saily, Yesim, GigSky, AREX, T-money and WOWPASS go to official pages and are not affiliate links. Information was read on official pages on 19 Dec 2026 (KST) and can change; the provider's checkout page and terms are final. TravelCode is an independent site and is not affiliated with these brands.
+      <strong>Affiliate disclosure</strong> — TravelCode takes part in the Trip.com Partner Program and the Travelpayouts affiliate programs for Klook, KKday, Airalo, Saily, Yesim, GigSky and Welcome Pickups; we may earn a commission when you book through our links, at no extra cost to you. Links to AREX, T-money and WOWPASS go to official pages and are not affiliate links. Information was read on official pages on 19 Dec 2026 (KST) and can change; the provider's checkout page and terms are final. TravelCode is an independent site and is not affiliated with these brands.
       <div class="footer-copy">© 2026 TravelCode · Last checked 19 Dec 2026 (KST)</div>
     </div>
   </div>
@@ -1540,6 +1559,7 @@ def en_page():
     <li class="en-arow"><p class="en-adsc"><b>AREX All-stop</b> — about 59 min · KRW 4,750 from T1 with T-money · stops at Hongdae, Gongdeok and Gimpo Airport</p>{en_pills([("https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663", "official", "T-money guide")], with_plat=True)}</li>
     <li class="en-arow"><p class="en-adsc"><b>Limousine bus</b> — routes 6701–6705A (night N6701/N6703) · stops near major hotels · no seat reservation</p>{en_pills([("https://www.kkday.com/en-us/product/4052-airport-transfer-k-airport-limousine-bus-ticket-incheon-seoul", "kkday", "K-Limousine bus ticket")], with_plat=True)}</li>
     <li class="en-arow"><p class="en-adsc"><b>Private transfer</b> — flat fare, door to door · best with heavy luggage or kids</p>{en_pills([("https://www.trip.com/airport-transfers/", "trip", "Airport transfers"), ("https://www.klook.com/en-US/airport-transfers/city/13-seoul-airport/", "klook", "Seoul transfers")], with_plat=True)}</li>
+    <li class="en-arow"><p class="en-adsc"><b>Sightseeing car</b> — private car with a local driver for city landmarks in Seoul &amp; Busan · choose your stops</p>{en_pills([(TP_EN_DIRECT["welcomepickups"], "welcome", "Sightseeing rides")], with_plat=True)}</li>
   </ul>
   <p class="en-source">Fares and times: {en_a("https://www.airportrailroad.com/train/express/introduce", "AREX official page", "en-inline-link")} and {en_a("https://english.visitseoul.net/airport-to-seoul/1078", "VisitSeoul airport guide", "en-inline-link")}, checked 19 Dec 2026 — can change.</p>
 </article>'''
@@ -1548,8 +1568,8 @@ def en_page():
     esim_card = f'''<article class="en-gcard">
   <h3>Korea eSIM</h3>
   <p class="en-gline">Most travel eSIMs are <b>data-only</b> (no Korean number). Need a 010 number and SMS? Pick a native eSIM — e.g. SKT on Trip.com.</p>
-  {en_pills([("https://www.airalo.com/south-korea-esim", "official", "Airalo from $4.00"), ("https://saily.com/esim-south-korea/", "official", "Saily from $3.99"), ("https://yesim.app/", "official", "Yesim"), ("https://www.gigsky.com/", "official", "GigSky"), ("https://www.trip.com/things-to-do/experiences/southkorea-simcard/", "trip", "Trip.com SIM/eSIM")])}
-  <p class="en-source">Airalo, Saily, Yesim, GigSky: official pages (not affiliate). Trip.com links are affiliate.</p>
+  {en_pills([(TP_EN_DIRECT["airalo"], "official", "Airalo from $4.00"), (TP_EN_DIRECT["saily"], "official", "Saily from $3.99"), (TP_EN_DIRECT["yesim"], "official", "Yesim"), (TP_EN_DIRECT["gigsky"], "official", "GigSky"), ("https://www.trip.com/things-to-do/experiences/southkorea-simcard/", "trip", "Trip.com SIM/eSIM")])}
+  <p class="en-source">Airalo, Saily, Yesim, GigSky and Trip.com: affiliate links — prices and plans are set by each provider.</p>
 </article>'''
 
     # ---- T-money vs WOWPASS card ----
