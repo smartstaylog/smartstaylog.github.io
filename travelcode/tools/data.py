@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""트래블코드 데이터셋 — 2026-12-18 공식 페이지 조사 결과 기반.
+"""트래블코드 데이터셋 — 2026-12-18 공식 페이지 조사 + 2026-12-22 공식 페이지 재확인 결과 기반.
    모든 항목은 조사 원문(트립닷컴 / 클룩·KKday·아고다·부킹닷컴)에 기록된 값만 사용합니다.
 """
 
-UPDATED = "2026-12-18"
-VERIFIED = "2026-12-18"
-TRIP_VERIFIED_DT = "2026-12-18T20:05:00+09:00"
-OTHER_VERIFIED_DT = "2026-12-18T23:45:00+09:00"
+UPDATED = "2026-12-22"
+VERIFIED = "2026-12-22"
+TRIP_VERIFIED_DT = "2026-12-22T11:20:00+09:00"
+OTHER_VERIFIED_DT = "2026-12-22T11:20:00+09:00"
 RATE_KRW_PER_USD = 1346  # 조사 원문에 표시된 원화 환산액 기준(USD 10 ≈ 13,459원)
 
 TRIP_ALLIANCE_ID = "11714396"
@@ -50,7 +50,7 @@ OTAS = {
         "h1": "트립닷컴 할인코드·프로모션 총정리",
         "h1_date": "12월",
         "seo_title": "12월 트립닷컴 할인코드·프로모션 총정리 | 트래블코드",
-        "description": "2026년 12월 18일 kr.trip.com 공식 페이지에서 직접 확인한 트립닷컴 할인코드와 프로모션. 반값 캠페인·트립타임·신한·KB·삼성·BC·마스터·Visa 카드사 코드를 복사 한 번으로, 통화·최소 결제·한도까지 전부 공개합니다.",
+        "description": "2026년 12월 22일 kr.trip.com 공식 페이지에서 직접 확인한 트립닷컴 할인코드와 프로모션. 반값 캠페인·대한항공 라이브·조선호텔 브랜드위크·트립타임·신한·KB·삼성·BC·마스터·Visa 카드사 코드를 복사 한 번으로, 통화·최소 결제·한도까지 전부 공개합니다.",
         "currency_callout": "카드사 할인코드 가운데 <strong>신한카드·KB국민카드·마스터카드·Visa는 USD 결제 조건</strong>이고, <strong>삼성카드·BC카드는 KRW 결제 조건</strong>입니다. 우리카드는 호텔은 모든 통화, 항공·액티비티는 USD 결제 조건입니다. 반값 캠페인·트립타임·지역 쿠폰은 <strong>KRW 결제 조건</strong>입니다. 결제 화면에서 통화를 맞추지 않으면 코드가 적용되지 않습니다.",
         "calc_note": "항공 코드는 세금·유류할증료를 제외한 순수 운임 기준으로 할인이 계산됩니다. 쿠폰 받기형(반값·트립타임·지역)은 앱에서 선착순으로 쿠폰을 받아야 적용됩니다.",
     },
@@ -67,7 +67,7 @@ OTAS = {
         "h1": "클룩 할인코드·쿠폰코드 총정리",
         "h1_date": "12월",
         "seo_title": "12월 클룩 할인코드·쿠폰코드 총정리 | 트래블코드",
-        "description": "2026년 12월 18일 클룩 쿠폰센터 공식 페이지에서 확인한 클룩 할인코드와 결제수단(카드사) 쿠폰코드. 여행자보험 50%, 투어 15%, 신한 SOL트립앤샵 30%, 삼성 Visa·우리 Mastercard·KB 트래블러스 코드를 한눈에.",
+        "description": "2026년 12월 22일 클룩 쿠폰센터 공식 페이지에서 확인한 클룩 할인코드와 결제수단(카드사) 쿠폰코드. 여행자보험 50%, 투어 15%, 신한 SOL트립앤샵 30%, 삼성 Visa·우리 Mastercard·KB 트래블러스 코드를 한눈에.",
         "currency_callout": "클룩 결제수단(카드사) 쿠폰코드는 대부분 <strong>USD(미화) 결제 시에만</strong> 적용되고 <strong>'나중에 결제' 예약 불가</strong>입니다. 일반 쿠폰코드는 다른 쿠폰코드와 함께 쓸 수 있지만 <strong>타 결제 쿠폰과는 중복 불가</strong>이며, 취득한 쿠폰은 계정당 1회 사용이 일반적입니다. 쿠폰 만료 시각은 홍콩시간(HKT) 23:59 기준이라 한국 시간(KST)으로 다음 날 00:59로 표시될 수 있습니다.",
         "calc_note": "상품별 한정 코드(특정 입장권·호텔 등)는 계산기에서 제외됩니다. USD 결제 조건 카드 쿠폰은 통화를 USD로 선택했을 때만 계산됩니다.",
     },
@@ -84,16 +84,16 @@ OTAS = {
         "h1": "KKday 할인코드·쿠폰팩 총정리",
         "h1_date": "12월",
         "seo_title": "12월 KKday 할인코드·쿠폰팩 총정리 | 트래블코드",
-        "description": "2026년 12월 18일 KKday 공식 쿠폰팩과 공식 블로그에서 확인한 KKday 할인코드. 신규회원 앱 5%, 연말선물 5~8%, 마카오·태국·홍콩·싱가포르 어트랙션 50%, 현대카드 M포인트 10%까지 정리했습니다.",
+        "description": "2026년 12월 22일 KKday 공식 쿠폰팩과 공식 블로그에서 확인한 KKday 할인코드. 신규회원 앱 5%, 연말선물 5~8%, 마카오·태국·홍콩·싱가포르 어트랙션 50%, 현대카드 M포인트 10%까지 정리했습니다.",
         "currency_callout": "KKday 쿠폰팩 페이지에는 개별 쿠폰의 정확한 만료일이 표기돼 있지 않고 <strong>'이 달의 쿠폰팩'·'12월 내내'</strong>로만 안내됩니다. 대부분 <strong>2026-12-31</strong> 기준의 12월 캠페인이며, 정확한 만료는 앱 &gt; 마이페이지 &gt; 쿠폰에서 확인하세요. 카드 혜택은 코드 입력이 아닌 <strong>결제수단 선택·사전 등록</strong> 방식입니다.",
         "calc_note": "한도·최소 결제 금액이 공개되지 않은 쿠폰은 과장된 계산을 막기 위해 계산기에서 제외했습니다. 카드사 캐시백·M포인트는 결제 전 사전 조건(앱 담기·쿠폰 등록)이 필요합니다.",
     },
     "agoda": {
         "key": "agoda", "name": "아고다", "en": "Agoda", "path": "agoda/",
         "brand_color": "#e0398a", "initial": "A",
-        "tagline": "카드사 제휴 자동 할인 · 태국·미국·말레이시아 10%",
+        "tagline": "카드사 제휴 자동 할인 · 자체 특가 최대 30% · 버튼 쿠폰",
         "home": "https://www.agoda.com/ko-kr/",
-        "max_discount": "10%", "max_discount_note": "태국·미국·말레이시아 숙소 10%",
+        "max_discount": "30%", "max_discount_note": "해외 여행 특가 최대 30% · 카드 제휴 7~10%",
         "verified_dt": OTHER_VERIFIED_DT,
         "cta_hotel": ("아고다 호텔 검색 →", "https://www.agoda.com/ko-kr/"),
         "cta_flight": (""),
@@ -101,16 +101,16 @@ OTAS = {
         "h1": "아고다 카드사 제휴 할인 총정리",
         "h1_date": "12월",
         "seo_title": "12월 아고다 카드사 제휴 할인 총정리 | 트래블코드",
-        "description": "2026년 12월 18일 기준 아고다 카드사 제휴 할인. 신한·KB국민·NH농협·현대·하나·우리·롯데·BC카드로 태국·미국·말레이시아 숙소 10%, 그 외 지역 7% 즉시 할인. 전용 페이지 경유·USD 결제·선결제 조건까지 정리했습니다.",
+        "description": "2026년 12월 22일 기준 아고다 카드사 제휴 할인과 자체 쿠폰·캠페인. 신한·KB국민·NH농협·현대·하나·우리·롯데·BC카드로 태국·미국·말레이시아 숙소 10%, 그 외 지역 7% 즉시 할인. 오늘의 특별 혜택 버튼 수령형 쿠폰과 최대 30% 특가 캠페인까지 정리했습니다.",
         "currency_callout": "아고다는 코드 입력 방식이 아닙니다. <strong>카드사 전용 아고다 페이지</strong>로 접속 → <strong>결제 통화 USD</strong> 선택 → '프로모션 상품' 배지가 있는 숙소의 <strong>선결제(지금 결제)</strong> 객실 선택 → 카드 번호 입력 시 자동 할인됩니다. '숙소에서 요금 결제' 객실은 제외이고, 할인은 세금·봉사료를 뺀 객실 요금에만 적용됩니다. 다른 할인·간편결제와 중복 불가이며 예산 소진 시 조기 종료됩니다.",
         "calc_note": "아고다 할인은 지역에 따라 10%(태국·미국·말레이시아) 또는 7%(그 외)가 적용됩니다. 여행지를 선택하면 해당 지역 요율로 계산합니다.",
     },
     "booking": {
         "key": "booking", "name": "부킹닷컴", "en": "Booking.com", "path": "booking/",
         "brand_color": "#003580", "initial": "B",
-        "tagline": "KB국민 Visa 개인 신용카드 월렛포인트 10% 페이백",
+        "tagline": "연말맞이 특가 최소 15% · KB국민 Visa 10% 페이백",
         "home": "https://www.booking.com/",
-        "max_discount": "10%", "max_discount_note": "KB국민 Visa 월렛포인트 10% 페이백",
+        "max_discount": "15%", "max_discount_note": "연말맞이 특가 최소 15% · KB Visa 10% 페이백",
         "verified_dt": OTHER_VERIFIED_DT,
         "cta_hotel": ("KB국민카드 공식 이벤트 보기 →", "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?eventNum=1000060&mainCC=a"),
         "cta_flight": (""),
@@ -118,7 +118,7 @@ OTAS = {
         "h1": "부킹닷컴 카드 제휴 혜택 총정리",
         "h1_date": "12월",
         "seo_title": "12월 부킹닷컴 KB국민 Visa 월렛포인트 10% 총정리 | 트래블코드",
-        "description": "2026년 12월 18일 기준 부킹닷컴에서 공식 확인된 카드 제휴는 KB국민 Visa 개인 신용카드 월렛포인트 10% 페이백(최대 €200 상당) 1건. 전용 페이지 경유·앱 예약 제외·캐시백 배지 숙소 조건까지 정리했습니다.",
+        "description": "2026년 12월 22일 기준 부킹닷컴 공식 확인 카드 제휴는 KB국민 Visa 개인 신용카드 월렛포인트 10% 페이백(최대 €200 상당) 1건. 자체 '연말맞이 특가'(최소 15% 할인, 예약·숙박 모두 2027-01-07까지)도 함께 정리했습니다.",
         "currency_callout": "부킹닷컴은 할인코드 방식이 아니라 <strong>KB국민카드 공식 이벤트 페이지의 전용 바로가기</strong>를 거쳐 예약해야 월렛포인트로 돌려받는 <strong>페이백</strong> 방식입니다. 부킹닷컴 앱 예약은 제외이고, '캐시백 배지' 숙소만 대상이며 취소·노쇼는 제외됩니다. 포인트는 체크아웃 후 64일 이후에 지급됩니다.",
         "calc_note": "부킹닷컴 혜택은 즉시 할인이 아닌 월렛포인트 페이백(최대 €200 상당, 약 31만 원 상당으로 환산)입니다. 실제 지급액은 환율과 카드 결제 금액에 따라 달라질 수 있습니다.",
     },
@@ -135,7 +135,7 @@ OTAS = {
         "h1": "익스피디아 할인코드·카드 제휴 총정리",
         "h1_date": "12월",
         "seo_title": "12월 익스피디아 할인코드·카드 제휴 총정리 | 트래블코드",
-        "description": "2026년 12월 18일 기준 익스피디아 카드 제휴 할인코드. 하나카드 HANA9 9%, Visa VISAYRO 8%, NH농협 zgm.일본여행중 NH09 9%, 삼성카드 7% 할인쿠폰을 카드사·브랜드사 공식 페이지에서 교차 확인해 정리했습니다.",
+        "description": "2026년 12월 22일 기준 익스피디아 카드 제휴 할인코드. 하나카드 HANA9 9%, Visa VISAYRO 8%, NH농협 zgm.일본여행중 NH09 9%, 삼성카드 7% 할인쿠폰을 카드사·브랜드사 공식 페이지에서 교차 확인해 정리했습니다.",
         "currency_callout": "익스피디아 코리아 자체 사이트는 조사 환경에서 로봇 확인(캡차) 페이지·HTTP 429로 본문을 열지 못해, <strong>카드사·브랜드사 공식 이벤트 페이지(Visa Korea·하나카드·KB국민카드·NH농협카드·삼성카드)</strong>로 교차 확인한 내용만 실었습니다. 모든 제휴는 <strong>'지금 결제(Pay now)' 온라인 선결제 · 호텔 단독 예약</strong>이 조건이고, 할인은 세금·수수료를 뺀 객실 요금 기준입니다. 예약 1건당 쿠폰 1개만 적용됩니다.",
         "calc_note": "익스피디아 제휴는 전부 카드·브랜드 조건이 붙은 단일 코드라 STEP 1+2 조합 없이 단독 적용됩니다. 카드를 선택하면 해당 카드사 코드만 계상합니다.",
     },
@@ -152,14 +152,14 @@ OTAS = {
         "h1": "호텔스닷컴 할인코드·카드 제휴 총정리",
         "h1_date": "12월",
         "seo_title": "12월 호텔스닷컴 할인코드·카드 제휴 총정리 | 트래블코드",
-        "description": "2026년 12월 18일 기준 호텔스닷컴 카드사 제휴 할인코드. 신한카드 SHINHAN10 10%, KB국민 15KBCARD 15%·10KBCARD 10%, KB국민×마스터 MCKR13 13%, NH농협 NH10 10%, 하나카드 HANACARD 7%를 카드사 공식 이벤트 페이지에서 확인해 정리했습니다.",
+        "description": "2026년 12월 22일 기준 호텔스닷컴 카드사 제휴 할인코드. 신한카드 SHINHAN10 10%, KB국민 15KBCARD 15%·10KBCARD 10%, KB국민×마스터 MCKR13 13%, NH농협 NH10 10%, 하나카드 HANACARD 7%를 카드사 공식 이벤트 페이지에서 확인해 정리했습니다.",
         "currency_callout": "호텔스닷컴 자체 쿠폰 페이지는 조사 환경에서 직접 열지 못해 <strong>카드사 공식 이벤트 페이지</strong>로 교차 확인한 내용만 실었습니다. 모든 코드는 <strong>'지금 결제(Pay now)' 온라인 선결제 · 호텔 단독 예약(최소 1박)</strong>이 조건이고, 앱 예약이 불가한 코드가 많습니다. <strong>KB국민·KB Visa·마스터·우리카드는 USD 결제 전용</strong>입니다. 12/18 23:59 마감이던 KB국민 Visa×호텔스닷컴 30%는 EXPIRED로 옮겼습니다.",
         "calc_note": "호텔스닷컴 카드 코드는 대부분 USD 결제 전용이라 통화를 USD로 선택해야 계산됩니다. 통화 조건이 없는 신한·NH농협·하나·삼성 코드는 KRW에서도 계산됩니다.",
     },
     "aliexpress": {
         "key": "aliexpress", "name": "알리익스프레스", "en": "AliExpress", "path": "aliexpress/",
         "brand_color": "#ff5a00", "initial": "A",
-        "tagline": "해외직구 할인코드·카드 즉시할인 · 롯데 Visa USD 30 · 12/21 특가전 예정",
+        "tagline": "해외직구 할인코드·카드 즉시할인 · 롯데 Visa USD 30 · 12월 브랜드 특가전",
         "home": "https://ko.aliexpress.com/",
         "max_discount": "$30", "max_discount_note": "롯데 Visa 해외직구 USD 30 즉시할인",
         "verified_dt": OTHER_VERIFIED_DT,
@@ -169,9 +169,9 @@ OTAS = {
         "h1": "알리익스프레스 할인코드·카드 즉시할인 총정리",
         "h1_date": "12월",
         "seo_title": "12월 알리익스프레스 할인코드·카드 즉시할인 총정리 | 트래블코드",
-        "description": "2026년 12월 18일 기준 알리익스프레스 할인코드와 카드 즉시할인. 지금 쓸 수 있는 롯데 Visa 해외직구 USD 30 즉시할인(12/31까지), 12/21 시작 예정인 브랜드 특가전 KIPP 코드와 네이버페이 머니카드 USD 15, 그리고 12/18 23:59 마감된 메리 윈터 코드를 EXPIRED로 분리했습니다.",
-        "currency_callout": "알리익스프레스 공식 프로모션 페이지·공식 계정 안내 글(12/11·12/18)·공식 보도자료(12/15)·롯데카드 공식 이벤트 목록에서 확인했습니다. 카드 즉시할인은 <strong>계정 설정 → 통화 → USD</strong>로 바꾸고 <strong>대상 카드를 직접 결제</strong>해야 하며, 간편결제는 제외되는 경우가 많습니다. <strong>해외 배송 상품 전용</strong>(K-VENUE 국내 발송·원화 결제 제외)입니다. 12/18 23:59 마감한 <strong>'메리 윈터' 할인코드</strong>는 EXPIRED로 옮겼고, <strong>12/21 시작 예정</strong>인 브랜드 특가전 코드는 시작일 전에는 사용할 수 없습니다.",
-        "calc_note": "알리익스프레스는 카드 즉시할인(USD 결제 전용)만 계산에 반영됩니다. USD로 통화를 바꿔야 후보가 나타나며, 12/21 예정 코드는 아직 계산에서 제외했습니다.",
+        "description": "2026년 12월 22일 기준 알리익스프레스 할인코드와 카드 즉시할인. 지금 쓸 수 있는 롯데 Visa 해외직구 USD 30 즉시할인(12/31까지), 12/21 시작된 12월 브랜드 특가전 KIPP 코드(12/23까지)와 네이버페이 머니카드 USD 15(12/31까지), 알리's Pick(12/28까지), 그리고 12/18 23:59 마감된 메리 윈터 코드를 EXPIRED로 분리했습니다.",
+        "currency_callout": "알리익스프레스 공식 프로모션 페이지·공식 계정 안내 글(12/11·12/18)·공식 보도자료(12/15)·로테카드 공식 이벤트 목록에서 확인했습니다. 카드 즉시할인은 <strong>계정 설정 → 통화 → USD</strong>로 바꾸고 <strong>대상 카드를 직접 결제</strong>해야 하며, 간편결제는 제외되는 경우가 많습니다. <strong>해외 배송 상품 전용</strong>(K-VENUE 국내 발송·원화 결제 제외)입니다. 12/18 23:59 마감한 <strong>'메리 윈터' 할인코드</strong>는 EXPIRED로 옮겼고, <strong>12월 브랜드 특가전</strong>(12/21~12/23)과 <strong>네이버페이 머니카드</strong>·<strong>알리's Pick</strong>은 12/21 시작해 지금 진행 중입니다.",
+        "calc_note": "알리익스프레스는 카드 즉시할인(USD 결제 전용)만 계산에 반영됩니다. USD로 통화를 바꿔야 후보가 나타나며, 브랜드 특가전 코드는 상품별 적용 조건이 달라 계산에서 제외했습니다.",
     },
 }
 
@@ -237,6 +237,11 @@ T_HOTEL_GUIDE = "https://kr.trip.com/guide/stay/hotel-deals.html"
 T_SALE_CODE = "https://kr.trip.com/sale/w/11363/tripsalecode.html"
 T_AIRPORT = "https://kr.trip.com/airport-transfers/"
 T_CAR = "https://kr.trip.com/carhire/"
+T_KE_LIVE = "https://kr.trip.com/sale/w/mj1iqfayjdyq81fk/26winterbrandingke.html"
+T_KE_BIG = "https://kr.trip.com/sale/w/7bsvouppshokgud6/branding-flight-ke.html"
+T_WEEKLY_SEOUL = "https://kr.trip.com/sale/w/24649/2025weeklyhealingchance.html"
+T_JOSUN = "https://kr.trip.com/sale/w/rnih7exgozajsnqy/brand-hotel-josun.html"
+T_POOLVILLA = "https://kr.trip.com/sale/w/bkg4mdzlpsjehkzq/winter-heat-poolvilla.html"
 
 # --- 카드사별 코드 입력형 ---
 SHINHAN_CONDS = ["신한카드 전용 페이지 경유", "신한카드 회원 · 트립닷컴 회원", "USD 결제 한정", "다른 할인·트립코인 중복 불가", "예산 소진 시 조기 종료"]
@@ -262,12 +267,12 @@ SAMSUNG_CONDS = ["삼성카드 여행 내 트립닷컴 경유", "삼성 개인 �
 add(
     e(id="trip-samh3", ota="trip", group="bank", title="삼성카드 전 세계 호텔 3% 할인", code="SAMH3",
       company="삼성카드", cat="hotel", benefit="3% 할인 · 최대 10,000원", pct=3, cap_krw=10000, currency="KRW",
-      expiry="2026-12-31", url="https://kr.trip.com/sale/w/2433/samsungcard.html", calc=True,
-      conditions=SAMSUNG_CONDS + ["호텔 출발 기간 제한 없음", "일부 객실 제외"]),
+      expiry="2027-06-30", url="https://kr.trip.com/sale/w/2433/samsungcard.html", calc=True,
+      conditions=SAMSUNG_CONDS + ["호텔 예약 2027-06-30까지 · 출발 기간 제한 없음", "일부 객실 제외"]),
     e(id="trip-samf3", ota="trip", group="bank", title="삼성카드 전 세계 항공권 3% 할인", code="SAMF3",
       company="삼성카드", cat="flight", benefit="3% 할인 · 최대 12,000원", pct=3, cap_krw=12000, currency="KRW",
-      expiry="2026-12-31", url="https://kr.trip.com/sale/w/2433/samsungcard.html", calc=True,
-      conditions=SAMSUNG_CONDS + ["항공 출발 ~2027-12-31", "유류할증료·세금 제외 순수 운임 기준", "일부 노선 제외"]),
+      expiry="2027-06-30", url="https://kr.trip.com/sale/w/2433/samsungcard.html", calc=True,
+      conditions=SAMSUNG_CONDS + ["항공 예약 2027-06-30까지 · 항공 출발 ~2028-12-31", "유류할증료·세금 제외 순수 운임 기준", "일부 노선 제외"]),
 )
 KB_CONDS = ["KB국민카드 전용 링크 경유", "KB국민카드 회원 · 트립닷컴 회원", "USD 결제 한정", "ID당 최대 10회", "다른 할인·트립코인 중복 불가", "예산 소진 시 조기 종료"]
 add(
@@ -578,6 +583,78 @@ add(
       conditions=["마카오 호텔 · 선결제 호텔만", "20만 원 이상 (일부 객실 제외)", "트립닷컴 앱 전용 · 회원 ID당 1회", "체크인 2027-05-31까지"]),
 )
 
+# --- 2026-12-22 신규 확인: 대한항공 전노선 특가 라이브 · 서울 호텔 특가 · 조선호텔 브랜드위크 · 온수 풀빌라 ---
+KE_LIVE_CONDS = ["트립닷컴 앱(한국어 8.39.2 이상) 전용 · KRW 결제", "회원 ID당 1회 · 1개 주문당 1개 · 다른 할인 중복 불가", "수량 소진 시 조기 마감"]
+add(
+    e(id="trip-ke-live-flight50", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 대한항공 한국 출발 국제선 50% 선착순 라이브 쿠폰", badge="대한항공",
+      cat="flight", benefit="대한항공 한국 출발 국제선 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59 · 12/21 11:20 오픈", url=T_KE_LIVE, calc=True, featured=True, featured_rank=0,
+      note="12/21 11:00~12:00(KST) 사이 순차 오픈한 선착순 라이브 쿠폰입니다. 오픈 시각이 지나 수량이 소진되면 받을 수 없습니다.",
+      conditions=["2026-12-21 11:20(KST) 선착순 오픈", "대한항공 한국 출발 국제선 항공권", "탑승 2026-12-21~2027-08-31 (노선별 상이)"] + KE_LIVE_CONDS),
+    e(id="trip-ke-live-php50", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 항공+호텔 50% 선착순 라이브 쿠폰", badge="대한항공",
+      cat="package", benefit="대한항공 항공+호텔 50% · 최대 10만 원", pct=50, cap_krw=100000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59 · 12/21 11:30 오픈", url=T_KE_LIVE, calc=True,
+      note="12/21 11:00~12:00(KST) 사이 순차 오픈한 선착순 라이브 쿠폰입니다. 오픈 시각이 지나 수량이 소진되면 받을 수 없습니다.",
+      conditions=["2026-12-21 11:30(KST) 선착순 오픈", "대한항공 한국 출발 국제선 항공권+호텔", "탑승 2026-12-21~2027-08-31"] + KE_LIVE_CONDS),
+    e(id="trip-ke-live-hotel20", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 라이브 참여 호텔 20% 선착순 라이브 쿠폰", badge="대한항공",
+      cat="hotel", benefit="라이브 참여 호텔 20% · 최대 5만 원", pct=20, cap_krw=50000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59 · 12/21 11:40 오픈", url=T_KE_LIVE, calc=True,
+      note="12/21 11:00~12:00(KST) 사이 순차 오픈한 선착순 라이브 쿠폰입니다. 오픈 시각이 지나 수량이 소진되면 받을 수 없습니다.",
+      conditions=["2026-12-21 11:40(KST) 선착순 오픈", "라이브 참여 호텔 한정"] + KE_LIVE_CONDS),
+    e(id="trip-ke-live-esim", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 일본 eSIM 50% 선착순 라이브 쿠폰", badge="대한항공",
+      cat="all", benefit="일본 eSIM 50% · 최대 2,000원", pct=50, cap_krw=2000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59 · 12/21 11:10 오픈", regions=["japan"], url=T_KE_LIVE, calc=False,
+      conditions=["2026-12-21 11:10(KST) 선착순 오픈", "일본 eSIM 상품 한정"] + KE_LIVE_CONDS),
+    e(id="trip-ke-live-car", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 일본 렌터카 50% 선착순 라이브 쿠폰", badge="대한항공",
+      cat="car", benefit="일본 렌터카 50% · 최대 25,000원", pct=50, cap_krw=25000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59 · 12/21 11:10 오픈", regions=["japan"], url=T_KE_LIVE, calc=True,
+      conditions=["2026-12-21 11:10(KST) 선착순 오픈", "일본 렌터카 상품 한정"] + KE_LIVE_CONDS),
+)
+add(
+    e(id="trip-ke-live-flight10", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 대한항공 국제선 항공권 10% 쿠폰", badge="대한항공",
+      cat="flight", benefit="대한항공 한국 출발 국제선 10% · 최대 5만 원", pct=10, cap_krw=50000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59", url=T_KE_LIVE, calc=True,
+      conditions=["대한항공 한국 출발 국제선 항공권", "12/22~25 매일 발급되는 10% 쿠폰은 최대 20,000원 할인", "탑승 ~2027-08-31 · 일부 노선·운임 제외"] + KE_LIVE_CONDS),
+    e(id="trip-ke-live-flight8", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 대한항공 국제선 항공권 8% 쿠폰", badge="대한항공",
+      cat="flight", benefit="대한항공 한국 출발 국제선 8% · 최대 25,000원", pct=8, cap_krw=25000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59", url=T_KE_LIVE, calc=True,
+      conditions=["대한항공 한국 출발 국제선 항공권", "탑승 ~2027-08-31 · 일부 노선·운임 제외"] + KE_LIVE_CONDS),
+    e(id="trip-ke-live-hotel10", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 호텔 10% 쿠폰", badge="대한항공",
+      cat="hotel", benefit="호텔 10% · 최대 35,000원", pct=10, cap_krw=35000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59 · 예약 가능 2027-08-31까지", url=T_KE_LIVE, calc=True,
+      conditions=["호텔 예약", "일부 호텔·객실 요금제 제외"] + KE_LIVE_CONDS),
+    e(id="trip-ke-live-hotel20app", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 지정 호텔 20% 쿠폰", badge="대한항공",
+      cat="hotel", benefit="지정 호텔 20% · 최대 5만 원", pct=20, cap_krw=50000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59", regions=["japan"], url=T_KE_LIVE, calc=True,
+      conditions=["지정 호텔: 삿포로 뷰 호텔 오도리 파크 · 오리엔탈 호텔 교토 로쿠조", "일부 객실·요금제 제외"] + KE_LIVE_CONDS),
+    e(id="trip-ke-live-php10", ota="trip", group="coupon", kind="coupon", title="대한항공 라이브 — 항공+호텔 10% 쿠폰", badge="대한항공",
+      cat="package", benefit="항공+호텔 10% · 최대 5만 원", pct=10, cap_krw=50000, currency="KRW",
+      expiry="2026-12-27", expiry_text="쿠폰 유효 2026-12-27 23:59", url=T_KE_LIVE, calc=True,
+      conditions=["대한항공 항공+호텔 상품"] + KE_LIVE_CONDS),
+)
+add(
+    e(id="trip-seoul-weekly", ota="trip", group="coupon", kind="coupon", title="[위클리 숙박 대전] 서울 지역전 호텔 특가 — 최대 45%", badge="서울",
+      cat="hotel", benefit="서울 인기 호텔 최대 45% + 신규회원 첫 호텔 최대 13,000원", pct=45, currency="KRW",
+      expiry="2026-12-27", expiry_text="예약 2026-12-21~12-27 · 숙박 2026-12-21~2027-06-30", regions=["korea"], url=T_WEEKLY_SEOUL, calc=False, featured=True, featured_rank=0,
+      conditions=["서울 지역 호텔·리조트·게스트하우스·티켓", "트립닷컴 앱으로 접속해 프로모션 호텔 첫 예약·결제 시 쿠폰 적용", "숙박 2026-12-21~2027-06-30 (호텔별 상이)", "KRW 결제 · 선착순 조기 마감 가능"]),
+    e(id="trip-seoul-hotel10", ota="trip", group="coupon", kind="coupon", title="서울 호텔 특가 — 호텔 즉시 할인 최대 10% 할인코드", badge="서울",
+      cat="hotel", benefit="서울 호텔 즉시 할인 최대 10%", pct=10, currency="KRW",
+      expiry="2026-12-27", expiry_text="2026-12-21~12-27", regions=["korea"], url=T_WEEKLY_SEOUL, calc=True,
+      conditions=["트립닷컴 앱으로 접속해 서울 호텔 첫 예약·결제 시 쿠폰 적용", "KRW 결제 · 선착순 조기 마감 가능"]),
+    e(id="trip-josun-brandweek", ota="trip", group="coupon", kind="coupon", title="[호텔 브랜드 위크] 조선호텔앤리조트 — 최대 30%", badge="조선호텔",
+      cat="hotel", benefit="최대 30% + 20만 원 이상 구매 시 최대 3만 원 선착순 쿠폰", pct=30, currency="KRW",
+      expiry="2027-01-03", expiry_text="예약 2026-12-21~2027-01-03 · 숙박 2026-12-21~2027-04-30", regions=["korea"], url=T_JOSUN, calc=False, featured=True, featured_rank=0,
+      conditions=["조선호텔앤리조트 참여 호텔", "20만 원 이상 구매 시 최대 3만 원 선착순 쿠폰 (페이지 표기)", "수영장 추가 이용 특전 (페이지 표기)", "트립닷컴 앱으로 접속해 예약·결제 시 쿠폰 적용", "KRW 결제 · 숙박 2027-04-30까지(호텔별 상이)"]),
+    e(id="trip-winter-poolvilla", ota="trip", group="coupon", kind="coupon", title="겨울 인기 온수 풀빌라 특가전 — 최대 21%", badge="국내",
+      cat="hotel", benefit="전국 인기 펜션·온수 풀빌라 최대 21%", pct=21, currency="KRW",
+      expiry="2026-12-31", expiry_text="예약 2026-12-01~12-31 · 숙박 2026-12-01~2027-05-24", regions=["korea"], url=T_POOLVILLA, calc=False,
+      conditions=["전국 인기 펜션·온수 풀빌라", "숙박 2026-12-01~2027-05-24 (숙소별 상이)", "트립닷컴 앱으로 접속해 첫 예약·결제 시 쿠폰 적용", "KRW 결제"]),
+    e(id="trip-ke-big-sale", ota="trip", group="region", kind="coupon", title="[트립닷컴x대한항공] 국제선 인기 노선 빅세일", badge="대한항공",
+      cat="flight", benefit="대한항공 국제선 인기 노선 단독 특가 (히로시마·발리·멜버른 등)", currency="KRW",
+      expiry="2026-12-27", expiry_text="예약 2026-12-21~12-27 · 탑승 2026-12-21~2027-04-30", url=T_KE_BIG, calc=False,
+      conditions=["프로모션 페이지에 소개된 노선·상품 한정", "트립닷컴 웹·앱 · KRW 결제", "적용 탑승 2026-12-21~2027-04-30", "한정 수량 선착순"]),
+)
+
 CURRENT_OTA = "trip"
 add_expired(
     dict(code="KBVISAH20", title="KB국민 Visa 해외 호텔 20% 할인", benefit="20% 할인 · 최대 USD 100", status="발급 소진 (2026-12-18 20:00 확인)", url="https://kr.trip.com/sale/w/5921/visakb.html", note="예약 2026-11-10~12-31 예정이었으나 페이지에 '발급 소진' 표시"),
@@ -600,10 +677,6 @@ add(
       cat="insurance", benefit="50% 할인 · 최대 KRW 6,300", pct=50, cap_krw=6300, min_krw=10500, currency="ANY",
       expiry="2026-12-31", url=K_DEALS, calc=True, featured=True, featured_rank=16,
       conditions=["여행자 보험 상품 한정", "KRW 10,500 이상 결제", "선착순 · 다른 쿠폰과 중복 불가", "취소·환불 시 쿠폰 반환 없음"]),
-    e(id="klook-protect2026", ota="klook", group="common", title="클룩 여행 보험 35% 할인", code="PROTECT2026",
-      cat="insurance", benefit="35% 할인 · 최대 USD 5", pct=35, cap_usd=5, currency="ANY",
-      expiry="2026-12-31", url=K_DEALS, calc=True,
-      conditions=["'나중에 결제'(Pay later) 예약 불가", "선착순 · 1회용"]),
     e(id="klook-protectkr26", ota="klook", group="common", title="클룩 여행 보험 30% 할인", code="PROTECTKR26",
       cat="insurance", benefit="30% 할인 · 최대 KRW 2,200", pct=30, cap_krw=2200, currency="ANY",
       expiry="2026-12-31", url=K_DEALS, calc=True,
@@ -721,14 +794,6 @@ add(
 )
 
 add(
-    e(id="klook-ussbtsb1g1", ota="klook", group="singapore", title="유니버설 스튜디오 싱가포르 1+1 (1개 구매 시 1개 무료)", code="USSBTSB1G1",
-      cat="activity", benefit="1+1 (1개 구매 시 1개 무료)", currency="ANY",
-      expiry="2026-12-21", expiry_text="2026-12-21 23:59", regions=["singapore"], url=K_DEALS + "?coureg=1015", calc=False,
-      conditions=["2026-12-17 시작 · 선착순", "USS 입장권 한정"]),
-    e(id="klook-ussbts30", ota="klook", group="singapore", title="유니버설 스튜디오 싱가포르 30% 할인", code="USSBTS30",
-      cat="activity", benefit="30% 할인", pct=30, currency="ANY",
-      expiry="2026-12-21", expiry_text="2026-12-21 23:59", regions=["singapore"], url=K_DEALS + "?coureg=1015", calc=False,
-      conditions=["2026-12-17 시작", "USS 입장권 한정"]),
     e(id="klook-yearendsgatt5", ota="klook", group="singapore", title="싱가포르 엄선 어트랙션 5% 할인", code="YEARENDSGATT5",
       cat="activity", benefit="5% 할인 · 최대 KRW 4,038", pct=5, cap_krw=4038, currency="ANY",
       expiry="2026-12-31", regions=["singapore"], url=K_DEALS + "?coureg=1015", calc=True,
@@ -911,6 +976,9 @@ add(
 
 CURRENT_OTA = "klook"
 add_expired(
+    dict(code="USSBTSB1G1", title="유니버설 스튜디오 싱가포르 1+1 (1개 구매 시 1개 무료)", benefit="1+1 (1개 구매 시 1개 무료)", status="만료 (2026-12-22 00:59 KST)", url=K_DEALS + "?coureg=1015", note="12/22 쿠폰센터 싱가포르 탭에서 내려감 · 전용 프로그램 페이지도 빈 페이지로 로드"),
+    dict(code="USSBTS30", title="유니버설 스튜디오 싱가포르 30% 할인", benefit="30% 할인", status="만료 (2026-12-22 00:59 KST)", url=K_DEALS + "?coureg=1015", note="12/22 쿠폰센터 싱가포르 탭에서 내려감"),
+    dict(code="PROTECT2026", title="클룩 여행 보험 35% 할인", benefit="35% 할인 · 최대 USD 5", status="공식 쿠폰센터 12개 지역 탭 모두 미노출 (2026-12-22 확인)", url=K_DEALS, note="종료 또는 상품 교체로 추정 · 12/22 웹 쿠폰센터에서 내려감"),
     dict(code="클룩할인262000", title="전 상품 5만 원 이상 2,000원 할인 (제3자 언급)", benefit="2,000원 할인", status="공식 확인 불가 — 쿠폰센터 8개 지역 목록에 미노출", url=K_DEALS, note="제휴·숨은 페이지 전용으로 추정"),
     dict(code="클룩할인263000", title="전 상품 10만 원 이상 3,000원 할인 (제3자 언급)", benefit="3,000원 할인", status="공식 확인 불가 — 쿠폰센터 8개 지역 목록에 미노출", url=K_DEALS, note="제휴·숨은 페이지 전용으로 추정"),
     dict(code="클룩할인267000", title="전 상품 20만 원 이상 7,000원 할인 (제3자 언급)", benefit="7,000원 할인", status="공식 확인 불가 — 쿠폰센터 8개 지역 목록에 미노출", url=K_DEALS, note="제휴·숨은 페이지 전용으로 추정"),
@@ -921,7 +989,7 @@ add_expired(
     dict(code="TNA2026JPKRWINTER15OFF", title="일본·한국 겨울 투어 15% (최대 USD 10) — 제3자 언급", benefit="15% 할인 · 최대 USD 10", status="공식 확인 불가", url=K_DEALS, note="쿠폰센터 공개 목록에 미노출"),
     dict(code="YEARENDIDATT5", title="인도네시아(트랜스 스튜디오 발리) 5% — 제3자 언급", benefit="5% 할인", status="공식 확인 불가 — 인도네시아 탭 미제공", url=K_DEALS, note="클룩 쿠폰센터에 인도네시아·태국·필리핀 탭 없음"),
     dict(code="YEARENDTHATT5", title="태국 연말 지정 입장권 5% — 제3자 언급", benefit="5% 할인", status="공식 확인 불가 — 태국 탭 미제공", url=K_DEALS, note="클룩 쿠폰센터에 태국 탭 없음"),
-    dict(code="WORRYOFF50", title="여행자보험 50% — 제3자 언급", benefit="50% 할인", status="공식 확인 불가", url=K_DEALS, note="공식 보험 코드는 KRYEAREND50·PROTECT2026·PROTECTKR26"),
+    dict(code="WORRYOFF50", title="여행자보험 50% — 제3자 언급", benefit="50% 할인", status="공식 확인 불가", url=K_DEALS, note="공식 보험 코드는 KRYEAREND50·PROTECTKR26 (PROTECT2026은 12/22 쿠폰센터에서 내려감)"),
     dict(code="KKP4000", title="카카오페이 4,000원 (20만 원 이상) — 제3자 언급", benefit="4,000원 할인", status="공식 확인 불가", url=K_DEALS, note="쿠폰센터 공개 목록에 미노출"),
     dict(code="WRVISA3010", title="우리-Visa 클룩 20% 즉시할인 (최대 USD 30) — 카드사 공식 페이지 캐시 인용", benefit="20% 할인 · 최대 USD 30", status="원문 카드사 페이지 직접 확인 못함 — 참고용", url=K_DEALS, note="제3자 정리 인용. 카드사 공식 페이지에서 최종 확인 필요"),
     dict(code="HNCNBUSDL20 / HNCNATT20", title="하나카드 트래블로그 체크 유니온페이 — 중국 테마파크·어트랙션 20%", benefit="20% 할인 · 최대 USD 30", status="공식 확인 불가 (제3자 집계)", url=K_DEALS, note="클룩 쿠폰센터 미노출"),
@@ -1099,6 +1167,32 @@ for i, (card, url, src, vlevel, extra) in enumerate(AG_CARDS):
           calc=True, featured=(i == 0), featured_rank=12 if i == 0 else 50,
           conditions=AG_CONDS + extra + (["카드사 공식 이벤트 페이지 확인"] if vlevel == "official" else ["카드사 이벤트 안내 전문을 인용한 간접 확인 — 결제 전 카드사 페이지에서 최종 확인"])))
 
+# 2026-12-22 아고다 자체 「오늘의 특별 혜택」 페이지 (버튼 수령형 쿠폰 2종 + 특가 캠페인)
+AG_DEALS = "https://www.agoda.com/ko-kr/deals"
+AG_DEAL_CONDS = ["아고다 '오늘의 특별 혜택' 페이지에서 진행", "코드 입력형이 아닌 버튼·링크 적용 방식", "회원·지역·시점에 따라 보이는 쿠폰·캠페인이 다를 수 있음"]
+add(
+    e(id="agoda-coupon-40k", ota="agoda", group="deal", title="오늘의 특별 혜택 — 숙소 최대 ₩40,000 할인 쿠폰 (버튼 수령형)", code=None,
+      cat="hotel", benefit="숙소 최대 ₩40,000 할인", fixed_krw=40000, currency="ANY", expiry=None,
+      expiry_text="페이지 표시 '3일 후 만료' (2026-12-22 확인 시점)", url=AG_DEALS, calc=False,
+      conditions=AG_DEAL_CONDS + ["'할인 쿠폰 적용하기' 버튼으로 적용", "페이지에 코드 문자열 미노출 — 계정·지역별 개인화 가능"]),
+    e(id="agoda-coupon-60k", ota="agoda", group="deal", title="오늘의 특별 혜택 — 숙소 최대 ₩60,000 할인 쿠폰 (버튼 수령형)", code=None,
+      cat="hotel", benefit="숙소 최대 ₩60,000 할인 · 최소 예약 금액 ₩138,200", fixed_krw=60000, min_krw=138200, currency="ANY", expiry=None,
+      expiry_text="페이지 표시 '3일 후 만료' (2026-12-22 확인 시점)", url=AG_DEALS, calc=False,
+      conditions=AG_DEAL_CONDS + ["'할인 쿠폰 적용하기' 버튼으로 적용", "최소 예약 금액 ₩138,200", "페이지에 코드 문자열 미노출 — 계정·지역별 개인화 가능"]),
+    e(id="agoda-deal-15", ota="agoda", group="deal", kind="auto", title="기간 한정 요금 할인 — 최대 15% 할인", code=None,
+      cat="hotel", benefit="최대 15% 할인", pct=15, currency="ANY", expiry=None, expiry_text="페이지 표기 별도 종료일 없음",
+      url=AG_DEALS, calc=False,
+      conditions=["'지금 적용하기'로 아고다 기간 한정 특가 요금 적용", "일부 숙소·객실 제외"]),
+    e(id="agoda-deal-domestic", ota="agoda", group="deal", kind="auto", title="국내 숙소 특가 — 최대 25% 할인", code=None,
+      cat="hotel", benefit="국내 호텔·리조트 최대 25% 할인", pct=25, currency="ANY", expiry=None, expiry_text="페이지 표기 별도 종료일 없음",
+      regions=["korea"], url=AG_DEALS, calc=False,
+      conditions=["국내 호텔·리조트 대상", "일부 숙소·객실 제외"]),
+    e(id="agoda-deal-intl", ota="agoda", group="deal", kind="auto", title="해외 여행 특가 상품 — 최대 30% 할인", code=None,
+      cat="hotel", benefit="해외 호텔·리조트 최대 30% 할인", pct=30, currency="ANY", expiry=None, expiry_text="페이지 표기 별도 종료일 없음",
+      url=AG_DEALS, calc=False,
+      conditions=["해외 호텔·리조트 대상", "일부 숙소·객실 제외"]),
+)
+
 CURRENT_OTA = "agoda"
 add_expired(
     dict(code=None, title="아고다 2026년 1~9월 이전 배너/지역 (중국·이탈리아 10%)", benefit="10%", status="구형 — 2026-10-01부터 대상 지역 변경", url="https://www.agoda.com/ko-kr/", note="2026-09분까지 10% 지역은 태국·중국·이탈리아였음 → 현재는 태국·미국·말레이시아"),
@@ -1120,6 +1214,15 @@ add(
       expiry="2026-12-31", expiry_text="예약 ~2026-12-31 · 투숙 ~2027-01-05",
       url=BK_EVT, source_url=BK_EVT, calc=True, featured=True, featured_rank=13,
       conditions=["KB국민 Visa 개인 신용카드(KB국민 기업·비씨 제외)", "KB국민카드 공식 이벤트 페이지의 전용 '바로가기' 경유 예약·결제만", "부킹닷컴 앱 예약 제외", "'캐시백 배지' 숙소만 · 카드 결제 불가 숙소 제외", "취소·노쇼 제외 · GMT 기준", "체크아웃 후 64일 이후 Wallet 포인트 지급(계정 등록 이메일 사용)", "최대 €200 상당(약 31만 원 환산 기준)"]),
+)
+BK_DEALS = "https://www.booking.com/dealspage.ko.html"
+add(
+    e(id="booking-yearend", ota="booking", group="deal", kind="auto", title="연말맞이 특가 — 최소 15% 할인", code=None,
+      cat="hotel", benefit="최소 15% 이상 할인 (세금·기타 비용 제외 요금 기준)", pct=15, currency="ANY",
+      expiry="2027-01-07", expiry_text="예약 2026-09-03~2027-01-07 · 숙박 2026-10-01~2027-01-07",
+      url=BK_DEALS, calc=False,
+      note="할인율은 상품에 따라 더 높을 수 있으며, 세금 및 기타 비용을 제외한 요금에만 적용됩니다.",
+      conditions=["부킹닷컴 '연말맞이 특가' 참여 숙소", "예약 2026-09-03~2027-01-07 · 숙박 2026-10-01~2027-01-07", "숙소별 할인율 상이 (최소 15%)", "요금제별 무료 취소 기한은 예약 화면에서 확인"]),
 )
 CURRENT_OTA = "booking"
 add_expired(
@@ -1146,7 +1249,7 @@ COMPARISON = {
             ["Visa", "6% (VISAHOTEL06)", "3% (VISAF3)", "4% (VISATOUR4)", "USD", "~2027-12-31"],
             ["우리카드", "6% (WOORICARD06)", "3% (WOORICARD03)", "4% 최대 $25 (WOORICARDTNT4)", "호텔 모든 통화<br>항공·액티비티 USD", "~2027-06-30"],
             ["BC카드", "7% (BCTRIP7)<br>6% (BCTRIP6)", "3% (BCTRIP3)", "3% (BCACTIVITY3)", "KRW", "~2027-12-31<br>(BCTRIP7은 12-31)"],
-            ["삼성카드", "3% 최대 1만 원 (SAMH3)", "3% 최대 1.2만 원 (SAMF3)", "5% (코드 문자열 미표시)", "KRW", "~2026-12-31"],
+            ["삼성카드", "3% 최대 1만 원 (SAMH3)", "3% 최대 1.2만 원 (SAMF3)", "5% (코드 문자열 미표시)", "KRW", "~2027-06-30"],
         ],
     },
     "klook": {
@@ -1289,7 +1392,7 @@ GUIDES = {
             ("즉시 할인이 아닌 페이백", "결제 시 바로 깎이는 방식이 아니라 월렛포인트로 돌려받는 방식입니다."),
             ("취소·노쇼 제외", "취소하거나 노쇼한 예약은 대상에서 제외됩니다."),
             ("최대 €200 상당", "혜택 한도는 최대 €200 상당(약 31만 원 환산 기준)입니다."),
-            ("공식 확인 1건", "2026-12-18 기준 공식 확인된 부킹닷컴 카드 제휴는 KB국민 Visa 10% 페이백 1건입니다."),
+            ("공식 확인 1건", "2026-12-22 기준 공식 확인된 부킹닷컴 카드 제휴는 KB국민 Visa 10% 페이백 1건이며, 별도로 자체 연말맞이 특가(최소 15%)가 진행 중입니다."),
         ],
     },
 }
@@ -1300,7 +1403,7 @@ FAQS = {
         ("코드를 입력했는데 적용되지 않아요.", "① 결제 통화가 코드 조건(USD/KRW)과 맞는지, ② 카드사 전용 페이지를 경유했는지, ③ 앱 전용 쿠폰인지, ④ 최소 결제 금액·제외 상품에 해당하지 않는지 확인하세요. 예산이 소진된 코드는 조기 종료될 수 있습니다."),
         ("카드사 할인코드와 다른 쿠폰을 함께 쓸 수 있나요?", "대부분 쿠폰 1개 주문당 1개만 사용할 수 있고, 트립코인·다른 할인코드와 중복되지 않습니다."),
         ("할인받은 예약을 취소하면 할인도 돌아오나요?", "취소 시 할인액은 환불되지 않고, 코드는 계정으로 재발행됩니다. 예약을 변경하면 코드는 무효가 됩니다."),
-        ("12월 20일에 끝나는 쿠폰은 무엇인가요?", "국내 여행 특가 라이브 쿠폰(국내선 항공 50%, 국내 호텔 10% 등)이 2026-12-20 23:59에 모두 종료됩니다. 마카오 쿠폰은 12-26, 트립타임·시크릿 쿠폰·TRIPFLIGHT26KR 등은 12-31에 종료됩니다."),
+        ("12월 20일 이후 끝난 쿠폰은 무엇인가요?", "국내 여행 특가 라이브 쿠폰(국내선 항공 50%, 국내 호텔 10% 등)은 2026-12-20 23:59에 종료됐고, 클룩 USS 1+1·30%는 12-22 00:59(KST)에 만료됐습니다. 클룩 여행보험 PROTECT2026은 12/22 쿠폰센터에서 내려갔습니다. 지금도 마카오 쿠폰은 12-26, 트립타임·시크릿 쿠폰·TRIPFLIGHT26KR 등은 12-31에 종료됩니다."),
         ("표에 없는 외부 블로그의 코드는 쓸 수 있나요?", "공식 페이지에서 원문을 확인하지 못한 코드(예: TRIPH5, LPF3)는 이 페이지에 유효 코드로 싣지 않고 아래 '지난 혜택'에만 기록했습니다. 공식 페이지에서 확인되지 않은 코드는 적용을 보장할 수 없습니다."),
     ],
     "klook": [
@@ -1308,7 +1411,7 @@ FAQS = {
         ("카드사 쿠폰 코드가 적용되지 않아요.", "대부분 <strong>USD 결제 전용</strong>이고 '나중에 결제' 예약은 불가합니다. 해당 카드 소지자 본인만 쓸 수 있고 계정당 1회입니다."),
         ("쿠폰 코드를 여러 개 중복 적용할 수 있나요?", "다른 쿠폰코드와 함께 사용할 수 있지만, 타 결제 쿠폰과는 중복할 수 없습니다. 취득한 쿠폰은 계정당 1회 사용이 일반적입니다."),
         ("만료 시각이 한국 시간과 다른 것 같아요.", "클룩 쿠폰은 홍콩시간(HKT) 23:59 기준이 많아 한국 시간(KST)으로 다음 날 00:59로 표시될 수 있습니다."),
-        ("발리·태국 전용 할인코드는 없나요?", "2026-12-18 기준 클룩 쿠폰센터 공개 탭(일본·대한민국·베트남·대만·싱가포르·말레이시아·중국·홍콩/마카오)에 인도네시아·태국 탭이 없습니다. 전용 코드를 확인할 수 없어 유효 코드로 싣지 않았고, 대신 공통 코드·카드 쿠폰을 안내합니다."),
+        ("발리·태국 전용 할인코드는 없나요?", "2026-12-22 기준 클룩 쿠폰센터 공개 탭(일본·대한민국·베트남·대만·싱가포르·말레이시아·중국·홍콩/마카오)에 인도네시아·태국 탭이 없습니다. 전용 코드를 확인할 수 없어 유효 코드로 싣지 않았고, 대신 공통 코드·카드 쿠폰을 안내합니다."),
         ("결제를 취소하면 쿠폰이 돌아오나요?", "취소·환불 시 쿠폰은 반환되지 않습니다."),
     ],
     "kkday": [
@@ -1323,11 +1426,11 @@ FAQS = {
         ("어떤 지역이 10% 할인인가요?", "태국·미국·말레이시아 숙소가 10%, 그 외 지역은 7%입니다."),
         ("숙소에서 현장 결제해도 되나요?", "'숙소에서 요금 결제' 객실은 할인 대상에서 제외됩니다. 선결제(지금 결제)만 가능합니다."),
         ("세금에도 할인이 붙나요?", "아니요. 세금·봉사료·추가요금을 뺀 객실 요금에만 할인이 적용됩니다."),
-        ("삼성카드 아고다 할인은 없나요?", "2026-09분까지 운영됐으나 2026-12-18 기준 공식 페이지에서 확인할 수 없어 싣지 않았습니다."),
+        ("삼성카드 아고다 할인은 없나요?", "2026-09분까지 운영됐으나 2026-12-22 기준 공식 페이지에서 확인할 수 없어 싣지 않았습니다."),
         ("카드사 할인은 중복되나요?", "다른 할인(아고다 할인코드·간편결제 등)과 중복되지 않으며 예약 후 소급 적용도 불가합니다."),
     ],
     "booking": [
-        ("부킹닷컴은 할인코드가 없나요?", "2026-12-18 기준 공식 확인된 혜택은 KB국민 Visa 개인 신용카드의 <strong>월렛포인트 10% 페이백</strong> 1건입니다. 할인코드 입력 방식이 아닙니다."),
+        ("부킹닷컴은 할인코드가 없나요?", "2026-12-22 기준 공식 확인된 카드 혜택은 KB국민 Visa 개인 신용카드의 <strong>월렛포인트 10% 페이백</strong> 1건이고, 별도로 부킹닷컴 자체 <strong>연말맞이 특가</strong>(최소 15% 할인, 예약·숙박 2027-01-07까지)가 진행 중입니다. 둘 다 할인코드 입력 방식은 아닙니다."),
         ("포인트는 언제 지급되나요?", "체크아웃 후 <strong>64일 이후</strong> 계정 등록 이메일로 부킹닷컴 Wallet 포인트가 지급됩니다."),
         ("부킹닷컴 앱으로 예약해도 되나요?", "앱 예약은 제외됩니다. KB국민카드 공식 이벤트 페이지의 전용 '바로가기'를 통해 예약·결제해야 합니다."),
         ("어떤 숙소가 대상인가요?", "'캐시백 배지'가 붙은 숙소만 대상이고, 카드 결제가 불가한 숙소·취소·노쇼 예약은 제외됩니다."),
@@ -1340,7 +1443,7 @@ VERIFY_PRINCIPLES = [
     ("공식 페이지만", "kr.trip.com, klook.com 쿠폰센터, kkday.com 쿠폰팩·공식 블로그, 카드사 공식 이벤트 페이지 등 공개된 공식 화면에서 직접 확인한 내용만 싣습니다."),
     ("만료·미확인은 분리", "만료·소진·공식 확인 불가 코드는 'EXPIRED · 지난 혜택'으로 내리고 복사 버튼을 없앴습니다. 낚시성 코드로 유입을 만들지 않습니다."),
     ("숨은 조건 100% 공개", "결제 통화(KRW/USD), 최소 결제금액, 최대 할인 한도, 제외 상품, 1인 1회 제한까지 카드마다 그대로 표시합니다."),
-    ("확인 시각 기록", "모든 코드 카드에 마지막 확인 시각(2026-12-18 KST)을 남깁니다. 선착순·예산 소진 시 조기 종료될 수 있음을 함께 안내합니다."),
+    ("확인 시각 기록", "모든 코드 카드에 마지막 확인 시각(2026-12-22 KST)을 남깁니다. 선착순·예산 소진 시 조기 종료될 수 있음을 함께 안내합니다."),
 ]
 
 # =====================================================================
@@ -1503,34 +1606,34 @@ add(
                   "해외 배송 상품만(K-VENUE 국내 발송·원화 상품 제외)", "간편결제(카카오페이·네이버페이·토스페이) 제외",
                   "알리 ID당 1회 · 선착순 한도 소진 시 조기 종료"]),
 )
-add_upcoming(
-    e(id="ali-kipp04", ota="aliexpress", group="upcoming", kind="code", title="12월 브랜드 특가전 — USD 4 할인코드", code="KIPP04",
+add(
+    e(id="ali-kipp04", ota="aliexpress", group="promo", kind="code", title="12월 브랜드 특가전 — USD 4 할인코드", code="KIPP04",
       cat="all", benefit="USD 4 할인 · USD 34 이상", fixed_usd=4, min_usd=34, currency="USD",
-      expiry="2026-12-23", expiry_text="2026-12-21 00:00~12-23 23:59 (시작 예정)", url=ALI_BRANDDAY, badge="12/21 시작",
+      expiry="2026-12-23", expiry_text="2026-12-21 00:00~12-23 23:59", url=ALI_BRANDDAY, badge="진행 중",
       conditions=["브랜드 특가전 상품 전용 · 일부 상품 적용 불가", "알리 계정당 1회 · 선착순",
                   "알리 공식 계정 안내 글(12/18) 확인 — '뽐뿌 전용/클리앙 전용 할인코드'로 명시"]),
-    e(id="ali-kipp07", ota="aliexpress", group="upcoming", kind="code", title="12월 브랜드 특가전 — USD 7 할인코드", code="KIPP07",
+    e(id="ali-kipp07", ota="aliexpress", group="promo", kind="code", title="12월 브랜드 특가전 — USD 7 할인코드", code="KIPP07",
       cat="all", benefit="USD 7 할인 · USD 68 이상", fixed_usd=7, min_usd=68, currency="USD",
-      expiry="2026-12-23", expiry_text="2026-12-21 00:00~12-23 23:59 (시작 예정)", url=ALI_BRANDDAY, badge="12/21 시작",
+      expiry="2026-12-23", expiry_text="2026-12-21 00:00~12-23 23:59", url=ALI_BRANDDAY, badge="진행 중",
       conditions=["브랜드 특가전 상품 전용 · 일부 상품 적용 불가", "알리 계정당 1회 · 선착순",
                   "알리 공식 계정 안내 글(12/18) 확인 — '뽐뿌 전용/클리앙 전용 할인코드'로 명시"]),
-    e(id="ali-kipp13", ota="aliexpress", group="upcoming", kind="code", title="12월 브랜드 특가전 — USD 13 할인코드", code="KIPP13",
+    e(id="ali-kipp13", ota="aliexpress", group="promo", kind="code", title="12월 브랜드 특가전 — USD 13 할인코드", code="KIPP13",
       cat="all", benefit="USD 13 할인 · USD 123 이상", fixed_usd=13, min_usd=123, currency="USD",
-      expiry="2026-12-23", expiry_text="2026-12-21 00:00~12-23 23:59 (시작 예정)", url=ALI_BRANDDAY, badge="12/21 시작",
+      expiry="2026-12-23", expiry_text="2026-12-21 00:00~12-23 23:59", url=ALI_BRANDDAY, badge="진행 중",
       conditions=["브랜드 특가전 상품 전용 · 일부 상품 적용 불가", "알리 계정당 1회 · 선착순",
                   "알리 공식 계정 안내 글(12/18) 확인 — '뽐뿌 전용/클리앙 전용 할인코드'로 명시"]),
-    e(id="ali-kipp27", ota="aliexpress", group="upcoming", kind="code", title="12월 브랜드 특가전 — USD 27 할인코드", code="KIPP27",
+    e(id="ali-kipp27", ota="aliexpress", group="promo", kind="code", title="12월 브랜드 특가전 — USD 27 할인코드", code="KIPP27",
       cat="all", benefit="USD 27 할인 · USD 255 이상", fixed_usd=27, min_usd=255, currency="USD",
-      expiry="2026-12-23", expiry_text="2026-12-21 00:00~12-23 23:59 (시작 예정)", url=ALI_BRANDDAY, badge="12/21 시작",
+      expiry="2026-12-23", expiry_text="2026-12-21 00:00~12-23 23:59", url=ALI_BRANDDAY, badge="진행 중",
       conditions=["브랜드 특가전 상품 전용 · 일부 상품 적용 불가", "알리 계정당 1회 · 선착순",
                   "알리 공식 계정 안내 글(12/18) 확인 — '뽐뿌 전용/클리앙 전용 할인코드'로 명시"]),
-    e(id="ali-naverpay", ota="aliexpress", group="upcoming", kind="auto", title="네이버페이 머니카드 해외직구 USD 15 즉시할인", code=None,
+    e(id="ali-naverpay", ota="aliexpress", group="promo", kind="auto", title="네이버페이 머니카드 해외직구 USD 15 즉시할인", code=None,
       company="네이버페이", cat="all", benefit="USD 15 즉시할인 · USD 100 이상", fixed_usd=15, min_usd=100, currency="USD",
-      expiry="2026-12-31", expiry_text="2026-12-21 00:00~12-31 23:59 (시작 예정)", url=ALI_BRANDDAY, badge="12/21 시작",
+      expiry="2026-12-31", expiry_text="2026-12-21 00:00~12-31 23:59", url=ALI_BRANDDAY, badge="진행 중",
       conditions=["네이버페이 머니카드", "해외직구 상품 USD 100 이상", "2026-12-21~12-31 · 선착순", "해외 배송 상품 전용"]),
-    e(id="ali-pick", ota="aliexpress", group="upcoming", kind="coupon", title="알리's Pick — 남성 패션 3개 이상 구매 시 20% 추가 할인", code=None,
+    e(id="ali-pick", ota="aliexpress", group="promo", kind="coupon", title="알리's Pick — 남성 패션 3개 이상 구매 시 20% 추가 할인", code=None,
       cat="all", benefit="3개 이상 구매 시 20% 추가 할인 + 매일 16:00 $1 타임딜", pct=20, currency="ANY",
-      expiry="2026-12-28", expiry_text="2026-12-21~12-28 (시작 예정)", url=ALI_PICK, badge="12/21 시작",
+      expiry="2026-12-28", expiry_text="2026-12-21~12-28", url=ALI_PICK, badge="진행 중",
       conditions=["전문가·알리 추천 남성 패션 아이템", "3개 이상 구매 시 20% 추가 할인", "매일 16:00 $1 타임딜",
                   "별도 할인코드 없음 — 행사 페이지 참조", "알리 공식 계정 안내 글(12/18) 확인"]),
 )
@@ -1649,8 +1752,8 @@ GUIDES["aliexpress"] = {
 }
 FAQS["expedia"] = [
     ("익스피디아 할인코드는 어디에 입력하나요?", "결제 화면의 <strong>'쿠폰, 크레딧 또는 프로모션 코드 사용'</strong>에 코드를 입력하고 적용한 뒤, 할인 줄이 생긴 것을 확인하고 결제합니다. 결제 후 소급 적용은 불가합니다."),
-    ("누구나 쓸 수 있는 공식 공개 할인코드가 있나요?", "2026-12-18 기준 익스피디아 한국 사이트에 누구나 쓸 수 있는 공개 할인코드는 확인되지 않았습니다. 공식 확인된 것은 하나카드·Visa·NH농협 zgm.일본여행중 카드·삼성카드 등 <strong>카드·브랜드사 제휴 코드</strong>뿐입니다."),
-    ("자주 보이는 SHINHAN9·KBCARD9·HYUNDAI9 코드는 쓸 수 있나요?", "모두 제3자 쿠폰 정리 사이트에만 노출된 코드입니다. 2026-12-18 기준 신한카드·KB국민카드·현대카드 등 카드사 공식 이벤트 페이지에서 2026년 익스피디아 이벤트를 확인하지 못해 유효 코드로 싣지 않고 'EXPIRED · 지난 혜택'에만 기록했습니다."),
+    ("누구나 쓸 수 있는 공식 공개 할인코드가 있나요?", "2026-12-22 기준 익스피디아 한국 사이트에 누구나 쓸 수 있는 공개 할인코드는 확인되지 않았습니다. 공식 확인된 것은 하나카드·Visa·NH농협 zgm.일본여행중 카드·삼성카드 등 <strong>카드·브랜드사 제휴 코드</strong>뿐입니다."),
+    ("자주 보이는 SHINHAN9·KBCARD9·HYUNDAI9 코드는 쓸 수 있나요?", "모두 제3자 쿠폰 정리 사이트에만 노출된 코드입니다. 2026-12-22 기준 신한카드·KB국민카드·현대카드 등 카드사 공식 이벤트 페이지에서 2026년 익스피디아 이벤트를 확인하지 못해 유효 코드로 싣지 않고 'EXPIRED · 지난 혜택'에만 기록했습니다."),
     ("결제 통화와 수수료는 어떻게 되나요?", "USD 결제 시 카드 해외이용수수료가 붙을 수 있고, 원화 결제(DCC) 시 추가 수수료가 붙을 수 있습니다. 카드사 앱에서 해외원화결제 차단을 검토하세요."),
     ("할인받은 예약을 취소·변경하면 쿠폰이 돌아오나요?", "예약을 취소·변경하면 사용한 쿠폰은 재사용 불가인 경우가 많습니다. 카드사·이벤트별 약관을 확인하세요."),
 ]
