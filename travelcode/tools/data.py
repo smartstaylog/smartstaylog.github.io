@@ -649,7 +649,7 @@ add(
       cat="hotel", benefit="전국 인기 펜션·온수 풀빌라 최대 21%", pct=21, currency="KRW",
       expiry="2026-12-31", expiry_text="예약 2026-12-01~12-31 · 숙박 2026-12-01~2027-05-24", regions=["korea"], url=T_POOLVILLA, calc=False,
       conditions=["전국 인기 펜션·온수 풀빌라", "숙박 2026-12-01~2027-05-24 (숙소별 상이)", "트립닷컴 앱으로 접속해 첫 예약·결제 시 쿠폰 적용", "KRW 결제"]),
-    e(id="trip-ke-big-sale", ota="trip", group="region", kind="coupon", title="[트립닷컴x대한항공] 국제선 인기 노선 빅세일", badge="대한항공",
+    e(id="trip-ke-big-sale", ota="trip", group="coupon", kind="coupon", title="[트립닷컴x대한항공] 국제선 인기 노선 빅세일", badge="대한항공",
       cat="flight", benefit="대한항공 국제선 인기 노선 단독 특가 (히로시마·발리·멜버른 등)", currency="KRW",
       expiry="2026-12-27", expiry_text="예약 2026-12-21~12-27 · 탑승 2026-12-21~2027-04-30", url=T_KE_BIG, calc=False,
       conditions=["프로모션 페이지에 소개된 노선·상품 한정", "트립닷컴 웹·앱 · KRW 결제", "적용 탑승 2026-12-21~2027-04-30", "한정 수량 선착순"]),
