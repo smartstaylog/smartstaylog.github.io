@@ -34,8 +34,8 @@ TP_SCRIPT = """<script nowprocket data-noptimize="1" data-cfasync="false" data-w
 </script>"""
 
 BUILD_NOW = datetime.now(KST)
-REF_NOW = datetime(2026, 12, 28, 3, 40, tzinfo=KST)  # 기준 시각(데이터 확인일)
-ASOF = datetime(2026, 12, 28, 3, 40, tzinfo=KST)
+REF_NOW = datetime(2026, 12, 29, 3, 40, tzinfo=KST)  # 기준 시각(데이터 확인일)
+ASOF = datetime(2026, 12, 29, 3, 40, tzinfo=KST)
 
 CAT_LABELS = D.CAT_LABELS
 REGION_LABELS = D.REGION_LABELS
@@ -350,7 +350,7 @@ def specs_html(e):
     exp = expiry_kr(e)
     urgent_cls = ' class="is-urgent"' if is_urgent(e) else ""
     items.append(f'<li{urgent_cls}><b>만료</b> {esc(exp)}</li>')
-    items.append('<li><b>확인 시각</b> 2026-12-28 KST</li>')
+    items.append('<li><b>확인 시각</b> 2026-12-29 KST</li>')
     return '<ul class="code-specs">' + "".join(items) + "</ul>"
 
 
@@ -507,7 +507,7 @@ def footer_html(prefix):
     </div>
     <div class="disclosure">
       <strong>제휴 마케팅 고지</strong> — 트래블코드는 트립닷컴 파트너스와 Travelpayouts(클룩·KKday) 제휴 프로그램에 참여하고 있으며, 사이트 내 트립닷컴·클룩·KKday 링크에는 각 제휴 파라미터(트립닷컴 Allianceid·SID·trip_sub1, 클룩·KKday Travelpayouts 추적 파라미터)가 포함되어 있습니다. 이를 통해 예약이 완료되면 운영자가 일정 수수료를 받을 수 있으며, 이용자에게 추가 비용은 발생하지 않습니다. 아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스 링크는 현재 공식 페이지·카드사 이벤트 페이지로 연결되며, 향후 제휴 승인 시 별도 고지 후 제휴 링크로 교체될 수 있습니다. 본 사이트는 각 서비스의 공식 페이지에서 공개 확인한 정보를 정리한 독립 정보 포털이며, 상표는 각 소유자의 자산입니다. 최종 할인 적용 여부와 조건은 예약·결제 화면과 공식 약관이 기준입니다.
-      <div class="footer-copy">© 2026 트래블코드 (TravelCode) · 기준일 2026-12-28 KST · 모든 금액·기간은 확인 시점 기준이며 변경될 수 있습니다.</div>
+      <div class="footer-copy">© 2026 트래블코드 (TravelCode) · 기준일 2026-12-29 KST · 모든 금액·기간은 확인 시점 기준이며 변경될 수 있습니다.</div>
     </div>
   </div>
 </footer>'''
@@ -825,7 +825,7 @@ def home_page():
     }
     return html_page(
         "트래블코드 | 매일 검증된 여행 할인코드·쿠폰 포털",
-        "트립닷컴·클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스의 공식 페이지에서 2026년 12월 28일 직접 확인한 여행 할인코드와 쿠폰. 만료·낚시 쿠폰은 빼고, 통화·최소금액·한도 같은 숨은 조건까지 100% 공개했습니다. 결제 금액별 최대 할인 자동 계산기 포함.",
+        "트립닷컴·클룩·KKday·아고다·부킹닷컴·익스피디아·호텔스닷컴·알리익스프레스의 공식 페이지에서 2026년 12월 29일 직접 확인한 여행 할인코드와 쿠폰. 만료·낚시 쿠폰은 빼고, 통화·최소금액·한도 같은 숨은 조건까지 100% 공개했습니다. 결제 금액별 최대 할인 자동 계산기 포함.",
         "", body, "", "home", jsonld,
         alternates=[("ko", BASE_URL), ("en", EN_URL), ("x-default", BASE_URL)],
     )
@@ -835,7 +835,7 @@ OTA_GROUPS = {
     "trip": [
         ("bank", "코드 입력형 · 카드사별 할인코드", "카드사 전용 페이지를 경유해 결제 통화를 맞춘 뒤 코드를 입력합니다."),
         ("general", "코드 입력형 · 공통·신규회원·공항픽업·렌터카", "카드사와 무관하게 쓸 수 있는 코드와 파트너 페이지 코드입니다."),
-        ("coupon", "쿠폰 받기형 · 반값·제주항공 원데이·조선호텔·트립타임·신규회원", "고정 코드 없이 트립닷컴 앱·페이지에서 쿠폰을 받아 계정에 담는 방식입니다."),
+        ("coupon", "쿠폰 받기형 · 반값·진에어 원데이·트리니티항공 라이브·조선호텔·트립타임·신규회원", "고정 코드 없이 트립닷컴 앱·페이지에서 쿠폰을 받아 계정에 담는 방식입니다."),
         ("region", "쿠폰 받기형 · 지역별 프로모션", "일본·태국·베트남·인도네시아·중국·호주 등 지역 한정 쿠폰입니다."),
     ],
     "klook": [
@@ -855,13 +855,14 @@ OTA_GROUPS = {
         ("gift", "연말선물 · 도메스틱 할인코드", "공식 쿠폰팩 페이지에 노출된 연말선물·국내 여행 코드입니다."),
         ("blog", "이달의 여행지 · 인기 상품 할인코드 (공식 블로그)", "KKday Korea 공식 블로그 「[공식] 12월 할인코드 총정리」(2026-12-01) 기준입니다."),
         ("card", "카드사 · 간편결제 제휴", "코드 입력이 아닌 결제수단 선택·사전 등록 방식의 혜택입니다."),
+        ("deal", "공식 상품 페이지 특가 옵션 (코드 없음)", "KKday 공식 상품 페이지에서 확인된 신규 특가·옵션입니다. 코드 입력이 아닌 상품 옵션 선택 방식입니다."),
     ],
     "agoda": [
         ("card", "카드사 제휴 자동 할인 — 코드 입력 없음", "카드사 전용 아고다 페이지 → USD 결제 → '프로모션 상품' 객실 선결제 시 카드 번호 입력만으로 즉시 할인됩니다."),
         ("deal", "아고다 자체 쿠폰·캠페인 (버튼 수령형)", "아고다 '오늘의 특별 혜택' 페이지에서 진행하는 자체 쿠폰과 특가입니다. 코드 입력이 아니라 버튼·링크로 적용합니다."),
     ],
     "booking": [
-        ("card", "공식 확인 카드 제휴 — 2026-12-28 기준 1건", "부킹닷컴은 할인코드 입력 방식이 아닌 전용 페이지 경유 + 월렛포인트 페이백 방식입니다."),
+        ("card", "공식 확인 카드 제휴 — 2026-12-29 기준 1건", "부킹닷컴은 할인코드 입력 방식이 아닌 전용 페이지 경유 + 월렛포인트 페이백 방식입니다."),
         ("deal", "부킹닷컴 자체 프로모션 (코드 없음)", "부킹닷컴 공식 특가 페이지에서 진행하는 자체 할인입니다. 별도 코드 입력 없이 해당 페이지의 숙소를 예약하면 할인이 붙습니다."),
     ],
     "expedia": [
@@ -871,8 +872,8 @@ OTA_GROUPS = {
         ("card", "카드사 제휴 즉시할인 코드 — 공식 확인", "카드사 공식 이벤트 페이지에서 확인한 코드입니다. 모두 '지금 결제' 선결제 · 호텔 단독 예약이 조건이고, 앱 예약이 불가한 코드가 많습니다."),
     ],
     "aliexpress": [
-        ("card", "지금 바로 사용 가능한 카드 즉시할인", "2026-12-28 기준 바로 적용할 수 있는 혜택입니다. 해외 배송 상품 + USD 결제 + 대상 카드 직접 결제 조건입니다."),
-        ("promo", "12월 알급날 · 알리's Pick (12/24~)", "12월 24일 00:00(KST)에 시작해 12/28 23:59까지 진행됩니다(앱 알급날 페이지 스페셜 쿠폰 4종 받기형 · 금액은 제3자 집계 기준·공식 페이지 미확인 · 코드 문자열 미노출). 알리's Pick은 12/28까지, 12월 브랜드 특가전 코드는 12/23 23:59 마감 후 EXPIRED로 옮겼습니다."),
+        ("card", "지금 바로 사용 가능한 카드 즉시할인", "2026-12-29 기준 바로 적용할 수 있는 혜택입니다. 해외 배송 상품 + USD 결제 + 대상 카드 직접 결제 조건입니다."),
+        ("promo", "12월 31일까지 결제 혜택 (D-2 · 코드 없음)", "12월 31일 23:59까지 남은 결제 혜택입니다(롯데 Visa 해외직구 USD 30 · 네이버페이 머니카드 USD 15 · 토스페이 Brand+). 12월 알급날과 알리's Pick은 12/28 23:59로 종료해 EXPIRED로 옮겼습니다."),
     ],
 }
 
@@ -1026,7 +1027,7 @@ def ota_page(ota_key):
     <div class="summary-bar" role="group" aria-label="쿠폰 현황 요약">
       <div class="summary-box"><p class="summary-label">사용 가능</p><p class="summary-value">{total}개</p><div class="summary-note">공식 페이지 확인 코드·쿠폰{(" · 12/21 예정 " + str(len(upcoming)) + "개") if upcoming else ""}</div></div>
       <div class="summary-box is-accent"><p class="summary-label">최대 할인</p><p class="summary-value">{esc(o["max_discount"])}</p><div class="summary-note">{esc(o["max_discount_note"])}</div></div>
-      <div class="summary-box"><p class="summary-label">마지막 확인</p><p class="summary-value"><span class="inline-dot" aria-hidden="true"></span>{esc(ago)}</p><div class="summary-note">2026-12-28 KST · 공식 페이지 직접 확인</div></div>
+      <div class="summary-box"><p class="summary-label">마지막 확인</p><p class="summary-value"><span class="inline-dot" aria-hidden="true"></span>{esc(ago)}</p><div class="summary-note">2026-12-29 KST · 공식 페이지 직접 확인</div></div>
     </div>
     <div class="callout warn"><span class="callout-title">결제 전 꼭 확인하세요</span><p>{o["currency_callout"]}</p></div>
     {cta_row}
@@ -1040,7 +1041,7 @@ def ota_page(ota_key):
           <div>
             <p class="section-kicker">ACTIVE CODES</p>
             <h2 class="section-title">진행 중인 {esc(o["name"])} 할인코드 및 쿠폰</h2>
-            <p class="section-desc">2026-12-28 KST 공식 페이지에서 직접 확인 · 모든 카드에 통화·최소 결제·한도·만료·확인 시각을 표시합니다.</p>
+            <p class="section-desc">2026-12-29 KST 공식 페이지에서 직접 확인 · 모든 카드에 통화·최소 결제·한도·만료·확인 시각을 표시합니다.</p>
           </div>
         </div>
         {filter_html}
@@ -1064,7 +1065,7 @@ def ota_page(ota_key):
           <div>
             <p class="section-kicker">COMPARE</p>
             <h2 class="section-title">카드사별 최고 할인율 비교</h2>
-            <p class="section-desc">2026-12-28 공식 페이지 확인 기준 · 세부 조건은 위 코드 카드에서 확인하세요.</p>
+            <p class="section-desc">2026-12-29 공식 페이지 확인 기준 · 세부 조건은 위 코드 카드에서 확인하세요.</p>
           </div>
         </div>
         {comparison_html(ota_key)}
@@ -1159,7 +1160,7 @@ ABOUT_BODY = '''
     <div class="process">
       <div class="step-card"><span class="step-num">01</span><h3>수집</h3><p>공식 프로모션 페이지, 공식 쿠폰센터, 공식 블로그, 카드사 이벤트 페이지에서 후보를 모읍니다. 외부 블로그·커뮤니티 글은 후보를 찾는 단서로만 사용합니다.</p></div>
       <div class="step-card"><span class="step-num">02</span><h3>원문 확인</h3><p>아래 10개 항목을 공식 원문에서 직접 확인합니다. 확인되지 않은 항목은 추정하지 않고 '확인 불가·표기 없음'으로 남깁니다.</p></div>
-      <div class="step-card"><span class="step-num">03</span><h3>게시·표기</h3><p>확인된 항목만 게시하고 마지막 확인 시각(2026-12-28 KST)·공식 출처 링크·유효기간·확인 불가 항목을 함께 표시합니다. '사용 가능' 라벨은 최근 확인된 유효 룰에만 붙입니다.</p></div>
+      <div class="step-card"><span class="step-num">03</span><h3>게시·표기</h3><p>확인된 항목만 게시하고 마지막 확인 시각(2026-12-29 KST)·공식 출처 링크·유효기간·확인 불가 항목을 함께 표시합니다. '사용 가능' 라벨은 최근 확인된 유효 룰에만 붙입니다.</p></div>
       <div class="step-card"><span class="step-num">04</span><h3>모니터링·정리</h3><p>종료·소진·조건 변경이 확인되면 즉시 내리거나 수정합니다. 유효기간이 지나면 종료 처리하고, 이용자 제보는 공식 페이지에서 재확인해 반영합니다.</p></div>
     </div>
     <div class="story-card">
@@ -1204,7 +1205,7 @@ ABOUT_BODY = '''
       <div>
         <p class="section-kicker">COVERAGE</p>
         <h2 class="section-title">지금 다루는 여행 서비스</h2>
-        <p class="section-desc">2026-12-28 KST 공식 페이지 직접 확인 기준</p>
+        <p class="section-desc">2026-12-29 KST 공식 페이지 직접 확인 기준</p>
       </div>
     </div>
     <div class="about-ota-list">
@@ -1257,8 +1258,8 @@ NOT_FOUND_BODY = '''
 # cards → city × company links → 3-line tips → collapsed FAQ.
 # ----------------------------------------------------------------------------
 EN_URL = BASE_URL + "en/"
-EN_CHECKED = "2026-12-28"
-EN_CHECKED_LABEL = "28 Dec 2026 (KST)"
+EN_CHECKED = "2026-12-29"
+EN_CHECKED_LABEL = "29 Dec 2026 (KST)"
 
 EN_PLAT_LABEL = {"klook": "Klook", "kkday": "KKday", "trip": "Trip.com", "official": "Official"}
 EN_PLAT = {
@@ -1381,7 +1382,7 @@ def en_meta(bits):
 def en_code_card(code, num, unit, lbl, plat_cls, plat, region, title, url, btn_label, meta_bits):
     """Compact verified-code card (mirrors the Korean home 'recently verified' card)."""
     href = aff_en(url)
-    meta = '<span class="ok">✓ Checked 28 Dec 2026</span><span>·</span>' + en_meta(meta_bits)
+    meta = '<span class="ok">✓ Checked 29 Dec 2026</span><span>·</span>' + en_meta(meta_bits)
     return f'''<article class="feed-card en-code" id="code-{esc(code.lower())}">
   <div class="feed-badge"><span class="num">{esc(num)}</span><span class="unit">{esc(unit)}</span><span class="lbl">{esc(lbl)}</span></div>
   <div class="feed-body">
@@ -1411,7 +1412,7 @@ def en_city_card(name, ko, links):
 EN_FAQ = [
     (
         "Are these promo codes real?",
-        "Yes — each code was read on Klook, KKday or Trip.com's official English page on 28 Dec 2026 (KST). If a code does not apply, the limit is reached or the item is not eligible; the checkout page is final.",
+        "Yes — each code was read on Klook, KKday or Trip.com's official English page on 29 Dec 2026 (KST). If a code does not apply, the limit is reached or the item is not eligible; the checkout page is final.",
     ),
     (
         "Klook or KKday — which should I use for Korea?",
@@ -1449,7 +1450,7 @@ def en_header_html():
     </a>
     <nav class="main-nav" aria-label="Main">{links}</nav>
     <nav class="lang-switch" aria-label="Language"><a href="../index.html" hreflang="ko" lang="ko">KR</a><span class="is-active" aria-current="true">EN</span></nav>
-    <span class="header-badge"><span class="pulse" aria-hidden="true"></span>Checked 28 Dec 2026</span>
+    <span class="header-badge"><span class="pulse" aria-hidden="true"></span>Checked 29 Dec 2026</span>
   </div>
 </header>'''
 
@@ -1460,7 +1461,7 @@ def en_footer_html():
     <div class="footer-grid">
       <div>
         <div class="footer-brand"><img src="../assets/logo.svg" alt="" width="24" height="24"> TravelCode <span style="font-weight:600;font-size:12px;color:#7c8b9c">Korea deals</span></div>
-        <p class="footer-tagline">Verified Korea travel promo codes and official tour, ticket and transit links for visitors — checked 28 Dec 2026 (KST).</p>
+        <p class="footer-tagline">Verified Korea travel promo codes and official tour, ticket and transit links for visitors — checked 29 Dec 2026 (KST).</p>
       </div>
       <div>
         <p class="footer-title">ON THIS PAGE</p>
@@ -1483,15 +1484,15 @@ def en_footer_html():
       </div>
     </div>
     <div class="disclosure">
-      <strong>Affiliate disclosure</strong> — TravelCode takes part in the Trip.com Partner Program and the Travelpayouts affiliate programs for Klook, KKday, Airalo, Saily, Yesim, GigSky and Welcome Pickups; we may earn a commission when you book through our links, at no extra cost to you. Links to AREX, T-money and WOWPASS go to official pages and are not affiliate links. Information was read on official pages on 28 Dec 2026 (KST) and can change; the provider's checkout page and terms are final. TravelCode is an independent site and is not affiliated with these brands.
-      <div class="footer-copy">© 2026 TravelCode · Last checked 28 Dec 2026 (KST)</div>
+      <strong>Affiliate disclosure</strong> — TravelCode takes part in the Trip.com Partner Program and the Travelpayouts affiliate programs for Klook, KKday, Airalo, Saily, Yesim, GigSky and Welcome Pickups; we may earn a commission when you book through our links, at no extra cost to you. Links to AREX, T-money and WOWPASS go to official pages and are not affiliate links. Information was read on official pages on 29 Dec 2026 (KST) and can change; the provider's checkout page and terms are final. TravelCode is an independent site and is not affiliated with these brands.
+      <div class="footer-copy">© 2026 TravelCode · Last checked 29 Dec 2026 (KST)</div>
     </div>
   </div>
 </footer>'''
 
 
 def en_page():
-    # ---- Sources (official EN pages, read 2026-12-28 KST) ----
+    # ---- Sources (official EN pages, read 2026-12-29 KST) ----
     klook_deals = "https://www.klook.com/en-US/deals/?coureg=1010"
     kkday_wellness = "https://www.kkday.com/en-us/promo/bto_wellness"
 
@@ -1568,18 +1569,18 @@ def en_page():
     <li class="en-arow"><p class="en-adsc"><b>AREX Express</b> — 43 min from T1 (51 from T2) · KRW 13,000 · non-stop to Seoul Station · reserved seat</p>{en_pills([("https://www.klook.com/en-US/activity/1163-airport-to-seoul-city-center-arex-train-incheon/", "klook", "AREX voucher"), ("https://www.kkday.com/en-us/product/2878-arex-incheon-airport-express-train-one-way-nonstop-ticket-to-seoul-station-south-korea", "kkday", "AREX ticket")], with_plat=True)}</li>
     <li class="en-arow"><p class="en-adsc"><b>AREX All-stop</b> — about 59 min · KRW 4,750 from T1 with T-money · stops at Hongdae, Gongdeok and Gimpo Airport</p>{en_pills([("https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663", "official", "T-money guide")], with_plat=True)}</li>
     <li class="en-arow"><p class="en-adsc"><b>Limousine bus</b> — routes 6701–6705A (night N6701/N6703) · stops near major hotels · no seat reservation</p>{en_pills([("https://www.kkday.com/en-us/product/4052-airport-transfer-k-airport-limousine-bus-ticket-incheon-seoul", "kkday", "K-Limousine bus ticket")], with_plat=True)}</li>
-    <li class="en-arow"><p class="en-adsc"><b>Private transfer</b> — flat fare, door to door · best with heavy luggage or kids · Trip.com from $54.97 (Comfort $56.82) · Klook from $43 (core downtown zones — check vehicle size &amp; luggage) · KKday shuttle from $5.62 (small private from $9.61 · private from $46.11)</p>{en_pills([("https://www.trip.com/airport-transfers/", "trip", "Airport transfers"), ("https://www.klook.com/en-US/airport-transfers/city/13-seoul-airport/", "klook", "Seoul transfers")], with_plat=True)}</li>
+    <li class="en-arow"><p class="en-adsc"><b>Private transfer</b> — flat fare, door to door · best with heavy luggage or kids · Trip.com from $55.04 (Comfort $56.89) · Klook from $54 (core downtown zones — check vehicle size &amp; luggage) · KKday shuttle from $5.62 (small private from $9.61 · private from $46.11)</p>{en_pills([("https://www.trip.com/airport-transfers/", "trip", "Airport transfers"), ("https://www.klook.com/en-US/airport-transfers/city/13-seoul-airport/", "klook", "Seoul transfers")], with_plat=True)}</li>
     <li class="en-arow"><p class="en-adsc"><b>Sightseeing car</b> — private car with a local driver · Seoul &amp; Busan sights · pick your stops</p>{en_pills([(TP_EN_DIRECT["welcomepickups"], "welcome", "Sightseeing rides")], with_plat=True)}</li>
   </ul>
-  <p class="en-source">Fares and times: {en_a("https://www.airportrailroad.com/train/express/introduce", "AREX official page", "en-inline-link")} and {en_a("https://english.visitseoul.net/airport-to-seoul/1078", "VisitSeoul airport guide", "en-inline-link")}, checked 28 Dec 2026 — can change.</p>
+  <p class="en-source">Fares and times: {en_a("https://www.airportrailroad.com/train/express/introduce", "AREX official page", "en-inline-link")} and {en_a("https://english.visitseoul.net/airport-to-seoul/1078", "VisitSeoul airport guide", "en-inline-link")}, checked 29 Dec 2026 — can change.</p>
 </article>'''
 
     # ---- eSIM card ----
     esim_card = f'''<article class="en-gcard">
   <h3>Korea eSIM</h3>
   <p class="en-gline">Most travel eSIMs are <b>data-only</b> (no Korean number). Need a 010 number and SMS? Pick a native eSIM — e.g. SKT on Trip.com.</p>
-  {en_pills([(TP_EN_DIRECT["airalo"], "official", "Airalo from $4.00"), (TP_EN_DIRECT["saily"], "official", "Saily from $3.99"), (TP_EN_DIRECT["yesim"], "official", "Yesim from $2.75"), (TP_EN_DIRECT["gigsky"], "official", "GigSky"), ("https://www.trip.com/things-to-do/experiences/southkorea-simcard/", "trip", "Trip.com SIM/eSIM")])}
-  <p class="en-source">Airalo, Saily, Yesim, GigSky and Trip.com: affiliate links — prices and plans are set by each provider. Airalo is priced in USD again on 28 Dec 2026: from $4.00 (unlimited 3d $11.00 · 5d $17.00 · 7d $22.00 · 10d $29.00 · 15d $42.00 · 30d $59.00; Asia $6.00~, Global $5.00~; the fixed-data USD tab could not be verified). GigSky's live USD prices could not be verified on 28 Dec 2026 (its free 100MB trial and Visa perk are active). Saily and Yesim prices were unchanged.</p>
+  {en_pills([(TP_EN_DIRECT["airalo"], "official", "Airalo from £3.50"), (TP_EN_DIRECT["saily"], "official", "Saily from $3.99"), (TP_EN_DIRECT["yesim"], "official", "Yesim from $2.75"), (TP_EN_DIRECT["gigsky"], "official", "GigSky"), ("https://www.trip.com/things-to-do/experiences/southkorea-simcard/", "trip", "Trip.com SIM/eSIM")])}
+  <p class="en-source">Airalo, Saily, Yesim, GigSky and Trip.com: affiliate links — prices and plans are set by each provider. Airalo is priced in GBP on 29 Dec 2026: from £3.50 (unlimited 3d £9.00 · 5d £14.00 · 7d £18.00 · 10d £23.50 · 15d £34.00 · 30d £48.00; Asia £5.00~, Global £4.50~; the fixed-data GBP tab could not be verified). GigSky's live USD prices could not be verified on 29 Dec 2026 (its free 100MB trial and Visa perk are active). Saily and Yesim prices were unchanged (Saily's 180-day activation window runs to 26 Jun 2027 if bought today).</p>
 </article>'''
 
     # ---- T-money vs WOWPASS card ----
@@ -1610,7 +1611,7 @@ def en_page():
 
     title = "Korea Travel Deals & Promo Codes (Seoul, Busan, Jeju) | TravelCode"
     description = ("Verified Korea travel promo codes and official Seoul, Busan and Jeju tour, ticket and transit links from Klook, KKday and Trip.com — "
-                   "AREX airport train, eSIM and T-money tips. Checked 28 Dec 2026 (KST); real codes only.")
+                   "AREX airport train, eSIM and T-money tips. Checked 29 Dec 2026 (KST); real codes only.")
     jsonld = {
         "@context": "https://schema.org",
         "@graph": [
@@ -1642,7 +1643,7 @@ def en_page():
 <section class="home-banner en-banner" aria-labelledby="en-h1">
   <div class="wrap">
     <h1 class="home-banner-title" id="en-h1">Korea Travel Promo Codes</h1>
-    <p class="home-banner-sub">Verified <strong>28 Dec 2026 (KST)</strong> · Klook, KKday &amp; Trip.com · official English pages only · <strong>D-3</strong> for 31 Dec year-end deals</p>
+    <p class="home-banner-sub">Verified <strong>29 Dec 2026 (KST)</strong> · Klook, KKday &amp; Trip.com · official English pages only · <strong>D-2</strong> for 31 Dec year-end deals</p>
   </div>
 </section>
 
@@ -1654,28 +1655,28 @@ def en_page():
         <p class="ota-label">Top verified code</p>
         <p class="ota-max">10%</p>
         <p class="ota-sub">10% tours · 10% train tickets (Korea)</p>
-        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 28 Dec 2026</span><span class="ota-go">See codes →</span></div>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 29 Dec 2026</span><span class="ota-go">See codes →</span></div>
       </a>
       <a class="ota-card" href="#codes">
         <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#00a3a3" aria-hidden="true">K</span>KKday<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">2 codes</span></div>
         <p class="ota-label">Top verified code</p>
         <p class="ota-max">70%</p>
         <p class="ota-sub">Busan wellness 26BTOWELL (up to USD 38 off) · 20% spa</p>
-        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 28 Dec 2026</span><span class="ota-go">See codes →</span></div>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 29 Dec 2026</span><span class="ota-go">See codes →</span></div>
       </a>
       <a class="ota-card" href="{esc(aff_en("https://www.trip.com/things-to-do/list/south-korea/"))}" target="_blank" rel="sponsored nofollow noopener">
         <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#2f6fed" aria-hidden="true">T</span>Trip.com<span style="font-weight:600;font-size:12px;color:#8a99ab">English</span></span><span class="ota-count">2 codes</span></div>
         <p class="ota-label">Top verified code</p>
         <p class="ota-max" style="font-size:30px">$15</p>
         <p class="ota-sub">Flight $15 off · car rental 8% · tours · hotels · SIM/eSIM</p>
-        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 28 Dec 2026</span><span class="ota-go">Open Trip.com →</span></div>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 29 Dec 2026</span><span class="ota-go">Open Trip.com →</span></div>
       </a>
       <a class="ota-card" href="#guides">
         <div class="ota-card-top"><span class="ota-name"><span class="ota-mark" style="background:#0d9f6e" aria-hidden="true">G</span>Airport &amp; eSIM</span><span class="ota-count">Guide</span></div>
         <p class="ota-label">Getting around</p>
         <p class="ota-max" style="font-size:30px">AREX</p>
         <p class="ota-sub">Airport train, limousine, T-money &amp; eSIM — 3 lines each</p>
-        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 28 Dec 2026</span><span class="ota-go">Read guide →</span></div>
+        <div class="ota-card-foot"><span class="ota-time"><span class="pulse" aria-hidden="true"></span>Checked 29 Dec 2026</span><span class="ota-go">Read guide →</span></div>
       </a>
     </div>
   </div>
@@ -1686,13 +1687,13 @@ def en_page():
     <div class="section-head">
       <div>
         <p class="section-kicker">Verified promo codes</p>
-        <h2 class="section-title">Korea promo codes — checked 28 Dec 2026</h2>
+        <h2 class="section-title">Korea promo codes — checked 29 Dec 2026</h2>
         <p class="section-desc">Read on Klook, KKday and Trip.com's official English pages. First come, first served — the checkout page is final.</p>
       </div>
     </div>
     <div class="feed-list">{''.join(code_cards)}</div>
-    <p class="en-warnline"><span class="en-warn">⏳ D-3 — year-end deals end 31 Dec 2026 (KST): Klook Year-End Sale (SEA LIFE COEX 31% off · Jeju 9.81 Park 55% off) · KKday Uber Korea up to 50% off (ride must finish by 23:50 KST on 31 Dec) · Trip.com new-user codes</span></p>
-    <p class="en-source">Only codes seen on the official English pages are listed: {en_a(klook_deals, "Klook South Korea deals", "en-inline-link")} · {en_a(kkday_wellness, "KKday Busan wellness", "en-inline-link")} · {en_a("https://www.trip.com/blog/latest-trip-com-promo-codes/", "Trip.com promo codes", "en-inline-link")}. NEWAID15OFFTNA (15%) was taken off the Klook coupon centre on 26 Dec, so the card was removed. Klook's Korea Year-End Sale deals (SEA LIFE COEX · Jeju 9.81 Park) are unchanged; Klook's SEA LIFE Bangkok Ocean World B2G1 deal (Thailand, not Korea) ends today, 28 Dec.</p>
+    <p class="en-warnline"><span class="en-warn">⏳ D-2 — year-end deals end 31 Dec 2026 (KST): Klook Year-End Sale (SEA LIFE COEX 31% off · Jeju 9.81 Park 55% off) · KKday Uber Korea up to 50% off (ride must finish by 23:50 KST on 31 Dec) · Trip.com new-user codes</span></p>
+    <p class="en-source">Only codes seen on the official English pages are listed: {en_a(klook_deals, "Klook South Korea deals", "en-inline-link")} · {en_a(kkday_wellness, "KKday Busan wellness", "en-inline-link")} · {en_a("https://www.trip.com/blog/latest-trip-com-promo-codes/", "Trip.com promo codes", "en-inline-link")}. NEWAID15OFFTNA (15%) was taken off the Klook coupon centre on 26 Dec, so the card was removed. Klook's Korea Year-End Sale deals (SEA LIFE COEX · Jeju 9.81 Park) are unchanged; Klook's SEA LIFE Bangkok Ocean World B2G1 deal (Thailand, not Korea) ended on 28 Dec. Trip.com's promo-codes blog was updated on 28 Dec (global codes still valid to 31 Dec).</p>
   </div>
 </section>
 
@@ -1720,7 +1721,7 @@ def en_page():
       <div>
         <p class="section-kicker">Quick guide</p>
         <h2 class="section-title">Airport, eSIM &amp; transit — in 3 lines</h2>
-        <p class="section-desc">Just the numbers you need. Fares checked 28 Dec 2026 (KST) — can change.</p>
+        <p class="section-desc">Just the numbers you need. Fares checked 29 Dec 2026 (KST) — can change.</p>
       </div>
     </div>
     <div class="en-guide-cards">
@@ -1741,7 +1742,7 @@ def en_page():
       </div>
     </div>
     <div class="faq-list">{faq_html}</div>
-    <p class="en-source" id="en-how">Every code was read on the Klook, KKday or Trip.com official English page on 28 Dec 2026 (KST). Codes can end without notice — the checkout page is final. <a class="en-inline-link" href="../index.html" hreflang="ko" lang="ko">트래블코드 (Korean site)</a> covers Korea-market deals separately.</p>
+    <p class="en-source" id="en-how">Every code was read on the Klook, KKday or Trip.com official English page on 29 Dec 2026 (KST). Codes can end without notice — the checkout page is final. <a class="en-inline-link" href="../index.html" hreflang="ko" lang="ko">트래블코드 (Korean site)</a> covers Korea-market deals separately.</p>
   </div>
 </section>
 '''
@@ -1844,7 +1845,7 @@ def make_og_images():
     d.text((72, 368), "트립닷컴 · 클룩 · KKday · 아고다 · 부킹닷컴 · 익스피디아 · 호텔스닷컴 · 알리", font=F(25), fill="#26384d")
     d.text((72, 414), "공식 페이지에서 직접 확인한 살아있는 코드만 · 숨은 조건 100% 공개", font=F(24), fill="#63758a")
     # chips
-    chips = ["✓ 2026-12-28 확인", "✓ 만료·낚시 쿠폰 제로", "✓ 할인 계산기"]
+    chips = ["✓ 2026-12-29 확인", "✓ 만료·낚시 쿠폰 제로", "✓ 할인 계산기"]
     x = 72
     for c in chips:
         w = d.textlength(c, font=F(20)) + 32
