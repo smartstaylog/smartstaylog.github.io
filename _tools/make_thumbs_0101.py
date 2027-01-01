@@ -105,6 +105,7 @@ CARDS = [
     ("small-housing-imputed-rent-exemption-2029.png", "시사·경제", ["소규모주택 간주임대료 특례", "2029년 12월 31일까지 연장"], "40㎡ 이하 · 기준시가 2억 원 이하 · 소득세법 제25조제1항 단서 · 3년 연장"),
     ("singapore-saf-levy-2027.png", "여행·꿀팁", ["싱가포르 출발 SAF 부담금", "한국행 S$2.80, 1~3월 S$1.96"], "2027년 1월 1일 출발분부터 · 창이·셀레타 출발 · 1~3월은 0.7배"),
     ("customs-sincere-report-confirmation-2027.png", "시사·경제", ["관세 성실신고확인제", "2027년 1월 1일 시행"], "미제출 500만 원 이하 과태료 · 수입신고 30→20일 · 사전심사 가산세 10% 감면"),
+    ("public-interest-report-fund-2027.png", "시사·경제", ["공익신고장려기금법 시행", "포상금·권익증진 두 계정"], "2027년 1월 1일 시행 · 기획예산처 관리·운용 · 별표 신고포상금 27개"),
 ]
 for name, cat, lines, kicker in CARDS:
     make(name, cat, lines, kicker)
